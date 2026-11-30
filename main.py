@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (SKY·DB·교보·농협·메트·푸본현대 12월 전환, 나머지는 11월 기준)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.1: 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대만 12월 시책지 반영, 나머지 생보 12개 사·손보 9개 사는 12월 시책지 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
 - 카카오 i 오픈빌더 ItemCard 영수증 포맷 및 퀵리플라이 원클릭 전환
@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.0")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.1")
 
 app.add_middleware(
     CORSMiddleware,
@@ -629,6 +629,35 @@ def latest_week_with_data(up_to: Optional[str] = None, company: Optional[str] = 
     return available[-1]
 
 
+def has_nonlife_dec_data(month: str = "2026-12") -> bool:
+    """12월 손보 시책지가 1건이라도 반영됐는지 (v3.9.1)."""
+    months = NONLIFE_WEEKLY_DATA.get("months", {}) or {}
+    weeks = ((months.get(month) or {}).get("weeks") or {})
+    return any((w or {}).get("companies") for w in weeks.values())
+
+
+def nonlife_december_mode() -> bool:
+    """손보 계산이 12월 주기인지 (v3.9.1). false면 보존된 11월 주차 데이터를 쓴다."""
+    return NONLIFE_WEEKLY_DATA.get("current_month") == "2026-12"
+
+
+def nonlife_month_label() -> str:
+    """손보 카드·안내에 쓰는 월 표기 (데이터의 current_month 기준)."""
+    cur = str(NONLIFE_WEEKLY_DATA.get("current_month") or "2026-12")
+    try:
+        return f"{int(cur.split('-')[1])}월"
+    except Exception:
+        return CURRENT_MONTH_LABEL
+
+
+def nonlife_target_week(now: Optional[datetime.datetime] = None) -> str:
+    """대기 기준 주차 — 12월 기준인데 날짜가 아직 11월이면 12월 1주차로 본다 (v3.9.1)."""
+    now = now or datetime.datetime.now()
+    if nonlife_december_mode() and now.year == 2026 and now.month < 12:
+        return "1주차"
+    return current_calendar_week(now)
+
+
 def resolve_nonlife_week(requested_week: Optional[str] = None) -> Tuple[str, str, bool, Dict[str, Any], str]:
     """
     주차별 손보 시책 데이터 매칭:
@@ -636,12 +665,26 @@ def resolve_nonlife_week(requested_week: Optional[str] = None) -> Tuple[str, str
       - target_week: 사용자가 지정했거나 오늘 날짜가 속한 '대기 기준' 주차 (예: 3주차)
       - resolved_week: 그 주차 데이터가 없을 때 데이터가 존재하는 가장 최근 주차로 폴백
       - is_fallback: target_week 시책지가 아직 없어 이전(직전 최신 완료) 주차 요율로 계산 중
+
+    v3.9.1: NONLIFE_WEEKLY_DATA['current_month']가 "2026-12"이면 11월 주차로 폴백하지 않는다.
+            12월 주차 데이터가 없으면 빈 dict를 돌려주고 시상 0원(대기중)으로 계산한다.
     """
     weeks_data = NONLIFE_WEEKLY_DATA.get("weeks", {}) or {}
 
     def _pick(week_label: str):
         w_obj = weeks_data.get(week_label, {}) or {}
         return w_obj, (w_obj.get("companies", {}) or {})
+
+    # 0. 12월 기준 전환 — 11월 주차 데이터로 폴백하지 않는다
+    if NONLIFE_WEEKLY_DATA.get("current_month") == "2026-12":
+        target_week = requested_week if requested_week in WEEK_LABELS else nonlife_target_week()
+        dec_weeks = (((NONLIFE_WEEKLY_DATA.get("months") or {}).get("2026-12") or {}).get("weeks") or {})
+        w_obj = dec_weeks.get(target_week) or {}
+        comps = (w_obj.get("companies", {}) or {})
+        period = w_obj.get("period") or f"12월 {target_week} 시책지 대기중"
+        if comps:
+            return target_week, period, False, comps, target_week
+        return target_week, period, True, {}, target_week
 
     # 1. 사용자가 '1주차', '2주차' 등 명시한 경우
     if requested_week and requested_week in weeks_data:
@@ -655,7 +698,7 @@ def resolve_nonlife_week(requested_week: Optional[str] = None) -> Tuple[str, str
             return fb_week, fb_obj.get("period", ""), True, fb_comps, requested_week
         return requested_week, w_obj.get("period", ""), True, {}, requested_week
 
-    # 2. 날짜 기준 현재 주차 자동 판별 (11월 기준)
+    # 2. 날짜 기준 현재 주차 자동 판별
     target_week = current_calendar_week()
     w_obj, comps = _pick(target_week)
     if comps:
@@ -1883,16 +1926,69 @@ def search_life_product(company: str, query: str, term: str = "") -> Optional[Di
     item = match_master_item(prod_group, term or (prod_group['terms'][0] if prod_group['terms'] else "10년납"), gubun or "")
     return item
 
-def incentive_month_label(comp_name: str = "") -> str:
-    """회사별 반영 시책 월 표기 — 12월 시책지가 반영된 회사는 '12월', 나머지는 '11월' (v3.9.0)."""
-    c = (comp_name or "").replace(" ", "").lower()
+# ==========================================
+# 11-A. 12월 기준 전환 (v3.9.1, 정우 님 지시 2026-11-30)
+#   "알행플종신은 10년납만 시상이 있는거야. 10년납만 적용하도록 해.
+#    지금부터 12월기준으로 챗봇 전부 반영해줘"
+#   → 12월 시책지가 올라온 회사만 12월 요율로 계산하고, 올라오지 않은 회사는
+#     11월 요율을 그대로 쓰지 않고 "12월 시책지 대기중 · 시상 0원"으로 계산한다.
+#     (수수료 S환산·분급은 조견표 기준이므로 회사와 무관하게 정상 계산)
+# ==========================================
+CURRENT_MONTH_LABEL = "12월"
+
+# 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-11-30 기준 5개 사)
+DEC_LIFE_FLYER_KEYS = ('db', '디비', '동부', '교보', '농협', '메트', '푸본')
+
+# 12월 시책지 미업로드 생보사 (11월 요율 사용 금지 → 원수사 시상 0원)
+DEC_LIFE_PENDING_NAMES = [
+    '한화생명', '흥국생명', '삼성생명', '동양생명', '라이나생명', 'KDB생명',
+    '신한라이프', '미래에셋생명', 'KB라이프', '처브라이프', 'iM라이프', 'ABL생명',
+    '하나생명', 'IBK연금보험',
+]
+
+# 12월 주차 시책지가 0건인 손해보험 9개 사
+DEC_NONLIFE_PENDING_NAMES = [
+    '현대해상', 'DB손해보험', 'KB손해보험', '한화손해보험', '메리츠',
+    '롯데손해보험', '흥국화재', '농협손해보험', '하나손해보험',
+]
+
+# 11월 회사별 분기(요율표)는 12월 파일이 올라오면 참고·교체용으로 남겨 둔다.
+#   False = 12월 기준(대기중 회사는 위 pending 응답), True = 예전 11월 분기 그대로
+ENABLE_NOVEMBER_LEGACY_LIFE_RULES = False
+
+
+def _norm_company(name: str) -> str:
+    return (name or '').replace(' ', '').lower()
+
+
+def is_dec_life_flyer_registered(comp_name: str) -> bool:
+    """12월 원수사 시책지가 실제 올라온 생보사인지. (KDB는 'db' 부분 문자열에 걸리지 않게 먼저 제외)"""
+    c = _norm_company(comp_name)
     if not c:
-        return "11월"
+        return False
     if 'kdb' in c:
-        return "11월"
-    if any(k in c for k in ['db', '디비', '동부', '교보', '농협', '메트', '푸본', 'sky', '스카이']):
-        return "12월"
-    return "11월"
+        return False
+    return any(k in c for k in DEC_LIFE_FLYER_KEYS)
+
+
+def incentive_month_label(comp_name: str = "") -> str:
+    """시책 월 표기 — v3.9.1부터 전 회사 12월 기준."""
+    return CURRENT_MONTH_LABEL
+
+
+def dec_pending_company_name(comp_name: str) -> Optional[str]:
+    """12월 시책지 미등록 회사의 표기용 정식 이름. 등록된 회사면 None (v3.9.1)."""
+    c = _norm_company(comp_name)
+    if not c:
+        return None
+    if 'sky' in c or '스카이' in c:
+        return None
+    if not is_dec_life_flyer_registered(c):
+        hits = [n for n in DEC_LIFE_PENDING_NAMES
+                if _norm_company(n) in c or (len(c) >= 2 and c in _norm_company(n))]
+        if hits:
+            return max(hits, key=len)
+    return None
 
 
 # 2026년 12월 SKY 본사 종신전략상품 추가지원안 (flyers/SKY_12월.jpg)
@@ -1983,6 +2079,49 @@ def get_sky_health_bonus(comp: str, prod: str, premium: int) -> Tuple[float, str
     return 0.0, ""
 
 
+def pending_life_incentive(comp_name: str, product_name: str, term: str = "", premium: int = 200000,
+                           contract_type: str = "개인") -> Dict[str, Any]:
+    """12월 원수사 시책지 미업로드 생보사 — 원수사 시상 0원, SKY 본사 12월 시상만 반영 (v3.9.1).
+
+    정우 님 지시(2026-11-30): "지금부터 12월기준으로 챗봇 전부 반영해줘"
+    - 11월 원수사 요율이 12월 계산에 섞이지 않도록 회사 분기 자체를 타지 않는다.
+    - SKY 본사 12월 시상지(SKY_12월.jpg)에 대상 상품이 있으면 그 부분만 계산한다.
+      · 종신전략(DB알행종 10년↑·한화하나라 15년 법인·한화/DB 경영인·푸본 맥스원픽 7년): 익월 50% + 15회차 50%
+      · 건강전략(DB건강 4종·흥국건강 6종): 10만↑ 100% / 20만↑ 200% 익월
+    - 수수료(S환산·분급)는 calculate_life가 조견표 기준으로 그대로 계산한다.
+    """
+    comp = comp_name or ""
+    parts = ["[12월 원수사 시책지 대기중 · 0원]"]
+    sky_next = 0.0
+    sky_split = 0.0
+    if premium > 0:
+        amount, desc = get_sky_jongshin_bonus(
+            comp, product_name, term, premium, is_corp=(contract_type == "법인"))
+        if amount > 0:
+            rate = amount / premium
+            sky_next += rate * 0.5
+            sky_split += rate * 0.5
+            parts.append(desc)
+        elif ('하나로' in (product_name or '') and '한화' in comp
+              and ('15년' in term or '20년' in term) and contract_type != "법인"):
+            parts.append("개인계약: SKY본사 법인지원 제외")
+        health_rate, health_desc = get_sky_health_bonus(comp, product_name, premium)
+        if health_rate > 0:
+            sky_next += health_rate
+            parts.append(health_desc)
+    if len(parts) == 1:
+        parts.append("원수사 시상 0원 · 수수료는 S환산 기준 정상 계산")
+    return {
+        "next_month": sky_next,
+        "split": sky_split,
+        "total": sky_next + sky_split,
+        "basis": " + ".join(parts),
+        "cont_bonus": 0.0,
+        "cont_desc": "",
+        "month_pending": True,
+    }
+
+
 def resolve_kdb_pension_week_bonus(now: Optional[datetime.datetime] = None) -> Tuple[str, float]:
     """KDB 더!행복플러스UP연금 출시기념 추가시상 주차 판정 (v3.8.13).
 
@@ -2019,9 +2158,18 @@ def no_life_incentive(comp_name: str = "", product_name: str = "") -> Dict[str, 
 
 
 def get_life_incentive(comp_name: str, product_name: str, term: str = "", premium: int = 200000, incentive_type: str = "전략", continuous_mode: str = "none", contract_type: str = "개인", gubun: str = "") -> Dict[str, Any]:
-    """17개 생보사 시책표 정밀 판정 (SKY·DB·교보·농협·메트·푸본현대는 12월, 나머지는 11월 기준 · v3.9.0)"""
+    """17개 생보사 시책표 정밀 판정 (v3.9.1: 전 회사 12월 기준).
+
+    - 12월 시책지 반영 5개 사(SKY·DB·교보·농협·메트·푸본현대)만 회사별 12월 요율로 계산
+    - 나머지 생보 12개 사는 원수사 시책지 대기중 → 원수사 시상 0원 + SKY 본사 12월 시상만
+    """
     comp = comp_name.replace('생명', '').replace('라이프', '').strip().lower()
     prod = product_name.replace(" ", "").lower()
+
+    # 0. 12월 원수사 시책지 미업로드 회사 — 11월 요율을 쓰지 않고 대기중/0원 처리 (v3.9.1)
+    #    (ENABLE_NOVEMBER_LEGACY_LIFE_RULES=True로 두면 예전 11월 분기를 그대로 사용)
+    if not ENABLE_NOVEMBER_LEGACY_LIFE_RULES and not is_dec_life_flyer_registered(comp_name):
+        return pending_life_incentive(comp_name, product_name, term, premium, contract_type)
     
     # 1. 메트라이프생명 (11월 시책지 기준 · 연금/종신/정기/건강 분리, v3.8.13)
     if '메트' in comp:
@@ -2850,7 +2998,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if '연금다운' in prod:
                 if '2형' in prod or '미부과' in prod:
                     return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                            "basis": "MAX 연금다운 연금보험 2형(보증비용미부과형)은 11월 시책 없음",
+                            "basis": "MAX 연금다운 연금보험 2형(보증비용미부과형)은 12월 시책 없음",
                             "cont_bonus": 0.0, "cont_desc": ""}
                 if '20년' in term:
                     return {"next_month": 4.0, "split": 3.0, "total": 7.0,
@@ -2860,7 +3008,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                         "basis": "MAX 연금다운 연금보험 10년납 총 600% (익월 300% + 13회차 300%)",
                         "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                    "basis": "11월 푸본현대 시책지 미수록 연금 상품 (시상 미적용 — 원수사 확인)",
+                    "basis": "12월 푸본현대 시책지 미수록 연금 상품 (시상 미적용 — 원수사 확인)",
                     "cont_bonus": 0.0, "cont_desc": ""}
         if '탑픽' in prod:
             # 12월: 55세미만 간편 550%(13회 일시) · 일반 460%(13회 일시) / 55세이상 간편·일반 300%(13회 일시)
@@ -3340,6 +3488,7 @@ def calculate_life(
         "c1_amount": c1_amount,
         "c2_amount": c2_amount,
         "is_heungkuk": is_heungkuk,
+        "month_pending": inc_info.get("month_pending", False),
         "continuous_mode": continuous_mode
     }
 
@@ -3410,8 +3559,14 @@ def calculate_nonlife(
     comp_is_fallback = is_fallback
     comp_period = period_str
     comp_week = resolved_week
+    month_pending = False
 
-    if not comp_week_info:
+    if not comp_week_info and NONLIFE_WEEKLY_DATA.get("current_month") == "2026-12":
+        # 12월 기준: 12월 시책지가 아직 없는 회사는 11월 주차로 폴백하지 않고 시상 0원 (v3.9.1)
+        month_pending = True
+        comp_is_fallback = True
+        comp_period = f"{nonlife_month_label()} {comp_week} 시책지 대기중"
+    elif not comp_week_info:
         # 해당 주차에 이 회사의 전단지가 아직 없으면 그 회사 데이터가 있는 가장 최근 주차로 폴백 (v3.8.10)
         fb_week = latest_week_with_data(up_to=target_week, company=comp_matched)
         if fb_week:
@@ -3430,22 +3585,32 @@ def calculate_nonlife(
     flyer_file = comp_week_info.get("flyer", ALL_COMPANIES.get(comp_matched, {}).get("flyer", f"{comp_matched}_1주.jpg"))
     inc_dict = comp_week_info.get(incentive_type, {})
     
-    if not inc_dict:
+    if month_pending:
+        # 12월 손보 시책지 업로드 대기중 — 수수료만 정상 계산, 시상 0원
+        flyer_file = ""
+        inc_dict = {}
+    elif not inc_dict:
         inc_dict = NONLIFE_RULES.get('incentives', {}).get(comp_matched, {}).get(incentive_type, {})
-    if not inc_dict:
+    if not inc_dict and not month_pending:
         inc_dict = NONLIFE_RULES.get('incentives', {}).get('현대해상', {}).get('주력', {})
         
-    next_month_inc_rate = inc_dict.get('next_month_base', 1.0) + inc_dict.get('next_month_sky', 2.6)
-    split_inc_rate = (
-        inc_dict.get('install_week_bonus', 0.0) +
-        inc_dict.get('install_main_bonus', 0.0) +
-        inc_dict.get('install_sky_2nd', 0.0) +
-        inc_dict.get('install_sky_add', 0.0)
-    )
-    
-    basis_desc = inc_dict.get('basis', '')
-    cont_bonus_rate = inc_dict.get('cont_bonus_rate', 0.0)
-    cont_desc = inc_dict.get('cont_desc', '')
+    if month_pending:
+        next_month_inc_rate = 0.0
+        split_inc_rate = 0.0
+        basis_desc = "[12월 손보 시책지 업로드 대기중 · 시상 0원] 업로드 시 자동 반영"
+        cont_bonus_rate = 0.0
+        cont_desc = ""
+    else:
+        next_month_inc_rate = inc_dict.get('next_month_base', 1.0) + inc_dict.get('next_month_sky', 2.6)
+        split_inc_rate = (
+            inc_dict.get('install_week_bonus', 0.0) +
+            inc_dict.get('install_main_bonus', 0.0) +
+            inc_dict.get('install_sky_2nd', 0.0) +
+            inc_dict.get('install_sky_add', 0.0)
+        )
+        basis_desc = inc_dict.get('basis', '')
+        cont_bonus_rate = inc_dict.get('cont_bonus_rate', 0.0)
+        cont_desc = inc_dict.get('cont_desc', '')
     
     include_cont = (continuous_mode != "none" and continuous_mode != "")
     if include_cont and cont_bonus_rate > 0:
@@ -3497,6 +3662,7 @@ def calculate_nonlife(
         "period": comp_period,
         "is_fallback": comp_is_fallback,
         "target_week": target_week,
+        "month_pending": month_pending,
         "flyer": flyer_file
     }
 
@@ -3569,7 +3735,65 @@ def _comp_alias_key(name: str) -> str:
     return name.replace(" ", "").lower().replace("손해보험", "손보")
 
 
+# 12월 시책지 미등록 회사 판별 (v3.9.1)
+_NONLIFE_NAME_ALIASES = [
+    ('현대', '현대해상'), ('디비손', 'DB손해보험'), ('db손', 'DB손해보험'),
+    ('동부화재', 'DB손해보험'), ('동부손보', 'DB손해보험'),
+    ('kb손', 'KB손해보험'), ('케이비손', 'KB손해보험'),
+    ('한화손', '한화손해보험'), ('메리츠', '메리츠'), ('롯데손', '롯데손해보험'),
+    ('롯데화재', '롯데손해보험'), ('흥국화재', '흥국화재'),
+    ('농협손', '농협손해보험'), ('하나손', '하나손해보험'),
+]
+
+
+def nonlife_company_display_name(comp_name: str) -> Optional[str]:
+    """손해보험사로 보이는 이름이면 정식 표기명을 돌려준다."""
+    c = _norm_company(comp_name)
+    if not c:
+        return None
+    for key, disp in _NONLIFE_NAME_ALIASES:
+        if _norm_company(key) in c:
+            return disp
+    if any(k in c for k in ('손보', '손해보험', '화재')):
+        return comp_name
+    return None
+
+
+def dec_flyer_pending_name(comp_name: str) -> Optional[str]:
+    """12월 시책지가 아직 없는 회사 — 11월 전단지를 대신 띄우지 않는다 (v3.9.1).
+
+    반환값: 안내에 쓸 정식 회사명. 12월 시책지가 있는 회사(또는 SKY 본사)는 None.
+    """
+    c = _norm_company(comp_name)
+    if not c:
+        return None
+    if 'sky' in c or '스카이' in c:
+        return None
+    # 1) 손보사 이름은 12월 주차 데이터가 올라오기 전까지 대기중
+    if any(k in c for k in ('손보', '손해보험', '화재')):
+        if nonlife_december_mode() and not has_nonlife_dec_data():
+            return nonlife_company_display_name(comp_name) or comp_name
+        return None
+    # 2) 12월 시책지가 올라온 생보사는 그대로 서빙 (푸본현대가 '현대'로 잡히지 않게 먼저 확인)
+    if is_dec_life_flyer_registered(c):
+        return None
+    # 3) 나머지 손보사 표기(현대·메리츠·롯데 등)
+    nonlife_name = nonlife_company_display_name(comp_name)
+    if nonlife_name:
+        if nonlife_december_mode() and not has_nonlife_dec_data():
+            return nonlife_name
+        return None
+    # 4) 12월 시책지 미업로드 생보사
+    return dec_pending_company_name(c)
+
+
 def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
+    # 0. 12월 시책지 미등록 회사 — 11월 전단지를 대신 보여주지 않는다 (v3.9.1)
+    #    (파일명이 빈 문자열이면 build_flyer_response/view_flyer_html이 '12월 시책지 미등록' 안내를 낸다)
+    pending_name = dec_flyer_pending_name(comp_name)
+    if pending_name:
+        return pending_name, ""
+
     c_norm = comp_name.replace(" ", "").lower()
     c_alias = _comp_alias_key(comp_name)
 
@@ -3632,8 +3856,45 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     return comp_name, "SKY_12월.jpg"
 
 
+def build_pending_flyer_response(comp_name: str, week: Optional[str] = None) -> Dict[str, Any]:
+    """12월 시책지가 없는 회사 — 11월 전단지 대신 '12월 시책지 미등록' 안내 (v3.9.1)."""
+    is_nonlife = bool(nonlife_company_display_name(comp_name))
+    week_txt = f" {week}" if week else ""
+    if is_nonlife:
+        nl = nonlife_month_label()
+        text = (
+            f"📑 {comp_name} {nl}{week_txt} 시책지 대기중\n\n"
+            f"{nl} 손해보험 시책지가 아직 업로드되지 않았습니다.\n"
+            "11월 주차 시책지는 12월 기준이 아니므로 안내하지 않습니다.\n\n"
+            "• 지금은 수수료(92% 환산)만 정상 계산되고 시상은 0원입니다.\n"
+            "• [12월 손보 시책지 업로드 대기중 · 업로드 시 자동 반영]"
+        )
+    else:
+        text = (
+            f"📑 {comp_name} 12월 시책지 미등록\n\n"
+            "12월 원수사 시책지가 아직 업로드되지 않았습니다.\n"
+            "11월 시책지는 12월 기준이 아니므로 안내하지 않습니다.\n\n"
+            "• 지금은 수수료(S환산·분급)만 정상 계산되고 원수사 시상은 0원(대기중)입니다.\n"
+            "• SKY 본사 12월 시상 대상 상품이면 그 부분만 계산됩니다.\n"
+            "• 12월 시책지가 올라오는 대로 자동 반영됩니다."
+        )
+    return {
+        "version": "2.0",
+        "template": {
+            "outputs": [{"simpleText": {"text": text}}],
+            "quickReplies": with_top10_quick([
+                {"messageText": "사용법", "action": "message", "label": "💡 사용법 (회사 상품 금액)"},
+                {"messageText": f"{comp_name} 20만원", "action": "message", "label": f"{comp_name} 20만 계산"},
+                {"messageText": "SKY 시책지", "action": "message", "label": "📑 SKY 12월 시책지"},
+            ])
+        }
+    }
+
+
 def build_flyer_response(comp_name: str, week: Optional[str] = None) -> Dict[str, Any]:
     matched_k, filename = find_flyer(comp_name, week=week)
+    if not filename:
+        return build_pending_flyer_response(matched_k, week=week)
     encoded_comp = urllib.parse.quote(matched_k)
     encoded_filename = urllib.parse.quote(filename)
     week_param = f"?week={urllib.parse.quote(week)}" if week else ""
@@ -3996,7 +4257,7 @@ def build_no_category_response(comp: str, cat: str, all_products: List[Dict[str,
     ex = sorted(examples, key=len)[:1]
     ex_txt = f"\n(예: `{comp} {ex[0]} 20만원`)" if ex else ""
     text = (
-        f"🔍 {comp}은(는) 11월 조견표에 {cat} 상품이 없습니다.\n\n"
+        f"🔍 {comp}은(는) 12월 조견표에 {cat} 상품이 없습니다.\n\n"
         f"{comp}에서 조회 가능한 상품군: {', '.join(groups) if groups else '없음'}"
         f"{ex_txt}\n\n"
         "다른 상품군으로 바꿔 계산하시거나, 상품명을 정확히 입력해 주세요."
@@ -4159,17 +4420,22 @@ def build_item_card_dict(calc_result: Dict[str, Any], tag: str = "") -> Dict[str
     week = calc_result.get("week", "")
     period = calc_result.get("period", "")
     is_fallback = calc_result.get("is_fallback", False)
+    month_pending = calc_result.get("month_pending", False)
     target_week = calc_result.get("target_week") or week
 
     if cat == "손해보험":
-        _week_desc = f"11월 {week}" + (f" [{target_week} 대기]" if is_fallback else "")
+        nl_month = nonlife_month_label()
+        if month_pending:
+            _week_desc = f"{nl_month} {week} [시책지 대기중 · 시상 0원]"
+        else:
+            _week_desc = f"{nl_month} {week}" + (f" [{target_week} 대기]" if is_fallback else "")
         card_desc = f"{clean_product_display_name(prod)} · {_week_desc}" if week else clean_product_display_name(prod)
-        flyer_btn_label = f"📑 {comp} {week} 시책지" if week else f"📑 {comp} 시책지"
+        flyer_btn_label = f"📑 {comp} {nl_month} 시책지 대기중" if month_pending else (f"📑 {comp} {week} 시책지" if week else f"📑 {comp} 시책지")
         flyer_query = f"?week={urllib.parse.quote(week)}" if week else ""
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}{flyer_query}"
     else:
         card_desc = f"{clean_product_display_name(prod)} · {term}" if term else clean_product_display_name(prod)
-        flyer_btn_label = f"📑 {comp} 시책지 보기"
+        flyer_btn_label = f"📑 {comp} 12월 시책지 대기중" if month_pending else f"📑 {comp} 시책지 보기"
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}"
 
     item_list = [
@@ -5031,28 +5297,39 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
             {"messageText": f"{comp} {prod} 20만원 {term}".strip(), "action": "message", "label": "20만 계산"}
         ])
     
+    month_pending = calc_result.get("month_pending", False)
+    nl_month = nonlife_month_label()
     basis_text = f"💡 시상 산출근거: {basis_desc}"
     if cat == "손해보험":
-        if is_fallback:
-            basis_text += f"\n(※ 현재 11월 {week}({period}) 기준이며, {target_week} 시책지 업로드 시 즉시 자동 갱신됩니다)"
+        if month_pending:
+            basis_text += f"\n(※ {nl_month} 기준 · {nl_month} {week} 손보 시책지 업로드 대기중 — 시상 0원, 수수료는 92% 환산 기준 정상 계산. [업로드 시 자동 반영])"
+        elif is_fallback:
+            basis_text += f"\n(※ 현재 {nl_month} {week}({period}) 기준이며, {target_week} 시책지 업로드 시 즉시 자동 갱신됩니다)"
         elif period:
-            basis_text += f"\n(※ 11월 {week} 시책 기준 [적용기간: {period}])"
+            basis_text += f"\n(※ {nl_month} {week} 시책 기준 [적용기간: {period}])"
+    elif month_pending:
+        basis_text += f"\n(※ 12월 기준 · {comp} 원수사 시책지 업로드 대기중 — 원수사 시상 0원. 수수료는 S환산 기준 정상 계산)"
     elif is_heungkuk and c_mode == "none":
         basis_text += f"\n(※ 10~11월 연속가동 또는 핑크멤버스 연속 시책은 아래 퀵버튼을 눌러 합산하실 수 있습니다)"
     elif not is_heungkuk and c_mode == "none" and cont_bonus_rate > 0:
         basis_text += f"\n(※ 연속가동 시상은 아래 [🔥 연속포함] 버튼을 누르면 즉시 합산됩니다)"
 
     if cat == "손해보험":
-        if is_fallback:
-            card_desc = f"{clean_product_display_name(prod)} · 11월 {week}({period}) [{target_week} 대기]"
+        if month_pending:
+            card_desc = f"{clean_product_display_name(prod)} · {nl_month} {week} [시책지 대기중 · 시상 0원]"
+        elif is_fallback:
+            card_desc = f"{clean_product_display_name(prod)} · {nl_month} {week}({period}) [{target_week} 대기]"
         else:
-            card_desc = f"{clean_product_display_name(prod)} · 11월 {week}({period})"
-        flyer_btn_label = f"📑 {comp} {week} 시책지 보기" if week else f"📑 {comp} 시책지 보기"
+            card_desc = f"{clean_product_display_name(prod)} · {nl_month} {week}({period})"
+        if month_pending:
+            flyer_btn_label = f"📑 {comp} {nl_month} 시책지 대기중"
+        else:
+            flyer_btn_label = f"📑 {comp} {week} 시책지 보기" if week else f"📑 {comp} 시책지 보기"
         flyer_query = f"?week={urllib.parse.quote(week)}" if week else ""
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}{flyer_query}"
     else:
         card_desc = f"{clean_product_display_name(prod)} · {term}" if term else clean_product_display_name(prod)
-        flyer_btn_label = f"📑 {comp} 시책지 보기"
+        flyer_btn_label = f"📑 {comp} 12월 시책지 대기중" if month_pending else f"📑 {comp} 시책지 보기"
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}"
         
     return {
@@ -5205,9 +5482,41 @@ def get_flyer_img(filename: str):
     return RedirectResponse(raw_url)
 
 
+def _pending_flyer_html(comp_name: str, week: Optional[str] = None) -> HTMLResponse:
+    """12월 시책지 미등록 회사용 안내 페이지 (v3.9.1) — 11월 전단지를 대신 띄우지 않는다."""
+    is_nonlife = bool(nonlife_company_display_name(comp_name))
+    week_txt = f" {week}" if week else ""
+    if is_nonlife:
+        nl = nonlife_month_label()
+        title = f"{comp_name} {nl}{week_txt} 시책지 대기중"
+        body = (
+            f"<p>{nl} 손해보험 시책지가 아직 업로드되지 않았습니다.</p>"
+            "<p>11월 주차 시책지는 12월 기준이 아니므로 안내하지 않습니다.</p>"
+            "<p>지금은 수수료(92% 환산)만 정상 계산되고 시상은 0원입니다.<br>"
+            "[12월 손보 시책지 업로드 대기중 · 업로드 시 자동 반영]</p>"
+        )
+    else:
+        title = f"{comp_name} 12월 시책지 미등록"
+        body = (
+            "<p>12월 원수사 시책지가 아직 업로드되지 않았습니다.</p>"
+            "<p>11월 시책지는 12월 기준이 아니므로 안내하지 않습니다.</p>"
+            "<p>지금은 수수료(S환산·분급)만 정상 계산되고 원수사 시상은 0원(대기중)입니다.<br>"
+            "12월 시책지가 올라오는 대로 자동 반영됩니다.</p>"
+        )
+    html = f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>{title}</title>
+<style>body{{margin:0;padding:24px;background:#0f172a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.7}}h1{{font-size:18px}}p{{font-size:15px;color:#cbd5e1}}</style>
+</head><body><h1>📑 {title}</h1>{body}</body></html>"""
+    return HTMLResponse(content=html)
+
+
 @app.get("/flyer/{company_name}")
 def view_flyer_html(company_name: str, week: Optional[str] = None):
     matched_k, filename = find_flyer(company_name, week=week)
+    if not filename:
+        return _pending_flyer_html(matched_k, week=week)
     month_label = "12월" if "_12월" in filename else "11월"
     encoded_filename = urllib.parse.quote(filename)
     raw_cdn_url = f"https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{encoded_filename}"
@@ -5595,8 +5904,9 @@ async def handle_kakao_skill_request(request: Request):
         elif any(kw in utterance for kw in ['풀', '모두', '둘다', '전체', '연속포함', '연속', '연계']):
             continuous_mode = "both"
             
-        # 흥국생명 연속시상 질의 판정
-        if any(k in utterance for k in ['흥국']) and any(kw in utterance for kw in ['연속시상', '연속얼마', '10월실적', '10월']) and premium is None:
+        # 흥국생명 연속시상 질의 판정 (12월 원수사 시책지 대기중인 동안은 연속시상 안내를 타지 않는다 · v3.9.1)
+        if (any(k in utterance for k in ['흥국']) and any(kw in utterance for kw in ['연속시상', '연속얼마', '10월실적', '10월'])
+                and premium is None and (is_dec_life_flyer_registered("흥국생명") or ENABLE_NOVEMBER_LEGACY_LIFE_RULES)):
             remember_pending_ask(user_id, {"company": "흥국생명"})
             return build_heungkuk_continuous_inquiry_response()
 
@@ -5620,7 +5930,7 @@ async def handle_kakao_skill_request(request: Request):
                         missing.append(c)
                 if missing:
                     have = [c for c in target_comps if c not in missing]
-                    msg = (f"🔍 {', '.join(missing)}은(는) 11월 조견표에 {req_cat} 상품이 없어 비교할 수 없습니다.")
+                    msg = (f"🔍 {', '.join(missing)}은(는) 12월 조견표에 {req_cat} 상품이 없어 비교할 수 없습니다.")
                     if have:
                         msg += f"\n{req_cat} 상품이 있는 {', '.join(have)}만으로 비교하시려면 회사명을 다시 말씀해 주세요."
                     msg += "\n(상품명을 정확히 입력하시면 상품 단건 비교는 가능합니다.)"
