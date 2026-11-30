@@ -5569,11 +5569,11 @@ async def handle_kakao_skill_request(request: Request):
         return build_help_response()
 
     try:
-        # 1. 시책지 전단지 직접 요청 처리
+        # 1. 시책지 전단지 직접 요청 처리 (v3.9.0: 가장 긴 회사명 우선 — '푸본현대 시책지'가 '현대'로 잡히던 오매칭 수정)
         if any(kw in utterance for kw in ['시책지', '시책표', '전단지', '시책확인']):
-            for k in FLYER_MAP.keys():
-                if k in utterance:
-                    return build_flyer_response(k)
+            matched_keys = [k for k in FLYER_MAP.keys() if k in utterance]
+            if matched_keys:
+                return build_flyer_response(max(matched_keys, key=len))
             return build_flyer_response("스카이블루")
 
         # 2. 회사명 및 금액 추출
