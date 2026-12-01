@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.2: 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프 12월 시책지 반영, 나머지 생보 10개 사·손보 9개 사는 12월 시책지 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.3: 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 12월 시책지 반영, 나머지 생보 5개 사(흥국·삼성·라이나·KDB·처브)·손보 9개 사는 12월 시책지 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
 - 카카오 i 오픈빌더 ItemCard 영수증 포맷 및 퀵리플라이 원클릭 전환
@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.2")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.3")
 
 app.add_middleware(
     CORSMiddleware,
@@ -859,7 +859,7 @@ ALL_COMPANIES = {
         "aliases": ["KB라이프", "KB생명", "케이비라이프", "케이비생명"],
         "default_prod": "딱좋은건강",
         "default_term": "20년납",
-        "flyer": "KB라이프_11월.png",
+        "flyer": "KB라이프_12월.jpg",
         "recommendations": ["딱좋은건강 20만", "100세든든연금 20만"]
     },
     "라이나생명": {
@@ -875,7 +875,7 @@ ALL_COMPANIES = {
         "aliases": ["미래에셋생명", "미래에셋", "미래"],
         "default_prod": "M-케어건강",
         "default_term": "20년납",
-        "flyer": "미래에셋_11월.png",
+        "flyer": "미래에셋_12월.jpg",
         "recommendations": ["M-케어건강 20만", "M-케어건강 10만", "M-케어건강 30만", "변액연금 20만"]
     },
     "메트라이프": {
@@ -891,7 +891,7 @@ ALL_COMPANIES = {
         "aliases": ["동양생명", "동양"],
         "default_prod": "쑥쑥어린이",
         "default_term": "15년납",
-        "flyer": "동양생명_11월.png",
+        "flyer": "동양생명_12월.jpg",
         "recommendations": ["쑥쑥어린이 20만 15년납", "수호천사 20만"]
     },
     "교보생명": {
@@ -923,7 +923,7 @@ ALL_COMPANIES = {
         "aliases": ["ABL생명", "ABL"],
         "default_prod": "우리WON더채움",
         "default_term": "20년납",
-        "flyer": "ABL생명_11월.png",
+        "flyer": "ABL생명_12월.jpg",
         "recommendations": ["우리WON더채움 20만", "우리WON세븐 20만"]
     },
     "하나생명": {
@@ -931,7 +931,7 @@ ALL_COMPANIES = {
         "aliases": ["하나생명"],
         "default_prod": "하나로라이트",
         "default_term": "20년납",
-        "flyer": "하나생명_11월.png",
+        "flyer": "하나생명_12월.jpg",
         "recommendations": ["하나로라이트 20만", "연결된종신 20만"]
     },
     "푸본현대": {
@@ -947,7 +947,7 @@ ALL_COMPANIES = {
         "aliases": ["IM라이프", "IM"],
         "default_prod": "당당한인생",
         "default_term": "7년납",
-        "flyer": "IM라이프_11월.png",
+        "flyer": "IM라이프_12월.jpg",
         "recommendations": ["당당한인생 20만", "트래블PRO 20만"]
     },
     "IBK연금": {
@@ -955,7 +955,7 @@ ALL_COMPANIES = {
         "aliases": ["IBK연금", "IBK"],
         "default_prod": "프리미엄연금",
         "default_term": "10년납",
-        "flyer": "IBK연금_11월.png",
+        "flyer": "IBK연금_12월.jpg",
         "recommendations": ["프리미엄연금 20만", "하이브리드연금 20만"]
     }
 }
@@ -1936,14 +1936,14 @@ def search_life_product(company: str, query: str, term: str = "") -> Optional[Di
 # ==========================================
 CURRENT_MONTH_LABEL = "12월"
 
-# 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-12-01 기준 7개 사 — 한화·신한 추가)
-DEC_LIFE_FLYER_KEYS = ('db', '디비', '동부', '교보', '농협', '메트', '푸본', '한화', '신한')
+# 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-12-02 기준 15개 사 —
+#   동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 7개 사 + 신한라이프 종신 추가, v3.9.3)
+DEC_LIFE_FLYER_KEYS = ('db', '디비', '동부', '교보', '농협', '메트', '푸본', '한화', '신한',
+                       '동양', '하나', '미래', 'kb라이프', 'kb생명', 'im', 'ibk', 'abl')
 
 # 12월 시책지 미업로드 생보사 (11월 요율 사용 금지 → 원수사 시상 0원)
 DEC_LIFE_PENDING_NAMES = [
-    '흥국생명', '삼성생명', '동양생명', '라이나생명', 'KDB생명',
-    '미래에셋생명', 'KB라이프', '처브라이프', 'iM라이프', 'ABL생명',
-    '하나생명', 'IBK연금보험',
+    '흥국생명', '삼성생명', '라이나생명', 'KDB생명', '처브라이프',
 ]
 
 # 12월 주차 시책지가 0건인 손해보험 9개 사
@@ -2713,18 +2713,75 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         else:
             return no_life_incentive(comp_name, product_name)
 
-    # 5. 신한라이프 (12월 시책지 = '신한라이프 12월 1주차 건강시상' 반영 — v3.9.2)
-    #    flyers/신한라이프_12월.png : 13회차 건강시상(구간시상 12/1~6 · 연속가동 12/1~13 ·
-    #    집중연속가동 12/1~6 · 연말 프로모션 12/14~31 · 여행포인트)만 입고된 주차 시책지다.
-    #    → 상품별 익월 요율표(11월의 익월 250% 등)는 12월 자료가 없으므로 익월 0%로 두고 근거에 명시한다.
+    # 5. 신한라이프 (12월 시책지 2종 — v3.9.3)
+    #   ① flyers/신한라이프_12월.png : 12월 1주차 건강시상
+    #      (구간시상 12/1~6 · 연속가동 12/1~13 · 집중연속가동 12/1~6 · 연말 프로모션 12/14~31 · 여행포인트)
+    #   ② flyers/신한라이프_종신_12월.jpg : GA소식지 상품별 익월 요율
+    #      (건강 익월 250% · 종신 400~500% · 정기 200% · 연금 200% · 변액연금 50~100%/일시납 1.7%)
+    #   → v3.9.2에서 '상품별 12월 자료 없음'으로 0%였던 익월 요율을 ②로 확정 반영.
     elif '신한' in comp:
+        # ── 종신 ──
+        if '모아' in prod and ('플러스' in prod or 'plus' in prod):
+            if '5년' in term:
+                return {"next_month": 5.0, "split": 0.0, "total": 5.0,
+                        "basis": "익월 500% (신한모아드림Plus 종신 5년납 — 완납시 99.9%)",
+                        "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": 4.0, "split": 1.0, "total": 5.0,
+                    "basis": "익월 400% + 13회차 100% (신한모아드림Plus 종신 7·10년납 500%)",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        if '모아' in prod:
+            return {"next_month": 4.0, "split": 0.0, "total": 4.0,
+                    "basis": "익월 400% (신한모아드림 종신 5·7년납)",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        if '리필' in prod or '케어리워드' in prod:
+            return {"next_month": 4.0, "split": 0.0, "total": 4.0,
+                    "basis": "익월 400% (신한리필·신한3케어리워드 종신)",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        if 'the든든한' in prod or ('든든한' in prod and '실속' in prod):
+            return {"next_month": 4.0, "split": 0.0, "total": 4.0,
+                    "basis": "익월 400% (THE든든한·든든한실속(상속)종신 — 특약은 업적의 50%)",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        if '통합종신' in prod:
+            return {"next_month": 0.5, "split": 0.0, "total": 0.5,
+                    "basis": "익월 50% (신한통합종신보험ONE)", "cont_bonus": 0.0, "cont_desc": ""}
+        # ── 정기 ──
+        if '위너스' in prod or '경영인' in prod:
+            return {"next_month": 1.0, "split": 1.0, "total": 2.0,
+                    "basis": "익월 100% + 13회차 100% (위너스 정기보험 200%)",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        # ── 변액연금·연금 ──
+        if '변액' in prod:
+            if '일시납' in term:
+                return {"next_month": 0.017, "split": 0.0, "total": 0.017,
+                        "basis": "익월 1.7% (ONE드림 변액연금 일시납)", "cont_bonus": 0.0, "cont_desc": ""}
+            if '기본형' in (gubun or ''):
+                return {"next_month": 0.5, "split": 0.0, "total": 0.5,
+                        "basis": "익월 50% (ONE드림 변액연금 기본형 — 납기무관)", "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": 1.0, "split": 0.0, "total": 1.0,
+                    "basis": "익월 100% (ONE드림 변액연금 연금강화형 5·7·10년납)", "cont_bonus": 0.0, "cont_desc": ""}
+        if '연금' in prod:
+            return {"next_month": 2.0, "split": 0.0, "total": 2.0,
+                    "basis": "익월 200% (ONE드라이프 연금보험 5·7·10년납↑)", "cont_bonus": 0.0, "cont_desc": ""}
+        # ── 주니어 종합건강상해 (건강시상 대상 아님) ──
+        if '주니어' in prod:
+            return {"next_month": 2.0, "split": 0.0, "total": 2.0,
+                    "basis": "익월 200% (신한주니어큐브 종합건강상해 · 일반형)", "cont_bonus": 0.0, "cont_desc": ""}
+
+        # ── 건강보험 상품군: 익월 250% + 13회차 주차별 구간시상 ──
         is_health = any(k in prod for k in ['통합건강', '원(one)', '슈퍼원', '라이트원',
-                                            '고당', '케어받는암', '주니어', '건강보장'])
+                                            '고당', '케어받는암', '건강보장'])
         if not is_health:
             return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                    "basis": "12월 신한 시책지(1주차 건강시상) 미수록 상품 — 시상 0원 "
-                             "(상품별 12월 시책지 업로드 시 반영)",
+                    "basis": "12월 신한 시책지 미수록 상품 — 시상 0원 (원수사 확인)",
                     "cont_bonus": 0.0, "cont_desc": "", "not_listed": True}
+
+        # 익월 250% (통합건강ONE·라이트원 고당지는 10년납 이하 비갱신형이면 50% 인정 → 125%)
+        next_m = 2.5
+        m_y = re.search(r'(\d+)\s*년', term)
+        term_years = int(m_y.group(1)) if m_y else 20
+        is_renew = ('갱신' in (gubun or '')) or ('갱신' in prod)
+        if term_years <= 10 and not is_renew and ('고당' in prod or '통합건강' in prod):
+            next_m = 1.25
 
         tier_amount, tier_label = shinhan_dec_split_tier(premium)
         base_rate = (tier_amount / premium) if premium > 0 else 0.0
@@ -2741,14 +2798,13 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 opt_amount += f_amount
                 opt_parts.append(f"집중연속가동 {f_amount // 10000}만")
         opt_rate = (opt_amount / premium) if premium > 0 else 0.0
-        basis = (f"13회차 1주차 건강시상 {tier_amount // 10000}만 원({tier_label}, 12/1~6)"
-                 f" · 익월 요율은 12월 상품별 시책지 미업로드로 0%")
+        basis = (f"익월 {int(next_m*100)}% · 13회차 1주차 건강시상 {tier_amount // 10000}만 원({tier_label}, 12/1~6)")
         if opt_parts:
             basis += f" + 연속포함 합산[{', '.join(opt_parts)}]"
         return {
-            "next_month": 0.0,
+            "next_month": next_m,
             "split": base_rate + opt_rate,
-            "total": base_rate + opt_rate,
+            "total": next_m + base_rate + opt_rate,
             "basis": basis,
             "cont_bonus": opt_rate,
             "cont_desc": "연속가동(12/1~13)·집중연속가동(12/1~6) 합산 / "
@@ -2830,12 +2886,20 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         elif '치매' in prod or '간병' in prod:
             # M-케어 치매간병: 11월 시책지 미수록(건강보험·암치료보험만) → 0원
             return no_life_incentive(comp_name, product_name)
+        elif '헤리티지' in prod and '변액' in prod:
+            # 헤리티지 변액유니버셜종신 280% (익월 100% + 13회차 180%)
+            return {"next_month": 1.0, "split": 1.8, "total": 2.8, "basis": "익월 100% + 13회차 180% (헤리티지 변액유니버셜종신 280%)", "cont_bonus": 0.0, "cont_desc": ""}
+        elif '미담' in prod:
+            return {"next_month": 2.5, "split": 0.6, "total": 3.1, "basis": "익월 250% + 13회차 60% (변액종신 미담 310%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '변액' in prod or '약속' in prod:
             return {"next_month": 1.0, "split": 2.8, "total": 3.8, "basis": "익월 100% + 13회차 280% (변액종신 미래의약속 380%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '상속' in prod or '헤리티지' in prod:
             return {"next_month": 2.0, "split": 4.5, "total": 6.5, "basis": "익월 200% + 13회차 450% (상속종신 헤리티지 650%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '치아' in prod:
             return {"next_month": 1.0, "split": 1.0, "total": 2.0, "basis": "익월 100% + 13회차 100% (치아보험 200%)", "cont_bonus": 0.0, "cont_desc": ""}
+        elif '기본형' in gubun:
+            # 시책지 주석: M-케어 건강 & 0세부터 건강 '기본형'은 익월 250% + 13회 150% (구간시상 대신)
+            return {"next_month": 2.5, "split": 1.5, "total": 4.0, "basis": "익월 250% + 13회차 150% (M-케어 건강 기본형 400%)", "cont_bonus": 0.0, "cont_desc": ""}
         else:
             next_m = 2.5
             split_amount = 0
@@ -2875,17 +2939,19 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             # 7년의약속 플러스 평생종신: 11월 KB 시책지 미수록(약속플러스종신만 기재) → 0원
             # ('약속플러스' 키워드보다 먼저 봐야 300% 분기로 새지 않는다)
             return no_life_incentive(comp_name, product_name)
+        elif '익모기지' in prod_low:
+            if '일시납' in term:
+                return {"next_month": 0.005, "split": 0.0, "total": 0.005, "basis": "익월 0.5% (KB 익모기지종신 일시납)", "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": 1.5, "split": 1.5, "total": 3.0, "basis": "익월 150% + 13회차 150% (KB 익모기지종신 체증형 300%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '리턴' in prod_low:
-            m_y = re.search(r'(\d+)\s*년', term)
-            years = int(m_y.group(1)) if m_y else 10
-            if years >= 10:
-                return {"next_month": 2.0, "split": 2.0, "total": 4.0, "basis": "익월 200% + 13회차 200% (KB리턴종신 10년납↑ 400%)", "cont_bonus": 0.0, "cont_desc": ""}
-            else:
-                return {"next_month": 2.0, "split": 1.0, "total": 3.0, "basis": "익월 200% + 13회차 100% (KB리턴종신 10년납미만 300%)", "cont_bonus": 0.0, "cont_desc": ""}
+            # 12월 KB 시책지에는 리턴종신 요율이 표기되지 않음(환수표 '그 외 상품'에만 이름) → 11월 400%/300% 잔재 제거
+            return {"next_month": 0.0, "split": 0.0, "total": 0.0,
+                    "basis": "12월 KB 시책지에 리턴종신 시상 요율 미표기 — 11월 요율(400%/300%) 미적용 · 원수사 확인",
+                    "cont_bonus": 0.0, "cont_desc": "", "not_listed": True}
         elif '약속플러스' in prod_low:
             return {"next_month": 3.0, "split": 0.0, "total": 3.0, "basis": "익월 300% (약속플러스종신 300%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '넥스트' in prod_low:
-            return {"next_month": 2.0, "split": 2.0, "total": 4.0, "basis": "익월 200% + 13회차 200% (넥스트레벨업 연금 400%)", "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (넥스트레벨업 연금 보증형 — 12월 시책지 익월 400%)", "cont_bonus": 0.0, "cont_desc": ""}
 
         # 딱좋은 건강보험 상품군 (5.10.5, 3.10.5, 3.N.5, 딱좋은 0540, 골든라이프 간병 등)
         elif any(k in prod_low for k in ['딱좋은', '3.n.5', '5.10.5', '3.10.5', '0540', '골든라이프', '치매', '간병', '건강']):
@@ -2949,7 +3015,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             # 11월 KB 시책지에 이름이 없는 상품 → 0원
             return no_life_incentive(comp_name, product_name)
 
-    # 9. 동양생명 (11월 전단지 및 하단 구간시상 완벽 반영)
+    # 9. 동양생명 (12월 전단지 — 익월/13회차 동일, 월마감 하한만 20만 800% → 25만 700%로 상향, v3.9.3)
     elif '동양' in comp:
         # (1) 우리WON하는쑥쑥어린이보장보험 (어린이, 쑥쑥)
         if any(k in prod for k in ['쑥쑥', '어린이']):
@@ -2965,14 +3031,15 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             next_m = 5.0  # 익월 500% (고정)
             
             # 하단 구간시상 (13회차): 주간마감 + 월마감 [저/무해지형 限]
-            # 주간마감: 10만 이상 800% 정률 (10만 80만, 20만 160만, 30만 240만, 50만 400만, 70만 560만)
+            # 주간마감(12.1~18 / 12.19~31 동일): 10만↑ 800% 정률 (10만 80만, 20만 160만, 30만 240만, 50만 400만, 70만 560만)
             weekly_rate = 8.0 if premium >= 100000 else 0.0
             
-            # 월마감: 20만 800%(160만), 30만 이상 1,200%(360만, 600만, 840만, 1200만)
+            # 월마감(12.1~31): 25만↑ 700%(175만), 30만↑ 1,200%(360만, 600만, 840만, 1200만)
+            #   (11월은 20만 800%였으나 12월 전단지는 하한이 25만으로 올라갔다)
             if premium >= 300000:
                 monthly_rate = 12.0
-            elif premium >= 200000:
-                monthly_rate = 8.0
+            elif premium >= 250000:
+                monthly_rate = 7.0
             else:
                 monthly_rate = 0.0
                 
@@ -2998,10 +3065,11 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 "cont_desc": ""
             }
 
-        # (2) 우리WON하는치매간병보험 & 우리WON하는보장보험 (보장, 간편보장, 건강보장, 암)
+        # (2) 우리WON하는치매간병보험 & 우리WON하는보장보험 (보장, 간편보장, 건강보장)
         #  구분(형) '(보장형_평준납입형)'의 '보장' 글자 때문에 종신 알뜰플러스가 2,400% 구간시상 분기로
         #  새던 오류를 막는다. 알뜰플러스종신은 아래 (4) 분기에서 5년납 550%·7년납 600%·10년납 180%다. (v3.8.15)
-        elif any(k in prod for k in ['치매', '간병', '보장', '건강한보장', '암']) and '알뜰' not in prod:
+        #  12월 전단지(v3.9.3): 대상상품에서 '우리WON하는암'이 빠져 '암' 키워드 제거 → 암보험은 기타 0원.
+        elif any(k in prod for k in ['치매', '간병', '보장', '건강한보장']) and '알뜰' not in prod:
             is_standard = ('표준형' in prod) or ('표준형' in gubun)
             if is_standard:
                 return {
@@ -3015,10 +3083,11 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             else:
                 next_m = 4.0
                 weekly_rate = 8.0 if premium >= 100000 else 0.0
+                # 12월 월마감: 25만↑ 700%, 30만↑ 1,200% (11월 20만 800%에서 하한 상향)
                 if premium >= 300000:
                     monthly_rate = 12.0
-                elif premium >= 200000:
-                    monthly_rate = 8.0
+                elif premium >= 250000:
+                    monthly_rate = 7.0
                 else:
                     monthly_rate = 0.0
                     
@@ -3408,39 +3477,53 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         else:
             return no_life_incentive(comp_name, product_name)
 
-    # 15. 하나생명 (11월 시책지: THE연결된 종신 + 건강 전상품 — 연금 상품은 시책 없음, v3.8.13)
+    # 15. 하나생명 (12월 시책지 flyers/하나생명_12월.jpg — v3.9.3)
+    #   ① 암종신 [NEW] 하나플러스건강종신보험 10/20년납: 일반 익월500%+13회250% / 간편 익월500%+13회50%
+    #   ② 종신 단기납 5/7/10년: 익월 450% + 13회차 50% (12월 시책지에 15·20년납 표기 없음 → 0원)
+    #   ③ 건강 전상품(하나로라이트 3.10.5·하나로누리는건강): 익월 500% + 13회차 판매활성화 1,200%(10만↑)
+    #      + 릴레이 챌린지 + 연속가동(11월 5만↑ 가동 400%) → 시책지 최대 2,600%
     elif '하나' in comp:
         if '연금' in prod:
             return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                    "basis": "11월 하나생명 시책지에 연금 상품 없음 (시상 미적용 — 원수사 확인)",
+                    "basis": "12월 하나생명 시책지에 연금 상품 없음 (시상 미적용 — 원수사 확인)",
                     "cont_bonus": 0.0, "cont_desc": ""}
-        if 'the연결된' in prod or '연결된종신' in prod:
-            if '20년' in term:
-                return {"next_month": 2.5, "split": 1.5, "total": 4.0,
-                        "basis": "THE연결된 종신 20년납 익월 250% + 13회차 150%",
+        if '플러스건강종신' in prod or ('건강종신' in prod and '플러스' in prod):
+            is_ganpyeon = ('간편' in gubun) or ('간편' in prod)
+            split = 0.5 if is_ganpyeon else 2.5
+            return {"next_month": 5.0, "split": split, "total": 5.0 + split,
+                    "basis": f"하나플러스건강종신(암종신) 10·20년납 익월 500% + 13회차 {int(split*100)}%"
+                             f" ({'간편' if is_ganpyeon else '일반'}심사) = {int((5.0+split)*100)}%",
+                    "cont_bonus": 0.0, "cont_desc": ""}
+        if '연결된' in prod:
+            if any(t in term for t in ['5년', '7년', '10년']):
+                return {"next_month": 4.5, "split": 0.5, "total": 5.0,
+                        "basis": "THE연결된 종신 단기납 5·7·10년납 익월 450% + 13회차 50% (500%)",
                         "cont_bonus": 0.0, "cont_desc": ""}
-            if '15년' in term:
-                return {"next_month": 3.0, "split": 1.5, "total": 4.5,
-                        "basis": "THE연결된 종신 15년납 익월 300% + 13회차 150%",
-                        "cont_bonus": 0.0, "cont_desc": ""}
-            return {"next_month": 4.5, "split": 0.5, "total": 5.0,
-                    "basis": "THE연결된 종신 5/7/10년납 익월 450% + 13회차 50%",
+            return {"next_month": 0.0, "split": 0.0, "total": 0.0,
+                    "basis": "12월 하나 시책지에 THE연결된 종신 15·20년납 시상 없음 (단기납 5·7·10년만 표기) — 원수사 확인",
                     "cont_bonus": 0.0, "cont_desc": ""}
         if '라이트' in prod or '누리는' in prod:
-            return {"next_month": 5.0, "split": 19.0, "total": 24.0,
-                    "basis": "건강 전상품 익월 500% + 13회차 1,900% (하나로라이트·누리는건강, 판매활성화·릴레이·연속가동 포함 최대 2,400%)",
+            return {"next_month": 5.0, "split": 21.0, "total": 26.0,
+                    "basis": "건강 전상품 익월 500% + 13회차 최대 2,100%"
+                             "(판매활성화 1,200% + 릴레이 500% + 연속가동 400%) = 최대 2,600% "
+                             "· 릴레이는 특약 조건(암업셀링·혈전용해·정기특약 2천만) 충족 시, "
+                             "연속가동은 11월 5만↑ 가동 시",
                     "cont_bonus": 0.0, "cont_desc": ""}
         return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                "basis": "11월 하나생명 시책지 미수록 상품 (시상 미적용 — 원수사 확인)",
-                "cont_bonus": 0.0, "cont_desc": ""}
+                "basis": "12월 하나생명 시책지 미수록 상품 (시상 미적용 — 원수사 확인)",
+                "cont_bonus": 0.0, "cont_desc": "", "not_listed": True}
 
-    # 16. IM라이프 (11월 시책지: 종신 1종 / 연금 4종 / 치매간병 1종 — 그 외 0원, v3.8.17)
+    # 16. IM라이프 (12월 시책지 flyers/IM라이프_12월.jpg — v3.9.3)
+    #    종신: 당당한인생 5년 일반300/간편200 · 7년 일반350/간편300 · 당당한인생플러스(신상품) 10년 800%(익월400+13회400)
+    #    연금: 스타트·마스터 10년↑250/15년↑300 · 세이프 5·7년200/10년↑400 · 마이솔루션AI S 10년↑50/12년↑150
+    #          · 트래블 5·7년100 · PlusPRO 5년100
+    #    치매간병: iM Active Care 10·15년 500%(300+200) / 20·30년 1,200%(400+800)
     elif 'im' in comp or '아이엠' in comp:
-        # ── 치매간병: iM Active Care 치매간병 (10·15년 800%, 20·30년 1,500%) ──
+        # ── 치매간병: iM Active Care 치매간병 (10·15년 500%, 20·30년 1,200%) ──
         if '치매간병' in prod or 'activecare' in prod or '마이액티브' in prod:
             if '20년' in term or '30년' in term:
-                return {"next_month": 5.0, "split": 10.0, "total": 15.0, "basis": "익월 500% + 13회차 1,000% (iM Active Care 치매간병 20·30년 1,500%)", "cont_bonus": 0.0, "cont_desc": ""}
-            return {"next_month": 4.0, "split": 4.0, "total": 8.0, "basis": "익월 400% + 13회차 400% (iM Active Care 치매간병 10·15년 800%)", "cont_bonus": 0.0, "cont_desc": ""}
+                return {"next_month": 4.0, "split": 8.0, "total": 12.0, "basis": "익월 400% + 13회차 800% (iM Active Care 치매간병 20·30년 1,200%)", "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": 3.0, "split": 2.0, "total": 5.0, "basis": "익월 300% + 13회차 200% (iM Active Care 치매간병 10·15년 500%)", "cont_bonus": 0.0, "cont_desc": ""}
         # ── 연금: 마이솔루션AI S(변액) · 트래블(변액) ──
         if '마이솔루션' in prod:
             if '12년' in term:
@@ -3450,7 +3533,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (트래블 변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '세이프' in prod:
             if '10년' in term:
-                return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (세이프 비변액연금 10년↑)", "cont_bonus": 0.0, "cont_desc": ""}
+                return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (세이프 비변액연금 10년↑ — 익월 300% + 13차월 100%)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "익월 200% (세이프 비변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '플러스프로' in prod or 'pluspro' in prod:
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (PlusPRO 연금 5년납)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3460,14 +3543,16 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if '10년' in term:
                 return {"next_month": 2.5, "split": 0.0, "total": 2.5, "basis": "익월 250% (스타트·마스터 변액연금 10년↑)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (스타트·마스터·트래블 변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
-        # ── 종신: 당당한인생종신 (5년 일반 300%·간편 200%, 7년 일반 350%·간편 300%) ──
+        # ── 종신: 당당한인생종신(5년 일반300·간편200 / 7년 일반350·간편300) · 당당한인생플러스종신(10년 800%) ──
         if '당당한' in prod:
             is_ganpyeon = ('간편' in gubun) or ('간편' in prod)
-            if '7년' in term:
-                base_next = 2.5 if is_ganpyeon else 3.5
+            if '플러스' in prod:
+                # 신상품: 10년납 익월 400% + 13회차 400% (일반/간편 구분 없음)
+                base_next, base_split = 4.0, 4.0
+            elif '7년' in term:
+                base_next, base_split = (2.5 if is_ganpyeon else 3.5), 0.0
             else:
-                base_next = 2.0 if is_ganpyeon else 3.0
-            base_split = 0.0
+                base_next, base_split = (2.0 if is_ganpyeon else 3.0), 0.0
             is_corp = (contract_type == "법인")
             sky_amount, sky_desc = get_sky_jongshin_bonus("IM라이프", prod, term, premium, is_corp=is_corp)
             sky_next = 0.0
@@ -3485,10 +3570,13 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 basis += " (12월 SKY 시상: 당당한인생 제외)"
             return {"next_month": tot_next, "split": tot_split, "total": tot_next + tot_split, "basis": basis, "cont_bonus": 0.0, "cont_desc": ""}
         # 그 밖의 IM 상품(Plus세븐UP종신·더행복한종신·든든한인생치매 등)
-        # 11월 시책지에 이름이 없는 상품 → 0원
+        # 12월 시책지에 이름이 없는 상품 → 0원
         return no_life_incentive(comp_name, product_name)
 
-    # 17. IBK연금보험 (11월 시책: 연금액평생보증 변액 50/220/260% · 평생든든 변액 50% · 하이브리드 연금저축 30/50%)
+    # 17. IBK연금보험 (12월 시책 flyers/IBK연금_12월.jpg — v3.9.3)
+    #   개인: 연금액평생보증 변액 5·7년 50% / 10·11년 220% / 12년↑ 260% · 평생든든 변액 50%
+    #        · 하이브리드 연금저축 5·7년 30% / 10년↑ 50%
+    #   법인: 평생든든 변액 50%
     elif 'ibk' in comp:
         if '평생보증' in prod:
             if '12년' in term:
@@ -3497,12 +3585,14 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 return {"next_month": 2.2, "split": 0.0, "total": 2.2, "basis": "익월 220% (연금액 평생보증받는 변액연금 10·11년납)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (연금액 평생보증받는 변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '하이브리드' in prod:
-            if '10년' in term:
+            m_y = re.search(r'(\d+)\s*년', term)
+            years = int(m_y.group(1)) if m_y else 5
+            if years >= 10:
                 return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (IBK하이브리드 연금저축 10년납 이상)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 0.3, "split": 0.0, "total": 0.3, "basis": "익월 30% (IBK하이브리드 연금저축 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '평생든든' in prod:
-            return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (평생든든 변액연금 · 전납기)", "cont_bonus": 0.0, "cont_desc": ""}
-        # (무)IBK NEW 프리미엄 연금보험·(무)IBK 프리미엄 연금보험: 11월 시책지 미수록 → 0원
+            return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (평생든든 변액연금 · 개인/법인 전납기)", "cont_bonus": 0.0, "cont_desc": ""}
+        # (무)IBK NEW 프리미엄 연금보험·(무)IBK 프리미엄 연금보험: 12월 시책지 미수록 → 0원
         return no_life_incentive(comp_name, product_name)
 
     # 18. 그 밖의 회사 · 상품 — 시책지 근거가 없으므로 0원
@@ -3796,10 +3886,10 @@ FLYER_MAP = {
     "신한라이프": "신한라이프_12월.png",
     "신한생명": "신한라이프_12월.png",
     "신한": "신한라이프_12월.png",
-    "KB라이프": "KB라이프_11월.png",
-    "KB생명": "KB라이프_11월.png",
-    "케이비라이프": "KB라이프_11월.png",
-    "케이비생명": "KB라이프_11월.png",
+    "KB라이프": "KB라이프_12월.jpg",
+    "KB생명": "KB라이프_12월.jpg",
+    "케이비라이프": "KB라이프_12월.jpg",
+    "케이비생명": "KB라이프_12월.jpg",
     "라이나생명": "라이나생명_11월.png",
     "라이나": "라이나생명_11월.png",
     "한화생명": "한화생명_12월.jpg",
@@ -3821,8 +3911,8 @@ FLYER_MAP = {
     "한화손해보험": "한화손보_1주.jpg",
     "메리츠": "메리츠_11월_1주.jpg",
     "메리츠화재": "메리츠_11월_1주.jpg",
-    "동양생명": "동양생명_11월.png",
-    "동양": "동양생명_11월.png",
+    "동양생명": "동양생명_12월.jpg",
+    "동양": "동양생명_12월.jpg",
     "교보생명": "교보생명_12월.jpg",
     "교보": "교보생명_12월.jpg",
     "농협생명": "농협생명_12월.jpg",
@@ -3831,15 +3921,15 @@ FLYER_MAP = {
     "KDB": "KDB생명_11월.jpg",
     "푸본현대": "푸본현대_12월.jpg",
     "푸본": "푸본현대_12월.jpg",
-    "미래에셋": "미래에셋_11월.png",
-    "미래": "미래에셋_11월.png",
+    "미래에셋": "미래에셋_12월.jpg",
+    "미래": "미래에셋_12월.jpg",
     "메트라이프": "메트라이프_12월.jpg",
     "메트": "메트라이프_12월.jpg",
-    "ABL생명": "ABL생명_11월.png",
-    "ABL": "ABL생명_11월.png",
-    "하나생명": "하나생명_11월.png",
-    "IBK연금": "IBK연금_11월.png",
-    "IM라이프": "IM라이프_11월.png",
+    "ABL생명": "ABL생명_12월.jpg",
+    "ABL": "ABL생명_12월.jpg",
+    "하나생명": "하나생명_12월.jpg",
+    "IBK연금": "IBK연금_12월.jpg",
+    "IM라이프": "IM라이프_12월.jpg",
     "롯데손보": "롯데손보_1주.jpg",
     "롯데": "롯데손보_1주.jpg",
     "하나손보": "하나손보_1주.jpg",
@@ -3940,7 +4030,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
                     return c, fn
 
     if "kb생명" in c_norm or "kb라이프" in c_norm or "케이비생명" in c_norm or "케이비라이프" in c_norm:
-        return "KB라이프", "KB라이프_11월.png"
+        return "KB라이프", "KB라이프_12월.jpg"
     if "신한생명" in c_norm or "신한라이프" in c_norm or c_norm == "신한":
         return "신한라이프", "신한라이프_12월.png"
     if "kb손" in c_norm:
@@ -3960,7 +4050,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "한화손" in c_norm:
         return "한화손해보험", "한화손보_1주.jpg"
     if "미래" in c_norm:
-        return "미래에셋", "미래에셋_11월.png"
+        return "미래에셋", "미래에셋_12월.jpg"
     if "라이나" in c_norm:
         return "라이나생명", "라이나생명_11월.png"
     if "메트" in c_norm:
@@ -5648,6 +5738,11 @@ def view_flyer_html(company_name: str, week: Optional[str] = None):
     if "신한" in matched_k and "_11월" in filename:
         pages = ["신한라이프_11월_p1.png", "신한라이프_11월_p2.png", "신한라이프_11월_p3.png"]
         img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{p}" onerror="this.src=\'/flyer-img/{p}\'" alt="신한라이프 시책지 {i+1}페이지"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 3 페이지 ]</p></div>' for i, p in enumerate(pages)])
+    elif "신한" in matched_k and "신한라이프_12월" in filename:
+        # 12월 신한라이프는 시책지 2종 — ① 1주차 건강시상 ② 상품별 익월 시상(GA소식지) (v3.9.3)
+        pages = [("신한라이프_12월.png", "12월 1주차 건강시상 (13회차 구간·연속·연말 프로모션)"),
+                 ("신한라이프_종신_12월.jpg", "12월 상품별 시상 (건강 익월 250% · 종신·정기·연금·변액)")]
+        img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{p}" onerror="this.src=\'/flyer-img/{p}\'" alt="신한라이프 {label}"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 2 · {label} ]</p></div>' for i, (p, label) in enumerate(pages)])
     else:
         img_tags = f'<img src="{raw_cdn_url}" onerror="this.src=\'{local_img_url}\'" alt="{matched_k} 시책지">'
         
