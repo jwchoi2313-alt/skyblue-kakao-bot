@@ -1939,7 +1939,7 @@ CURRENT_MONTH_LABEL = "12월"
 # 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-12-02 기준 15개 사 —
 #   동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 7개 사 + 신한라이프 종신 추가, v3.9.3)
 DEC_LIFE_FLYER_KEYS = ('db', '디비', '동부', '교보', '농협', '메트', '푸본', '한화', '신한',
-                       '동양', '하나', '미래', 'kb라이프', 'kb생명', 'im', 'ibk', 'abl')
+                       '동양', '하나', '미래', 'kb', 'im', 'ibk', 'abl')
 
 # 12월 시책지 미업로드 생보사 (11월 요율 사용 금지 → 원수사 시상 0원)
 DEC_LIFE_PENDING_NAMES = [
@@ -1962,11 +1962,13 @@ def _norm_company(name: str) -> str:
 
 
 def is_dec_life_flyer_registered(comp_name: str) -> bool:
-    """12월 원수사 시책지가 실제 올라온 생보사인지. (KDB는 'db' 부분 문자열에 걸리지 않게 먼저 제외)"""
+    """12월 원수사 시책지가 실제 올라온 생보사인지. (KDB는 'db'·'kb'에 걸리지 않게, 손보사는 'kb'에 걸리지 않게 먼저 제외)"""
     c = _norm_company(comp_name)
     if not c:
         return False
     if 'kdb' in c:
+        return False
+    if any(k in c for k in ('손보', '손해보험', '화재')):
         return False
     return any(k in c for k in DEC_LIFE_FLYER_KEYS)
 
@@ -2897,8 +2899,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 2.0, "split": 4.5, "total": 6.5, "basis": "익월 200% + 13회차 450% (상속종신 헤리티지 650%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '치아' in prod:
             return {"next_month": 1.0, "split": 1.0, "total": 2.0, "basis": "익월 100% + 13회차 100% (치아보험 200%)", "cont_bonus": 0.0, "cont_desc": ""}
-        elif '기본형' in gubun:
+        elif (gubun or '').strip() == '기본형':
             # 시책지 주석: M-케어 건강 & 0세부터 건강 '기본형'은 익월 250% + 13회 150% (구간시상 대신)
+            #   조견표가 '기본형, 해약환급금이없는유형'을 한 칸에 묶은 행은 구분이 갈리지 않아 구간시상으로 계산한다
             return {"next_month": 2.5, "split": 1.5, "total": 4.0, "basis": "익월 250% + 13회차 150% (M-케어 건강 기본형 400%)", "cont_bonus": 0.0, "cont_desc": ""}
         else:
             next_m = 2.5
@@ -3495,7 +3498,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                              f" ({'간편' if is_ganpyeon else '일반'}심사) = {int((5.0+split)*100)}%",
                     "cont_bonus": 0.0, "cont_desc": ""}
         if '연결된' in prod:
-            if any(t in term for t in ['5년', '7년', '10년']):
+            m_y = re.search(r'(\d+)\s*년', term)
+            t_years = int(m_y.group(1)) if m_y else 20
+            if t_years in (5, 7, 10):
                 return {"next_month": 4.5, "split": 0.5, "total": 5.0,
                         "basis": "THE연결된 종신 단기납 5·7·10년납 익월 450% + 13회차 50% (500%)",
                         "cont_bonus": 0.0, "cont_desc": ""}
