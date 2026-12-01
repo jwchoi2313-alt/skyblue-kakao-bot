@@ -3538,7 +3538,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (트래블 변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '세이프' in prod:
             if '10년' in term:
-                return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (세이프 비변액연금 10년↑ — 익월 300% + 13차월 100%)", "cont_bonus": 0.0, "cont_desc": ""}
+                return {"next_month": 3.0, "split": 1.0, "total": 4.0, "basis": "익월 300% + 13차월 100% (세이프 비변액연금 10년↑ 400%)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "익월 200% (세이프 비변액연금 5·7년납)", "cont_bonus": 0.0, "cont_desc": ""}
         if '플러스프로' in prod or 'pluspro' in prod:
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (PlusPRO 연금 5년납)", "cont_bonus": 0.0, "cont_desc": ""}
