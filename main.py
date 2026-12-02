@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.3: 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 12월 시책지 반영, 나머지 생보 5개 사(흥국·삼성·라이나·KDB·처브)·손보 9개 사는 12월 시책지 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.4: 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 12월 시책지 반영, 나머지 생보 5개 사(흥국·삼성·라이나·KDB·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 한화손보 반영, 나머지 8개 사 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
 - 카카오 i 오픈빌더 ItemCard 영수증 포맷 및 퀵리플라이 원클릭 전환
@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.3")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.4")
 
 app.add_middleware(
     CORSMiddleware,
@@ -782,7 +782,7 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["한화손해보험", "한화손보"],
         "default_prod": "주력보종",
-        "flyer": "한화손보_1주.jpg",
+        "flyer": "한화손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "메리츠": {
@@ -3912,8 +3912,8 @@ FLYER_MAP = {
     "현대": "현대해상_1주.png",
     "KB손보": "KB손보_1주차.jpg",
     "KB손해보험": "KB손보_1주차.jpg",
-    "한화손보": "한화손보_1주.jpg",
-    "한화손해보험": "한화손보_1주.jpg",
+    "한화손보": "한화손보_12월_1주차.jpg",
+    "한화손해보험": "한화손보_12월_1주차.jpg",
     "메리츠": "메리츠_11월_1주.jpg",
     "메리츠화재": "메리츠_11월_1주.jpg",
     "동양생명": "동양생명_12월.jpg",
@@ -3976,8 +3976,30 @@ def nonlife_company_display_name(comp_name: str) -> Optional[str]:
     return None
 
 
+def dec_nonlife_weeks() -> Dict[str, Any]:
+    """12월 손보 주차 데이터(main.py 안에서 한 곳으로 모은다) (v3.9.4)."""
+    return (((NONLIFE_WEEKLY_DATA.get("months") or {}).get("2026-12") or {}).get("weeks") or {})
+
+
+def has_nonlife_dec_company(comp_name: str) -> bool:
+    """12월 주차 데이터에 '그 손보사'의 전단지가 실제로 올라왔는지 (v3.9.4).
+
+    v3.9.1의 has_nonlife_dec_data()는 12월에 1개 사라도 올라오면 True가 되어,
+    한화손보가 올라온 순간 나머지 8개 사까지 '대기중'이 풀려 11월 전단지가 서빙되는 문제가 있었다.
+    회사 단위로 판단한다.
+    """
+    disp = nonlife_company_display_name(comp_name) or comp_name
+    ali = _comp_alias_key(disp)
+    for w_obj in (dec_nonlife_weeks() or {}).values():
+        for c, info in (((w_obj or {}).get("companies") or {})).items():
+            if _comp_alias_key(c) == ali or c in disp or disp in c:
+                if (info or {}).get("flyer") or any(k in (info or {}) for k in ("주력", "일반")):
+                    return True
+    return False
+
+
 def dec_flyer_pending_name(comp_name: str) -> Optional[str]:
-    """12월 시책지가 아직 없는 회사 — 11월 전단지를 대신 띄우지 않는다 (v3.9.1).
+    """12월 시책지가 아직 없는 회사 — 11월 전단지를 대신 띄우지 않는다 (v3.9.1 / 회사 단위 판정 v3.9.4).
 
     반환값: 안내에 쓸 정식 회사명. 12월 시책지가 있는 회사(또는 SKY 본사)는 None.
     """
@@ -3986,9 +4008,9 @@ def dec_flyer_pending_name(comp_name: str) -> Optional[str]:
         return None
     if 'sky' in c or '스카이' in c:
         return None
-    # 1) 손보사 이름은 12월 주차 데이터가 올라오기 전까지 대기중
+    # 1) 손보사 이름은 그 회사의 12월 주차 데이터가 올라오기 전까지 대기중
     if any(k in c for k in ('손보', '손해보험', '화재')):
-        if nonlife_december_mode() and not has_nonlife_dec_data():
+        if nonlife_december_mode() and not has_nonlife_dec_company(comp_name):
             return nonlife_company_display_name(comp_name) or comp_name
         return None
     # 2) 12월 시책지가 올라온 생보사는 그대로 서빙 (푸본현대가 '현대'로 잡히지 않게 먼저 확인)
@@ -3997,7 +4019,7 @@ def dec_flyer_pending_name(comp_name: str) -> Optional[str]:
     # 3) 나머지 손보사 표기(현대·메리츠·롯데 등)
     nonlife_name = nonlife_company_display_name(comp_name)
     if nonlife_name:
-        if nonlife_december_mode() and not has_nonlife_dec_data():
+        if nonlife_december_mode() and not has_nonlife_dec_company(comp_name):
             return nonlife_name
         return None
     # 4) 12월 시책지 미업로드 생보사
@@ -4023,7 +4045,8 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
                 return c, fn
 
     # 1-b. 계산에 쓰인 주차에 이 회사 전단지가 없으면, 그 회사 전단지가 있는 가장 최근 주차로 폴백 (v3.8.10)
-    _weeks_data = NONLIFE_WEEKLY_DATA.get("weeks", {}) or {}
+    #      12월 기준에서는 12월 주차 안에서만 찾는다 — 11월 전단지를 12월 화면에 띄우지 않는다 (v3.9.4)
+    _weeks_data = dec_nonlife_weeks() if nonlife_december_mode() else (NONLIFE_WEEKLY_DATA.get("weeks", {}) or {})
     _ceiling = week_index(target_week) if week_index(target_week) >= 0 else len(WEEK_LABELS)
     _order = sorted([w for w in _weeks_data if week_index(w) >= 0], key=week_index, reverse=True)
     for _wk in [w for w in _order if week_index(w) <= _ceiling]:
@@ -4053,7 +4076,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "한화생명" in c_norm:
         return "한화생명", "한화생명_12월.jpg"
     if "한화손" in c_norm:
-        return "한화손해보험", "한화손보_1주.jpg"
+        return "한화손해보험", "한화손보_12월_1주차.jpg"
     if "미래" in c_norm:
         return "미래에셋", "미래에셋_12월.jpg"
     if "라이나" in c_norm:
