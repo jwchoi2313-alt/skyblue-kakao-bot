@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.4")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.5")
 
 app.add_middleware(
     CORSMiddleware,
@@ -761,21 +761,21 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["현대해상", "현대"],
         "default_prod": "주력보종",
-        "flyer": "현대해상_1주.png",
+        "flyer": "현대해상_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원", "퍼펙트 20만원"]
     },
     "DB손보": {
         "category": "손해보험",
         "aliases": ["DB손해보험", "DB손보", "디비손보", "디비손", "동부화재"],
         "default_prod": "주력보종",
-        "flyer": "DB손보_1주.jpg",
+        "flyer": "DB손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원", "주력보종 20만원 연속포함"]
     },
     "KB손보": {
         "category": "손해보험",
         "aliases": ["KB손해보험", "KB손보", "케이비손보"],
         "default_prod": "주력보종",
-        "flyer": "KB손보_1주차.jpg",
+        "flyer": "KB손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "한화손보": {
@@ -789,35 +789,35 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["메리츠화재", "메리츠"],
         "default_prod": "인보험",
-        "flyer": "메리츠_11월_1주.jpg",
+        "flyer": "메리츠_12월_1주차.jpg",
         "recommendations": ["인보험 20만원", "인보험 10만원"]
     },
     "롯데손보": {
         "category": "손해보험",
         "aliases": ["롯데손해보험", "롯데손보", "롯데"],
         "default_prod": "주력보종",
-        "flyer": "롯데손보_1주.jpg",
+        "flyer": "롯데손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "흥국화재": {
         "category": "손해보험",
         "aliases": ["흥국화재"],
         "default_prod": "주력보종",
-        "flyer": "흥국화재_1주.jpg",
+        "flyer": "흥국화재_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "농협손보": {
         "category": "손해보험",
         "aliases": ["농협손해보험", "농협손보"],
         "default_prod": "주력보종",
-        "flyer": "농협손보_1주.jpg",
+        "flyer": "농협손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "하나손보": {
         "category": "손해보험",
         "aliases": ["하나손해보험", "하나손보"],
         "default_prod": "주력보종",
-        "flyer": "하나손보_1주.jpg",
+        "flyer": "하나손보_12월_1주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
 
@@ -827,8 +827,8 @@ ALL_COMPANIES = {
         "aliases": ["흥국생명", "흥국"],
         "default_prod": "오튼튼",
         "default_term": "20년납",
-        "flyer": "흥국생명_11월.png",
-        "recommendations": ["오튼튼 20만 20년납", "오튼튼 20만 10-11월 연속포함", "오튼튼 20만 핑크멤버스 포함", "다사랑 20만 20년납"]
+        "flyer": "흥국생명_12월.jpg",
+        "recommendations": ["오튼튼 20만 20년납", "오튼튼 20만 11-12월 연속포함", "오튼튼 20만 핑크멤버스 포함", "다사랑 20만 20년납"]
     },
     "한화생명": {
         "category": "생명보험",
@@ -867,7 +867,7 @@ ALL_COMPANIES = {
         "aliases": ["라이나생명", "라이나"],
         "default_prod": "새로담는건강보험",
         "default_term": "20년납",
-        "flyer": "라이나생명_11월.png",
+        "flyer": "라이나생명_12월.jpg",
         "recommendations": ["새로담는건강 20만", "브레인케어 10만", "THE채우는종신 10년납 일반 20만", "THE채우는종신 7년납 20만"]
     },
     "미래에셋": {
@@ -915,7 +915,7 @@ ALL_COMPANIES = {
         "aliases": ["KDB생명", "KDB"],
         "default_prod": "버팀목",
         "default_term": "10년납",
-        "flyer": "KDB생명_11월.jpg",
+        "flyer": "KDB생명_12월.jpg",
         "recommendations": ["버팀목 20만", "버팀목 10만"]
     },
     "ABL생명": {
@@ -1936,14 +1936,16 @@ def search_life_product(company: str, query: str, term: str = "") -> Optional[Di
 # ==========================================
 CURRENT_MONTH_LABEL = "12월"
 
-# 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-12-02 기준 15개 사 —
-#   동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 7개 사 + 신한라이프 종신 추가, v3.9.3)
+# 12월 원수사 시책지가 실제 업로드된 생보사 (드라이브 ☆시책, 2026-12-02 v3.9.5 기준 18개 사 —
+#   동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명 7개 사 + 신한라이프 종신 추가(v3.9.3)
+#   + 흥국생명·라이나생명·KDB생명 3개 사(v3.9.5))
 DEC_LIFE_FLYER_KEYS = ('db', '디비', '동부', '교보', '농협', '메트', '푸본', '한화', '신한',
-                       '동양', '하나', '미래', 'kb', 'im', 'ibk', 'abl')
+                       '동양', '하나', '미래', 'kb', 'im', 'ibk', 'abl',
+                       '흥국', '라이나', 'kdb')
 
 # 12월 시책지 미업로드 생보사 (11월 요율 사용 금지 → 원수사 시상 0원)
 DEC_LIFE_PENDING_NAMES = [
-    '흥국생명', '삼성생명', '라이나생명', 'KDB생명', '처브라이프',
+    '삼성생명', '처브라이프',
 ]
 
 # 12월 주차 시책지가 0건인 손해보험 9개 사
@@ -1967,7 +1969,8 @@ def is_dec_life_flyer_registered(comp_name: str) -> bool:
     if not c:
         return False
     if 'kdb' in c:
-        return False
+        # KDB생명은 'db'·'kb' 키에 걸리지 않게 따로 판정한다 (v3.9.5: 12월 시책지 입고 → 등록)
+        return 'kdb' in DEC_LIFE_FLYER_KEYS
     if any(k in c for k in ('손보', '손해보험', '화재')):
         return False
     return any(k in c for k in DEC_LIFE_FLYER_KEYS)
@@ -2125,14 +2128,24 @@ def pending_life_incentive(comp_name: str, product_name: str, term: str = "", pr
 
 
 def resolve_kdb_pension_week_bonus(now: Optional[datetime.datetime] = None) -> Tuple[str, float]:
-    """KDB 더!행복플러스UP연금 출시기념 추가시상 주차 판정 (v3.8.13).
+    """KDB 연금보험 2종 조기가동 추가시상 주차 판정 (v3.8.13 → 12월 v3.9.5).
 
-    11월 시책지: 1주차(11/1~7) 월납초회×70%, 2주차(8~14) ×50%, 3주차(15~20) ×30%,
-    10년납 이상 한함 · 13회차 지급 · 신상품(더!행복플러스UP연금) 한정.
+    12월 시책지(flyers/KDB생명_12월.jpg): 연금보험 2종(더!행복드림변액연금·더!행복플러스UP연금)
+      · 1주차(12/1~5) 월납초회×70% / 2주차(6~12일)×50% / 3주차(13~18일)×30%
+      · 10년납 이상 한함 · 13회차 지급
     반환: (주차 라벨, 요율) — 해당 주차가 없으면 요율 0.
     """
     if now is None:
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    if now.year == 2026 and now.month == 12:
+        d = now.day
+        if 1 <= d <= 5:
+            return "12월 1주차(12/1~5)", 0.7
+        if 6 <= d <= 12:
+            return "12월 2주차(12/6~12)", 0.5
+        if 13 <= d <= 18:
+            return "12월 3주차(12/13~18)", 0.3
+        return "12월 3주차 이후(12/19~)", 0.0
     if now.month != 11 or now.year != 2026:
         return "11월 시책 기간 외", 0.0
     d = now.day
@@ -2238,6 +2251,31 @@ def _shinhan_dec_tier(table: list, premium: int) -> int:
     return amount
 
 
+# ── 2026년 12월 흥국생명 1~2주차 시상 (flyers/흥국생명_12월.jpg, v3.9.5) ──
+#   익월 건강보험 400% / 13회차: 전략6종 특별 + 1~2주차 가동 + 11~12월 연속가동 + 핑크멤버스
+#   · 표준형 상품은 산출액의 50% 인정 · 종신·저축성은 시책비 지급제외(0원)
+HK_DEC_STRAT_KEYS = ('오튼튼', '3.10.5', '3.8.5.5', '3.6.5.1', '치매담은')
+HK_DEC_WEEK_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
+                     (500000, 3000000), (700000, 4200000), (1000000, 7000000)]
+HK_DEC_STRAT_TIERS = [(100000, 200000), (200000, 400000), (300000, 600000),
+                      (500000, 1000000), (700000, 1400000), (1000000, 2000000)]
+HK_DEC_CONT_TIERS = [(100000, 400000), (200000, 800000), (300000, 1200000),
+                     (500000, 3000000), (700000, 4200000), (1000000, 6000000)]
+HK_DEC_PINK_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
+                     (500000, 2500000), (700000, 3500000), (1000000, 5000000)]
+
+
+def _dec_tier_amount(table: list, premium: int) -> int:
+    """12월 시책지 구간표(달성구간, 시상금)에서 해당 월납보험료의 시상금."""
+    if premium <= 0:
+        return 0
+    amount = 0
+    for need, pay in table:
+        if premium >= need:
+            amount = pay
+    return amount
+
+
 def get_life_incentive(comp_name: str, product_name: str, term: str = "", premium: int = 200000, incentive_type: str = "전략", continuous_mode: str = "none", contract_type: str = "개인", gubun: str = "") -> Dict[str, Any]:
     """17개 생보사 시책표 정밀 판정 (v3.9.2: 전 회사 12월 기준).
 
@@ -2304,74 +2342,66 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         # 11월 시책지에 이름이 없는 메트 상품 → 0원
         return no_life_incentive(comp_name, product_name)
 
-    # 2. 흥국생명 (10~11월 연속가동 & 핑크멤버스 2종 연속시상)
+    # 2. 흥국생명 (12월 1~2주차 시상 — flyers/흥국생명_12월.jpg, v3.9.5)
+    #    익월 건강보험 400% + 13회차: 전략6종특별/1~2주차가동/11~12월연속가동/핑크멤버스
     elif '흥국' in comp:
-        # 11월 흥국 시책지 하단: "시책비 지급제외 — 종신보험, 저축성보험, 단체보험…"
-        # → 종신 계열(리턴100종신·플렉스리턴100종신·미리받는트리플더블업건강종신)은 시책 0원.
+        # 시책지 하단: "시책비 지급제외 — 종신보험, 저축성보험, 단체보험…"
         if '종신' in prod:
             return {"next_month": 0.0, "split": 0.0, "total": 0.0,
-                    "basis": "11월 흥국 시책지 시책비 지급제외(종신보험) — 시상 0원",
+                    "basis": "12월 흥국 시책지 시책비 지급제외(종신보험) — 시상 0원",
                     "cont_bonus": 0.0, "cont_desc": "", "not_listed": True}
-        is_strat = (incentive_type == "전략" or any(k in prod for k in ['오튼튼', '다사랑', '치매', '암', '건강', '3.10.5']))
-        base_next = 4.0
-        sky_next = 0.0
-        sky_health_desc = ""
-        if is_strat:
-            if premium >= 200000:
-                sky_next = 2.0
-                sky_health_desc = "SKY본사200"
-            elif premium >= 100000:
-                sky_next = 1.0
-                sky_health_desc = "SKY본사100"
-        install_period = 6.0
-        install_strat = 2.0 if is_strat else 0.0
-        
-        c1_amount = 0
-        if premium >= 1000000: c1_amount = 10000000
-        elif premium >= 700000: c1_amount = 7000000
-        elif premium >= 500000: c1_amount = 5000000
-        elif premium >= 300000: c1_amount = 1800000
-        elif premium >= 200000: c1_amount = 1200000
-        elif premium >= 100000: c1_amount = 600000
-        elif premium >= 50000: c1_amount = 300000
-        
-        c2_amount = 0
-        if premium >= 1000000: c2_amount = 5000000
-        elif premium >= 700000: c2_amount = 3500000
-        elif premium >= 500000: c2_amount = 2500000
-        elif premium >= 300000: c2_amount = 1500000
-        elif premium >= 200000: c2_amount = 1000000
-        elif premium >= 100000: c2_amount = 500000
+        # 표준형 상품은 산출액의 50% 인정 (시책지 하단 ③)
+        is_std = ('표준' in (gubun or '')) or ('표준' in prod)
+        std_mult = 0.5 if is_std else 1.0
+        is_strat = any(k in prod for k in HK_DEC_STRAT_KEYS)
 
+        base_next = 4.0 * std_mult
+        sky_next, sky_health_desc = get_sky_health_bonus(comp_name, product_name, premium)
+
+        week_amount = int(round(_dec_tier_amount(HK_DEC_WEEK_TIERS, premium) * std_mult))
+        strat_amount = int(round(_dec_tier_amount(HK_DEC_STRAT_TIERS, premium) * std_mult)) if is_strat else 0
+
+        c1_amount = int(round(_dec_tier_amount(HK_DEC_CONT_TIERS, premium) * std_mult))
+        c2_amount = int(round(_dec_tier_amount(HK_DEC_PINK_TIERS, premium) * std_mult))
+
+        week_rate = (week_amount / premium) if premium > 0 else 0.0
+        strat_rate = (strat_amount / premium) if premium > 0 else 0.0
         c1_rate = (c1_amount / premium) if premium > 0 else 0.0
         c2_rate = (c2_amount / premium) if premium > 0 else 0.0
 
         applied_cont_rate = 0.0
         applied_desc = ""
-        c_mode = continuous_mode.lower()
-        if "c1" in c_mode or "10-11" in c_mode or "10월연속" in c_mode or "연속가동" in c_mode:
+        c_mode = (continuous_mode or "none").lower()
+        if "c1" in c_mode or "11-12" in c_mode or "10-11" in c_mode or "10월연속" in c_mode or "11월연속" in c_mode or "연속가동" in c_mode:
             applied_cont_rate = c1_rate
-            applied_desc = f"[10~11월 연속가동 +{c1_amount//10000}만 원({int(c1_rate*100)}%) 합산]"
+            applied_desc = f"[11~12월 연속가동 +{c1_amount//10000}만 원({int(round(c1_rate*100))}%) 합산]"
         elif "c2" in c_mode or "핑크" in c_mode:
             applied_cont_rate = c2_rate
-            applied_desc = f"[핑크멤버스 +{c2_amount//10000}만 원({int(c2_rate*100)}%) 합산]"
+            applied_desc = f"[핑크멤버스 +{c2_amount//10000}만 원({int(round(c2_rate*100))}%) 합산]"
         elif "both" in c_mode or "all" in c_mode or "full" in c_mode or "풀" in c_mode or "모두" in c_mode or "둘다" in c_mode or "연속포함" in c_mode or c_mode == "true":
             applied_cont_rate = c1_rate + c2_rate
-            applied_desc = f"[연속 2종 모두포함 +{(c1_amount+c2_amount)//10000}만 원({int((c1_rate+c2_rate)*100)}%) 합산]"
+            applied_desc = f"[연속 2종 모두포함 +{(c1_amount+c2_amount)//10000}만 원({int(round((c1_rate+c2_rate)*100))}%) 합산]"
 
-        basis = f"익월 {int((base_next+sky_next)*100)}%(원수사400+{sky_health_desc}) + 13회차 {int((install_period+install_strat)*100)}%(1~3주600+전략{int(install_strat*100)})"
+        split_parts = [f"1~2주차가동 {int(round(week_rate*100))}%"]
+        if strat_rate > 0:
+            split_parts.append(f"전략6종특별 {int(round(strat_rate*100))}%")
+        split_rate = week_rate + strat_rate + applied_cont_rate
+        basis = (f"익월 {int(round((base_next+sky_next)*100))}%(원수사{int(round(base_next*100))}+{sky_health_desc or 'SKY본사0'})"
+                 f" + 13회차 {int(round((week_rate+strat_rate)*100))}%({' + '.join(split_parts)})")
+        if is_std:
+            basis += " · 표준형 50% 인정"
         if applied_desc:
             basis += f" {applied_desc}"
 
         return {
             "next_month": base_next + sky_next,
-            "split": install_period + install_strat + applied_cont_rate,
-            "total": base_next + sky_next + install_period + install_strat + applied_cont_rate,
+            "split": split_rate,
+            "total": base_next + sky_next + split_rate,
             "basis": basis,
             "c1_amount": c1_amount,
             "c2_amount": c2_amount,
             "cont_bonus": c1_rate + c2_rate,
-            "cont_desc": f"① 10~11월 연속가동(+{c1_amount//10000}만) ② 핑크멤버스(+{c2_amount//10000}만)",
+            "cont_desc": f"① 11~12월 연속가동(+{c1_amount//10000}만) ② 핑크멤버스(+{c2_amount//10000}만)",
             "is_heungkuk": True,
             "continuous_mode": continuous_mode
         }
@@ -2813,7 +2843,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                          "연말프로모션 12/14~31 최대 335만·여행포인트 최대 150만P는 별도",
         }
 
-    # 6. 라이나생명 (새로담는건강, 브레인케어, 치아/치매, 종신 완벽 판정)
+    # 6. 라이나생명 (12월 프로모션 — 새로담는건강·브레인케어·치아/치매·종신, v3.9.5)
     elif '라이나' in comp:
         if '새로담는' in prod or '브레인' in prod or ('건강' in prod and '종신' not in prod and '치아' not in prod):
             next_m = 3.0
@@ -2840,7 +2870,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             
             basis = f"익월 300%({int(premium*next_m):,}원) + 13회차 {int((base_split+split_rate_from_amount+core_rate)*100)}%(기본100+구간{split_amount//10000}만+핵심담보{int(core_rate*100)}%)"
             if applied_cont > 0:
-                basis += f" [10~11월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 합산]"
+                basis += f" [11~12월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 합산]"
                 
             return {
                 "next_month": next_m,
@@ -2848,7 +2878,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 "total": tot_rate,
                 "basis": basis,
                 "cont_bonus": cont_rate,
-                "cont_desc": f"10~11월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 추가 합산 가능"
+                "cont_desc": f"11~12월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 추가 합산 가능"
             }
         elif '치아' in prod or '치매' in prod or '암' in prod:
             next_m = 3.0
@@ -2870,7 +2900,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 else:
                     return {"next_month": 2.5, "split": 1.0, "total": 3.5, "basis": "익월 250% + 13회차 100% (THE착한간편종신 350%)", "cont_bonus": 0.0, "cont_desc": ""}
             elif '10년' in term:
-                return {"next_month": 3.0, "split": 6.5, "total": 9.5, "basis": "익월 300% + 13회차 650% (THE채우는종신 10년납 일반심사 950%)", "cont_bonus": 0.0, "cont_desc": ""}
+                return {"next_month": 3.0, "split": 7.0, "total": 10.0, "basis": "익월 300% + 13회차 700% (THE채우는종신 10년납 일반심사 1,000%)", "cont_bonus": 0.0, "cont_desc": ""}
             else:
                 return {"next_month": 2.5, "split": 1.0, "total": 3.5, "basis": "익월 250% + 13회차 100% (THE착한간편종신 350%)", "cont_bonus": 0.0, "cont_desc": ""}
         else:
@@ -3250,70 +3280,68 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             # 11월 푸본현대 시책지에 이름이 없는 상품 → 0원
             return no_life_incentive(comp_name, product_name)
 
-    # 11. KDB생명 (11월 시책지: 연금보험 2종 / 종신보험 4종 / 건강보험 2종 — 연금과 종신을 먼지 분리, v3.8.13)
+    # 11. KDB생명 (12월 시책지 — 연금보험 2종 / 종신보험 3종 / 건강보험 2종, v3.9.5)
     elif 'kdb' in comp:
-        # ── 연금보험 ─────────────────────────────────────────────
-        # 반드시 종신 판정보다 먼저 본다. '더!행복플러스UP연금'에 '행복플러스'가 들어 있어
-        # 종신 800% 분기로 새떤 버그가 있었다(2026-11-18 정우 님 지적).
+        m_y = re.search(r'(\d+)\s*년', term)
+        years = int(m_y.group(1)) if m_y else None
+        is_std = ('표준' in (gubun or '')) or ('표준' in prod)
+
+        def _kdb_dec(nm, sp, txt, pension=False):
+            """12월 KDB 공통 주석 적용 — 10년납 미만 50%(연금 제외), 표준형 50% 인정."""
+            mult = 1.0
+            notes = []
+            if not pension:
+                if years is not None and years < 10:
+                    mult *= 0.5
+                    notes.append("10년납 미만 50% 지급")
+                if is_std:
+                    mult *= 0.5
+                    notes.append("표준형 50% 인정")
+            if notes:
+                txt += " · " + " · ".join(notes)
+            return {"next_month": nm * mult, "split": sp * mult, "total": (nm + sp) * mult,
+                    "basis": txt, "cont_bonus": 0.0, "cont_desc": ""}
+
+        # ── 연금보험 ──────────────────────────────────────────────
+        # 반드시 종신 판정보다 먼저 본다 ('더!행복플러스UP연금'에 '행복플러스'가 들어 있음).
         if '연금' in prod or '행복드림' in prod or '행복플러스up' in prod:
-            # 영리한 변액연금: 11월 KDB 시책지 연금보험 2종(행복드림·행복플러스UP)에 없는 상품 → 0원
-            # (10년납 미만 150% 분기보다 먼저 봐야 한다)
+            # 영리한 변액연금: 12월 연금보험 2종(행복드림·행복플러스UP)에 없는 상품 → 0원
+            # ('연금3종(영리한·행복드림·행복플러스UP)' 병기 질의는 2종 요율로 계산)
             if '영리한' in prod and '3종' not in prod:
-                # '연금3종(영리한·행복드림·행복플러스UP)' 병기 질의는 시책 대상 2종 요율로 계산하고
-                # 영리한 단독 질의만 0원 처리한다.
                 return no_life_incentive(comp_name, product_name)
-            years = None
-            m_y = re.search(r'(\d+)\s*년', term)
-            if m_y:
-                years = int(m_y.group(1))
             if years is not None and years < 10:
-                return {"next_month": 1.5, "split": 0.0, "total": 1.5,
-                        "basis": "연금보험 10년납 미만: 익월 150% (13회차 시상 없음)",
-                        "cont_bonus": 0.0, "cont_desc": ""}
-            # 10년납 이상: 총 450% (익월 350% + 13회차 100%)
-            next_rate, split_rate = 3.5, 1.0
-            basis = "연금보험 10년납 이상 총 450% (익월 350% + 13회차 100%)"
-            is_up_new = ('행복플러스up' in prod) and ('영리한' not in prod) and ('행복드림' not in prod)
+                return _kdb_dec(1.5, 0.0, "연금보험 10년납 미만: 익월 150% (13회차 시상 없음)", pension=True)
+            # 10년납 이상: 익월 350% + 조기가동 주차 추가시상(13회차)
             week_label, week_rate = resolve_kdb_pension_week_bonus()
-            if is_up_new:
-                if week_rate > 0:
-                    split_rate += week_rate
-                    basis += f" + {week_label} 출시기념 추가시상 {int(round(week_rate*100))}% (월납초회 기준·13회차 지급·10년납 이상 한함)"
-                else:
-                    basis += f" (출시기념 주차 추가시상 {week_label} 적용 없음)"
-            elif '행복플러스up' in prod:
-                # 병기(연금 3종) 그룹: UP연금 지정이 아니므로 추가시상은 합산하지 않고 안내만
-                if week_rate > 0:
-                    basis += f" / 더!행복플러스UP연금 선택 시 {week_label} 추가 +{int(round(week_rate*100))}% (월납초회 기준·13회차 지급)"
-            elif '행복드림' in prod:
-                basis += " (출시기념 주차 추가시상은 더!행복플러스UP연금 한정)"
-            elif '영리한' in prod:
-                # 영리한 변액연금: 11월 시책지 연금보험 2종(행복드림·행복플러스UP)에 없는 상품 → 0원
-                return no_life_incentive(comp_name, product_name)
-            return {"next_month": next_rate, "split": split_rate, "total": next_rate + split_rate,
-                    "basis": basis, "cont_bonus": 0.0, "cont_desc": ""}
-        # ── 종신보험 ─────────────────────────────────────────────
+            basis = "연금보험 10년납 이상 익월 350%"
+            if week_rate > 0:
+                basis += (f" + {week_label} 조기가동 추가시상 {int(round(week_rate*100))}%"
+                          " (월납초회 기준·13회차 지급·10년납 이상 한정 · 연금보험 2종 공통)")
+            else:
+                basis += f" · 조기가동 추가시상 {week_label} 적용 없음"
+            return _kdb_dec(3.5, week_rate, basis, pension=True)
+        # ── 종신보험 ──────────────────────────────────────────────
         elif '행복세븐' in prod:
-            # 더!행복세븐종신: 11월 KDB 시책지 종신보험 4종에 없는 상품 → 0원
+            # 더!행복세븐종신: 12월 종신보험 3종에 없는 상품 → 0원
             return no_life_incentive(comp_name, product_name)
         elif '행복플러스' in prod:
-            return {"next_month": 4.0, "split": 4.0, "total": 8.0, "basis": "종신 총 800% (익월 400% + 13회차 400% · 10/20년납 일반·간편)", "cont_bonus": 0.0, "cont_desc": ""}
+            return _kdb_dec(4.0, 4.0, "종신 총 800% (익월 400% + 13회차 400% · 더!행복플러스종신 10/20년 일반·간편)")
         elif '서포트100' in prod:
             is_ganpyeon = '간편' in gubun or '간편' in prod
             if '20년' in term:
                 if is_ganpyeon:
-                    return {"next_month": 4.0, "split": 4.0, "total": 8.0, "basis": "서포트100건강종신 간편심사형 20년납 총 800% (익월 400% + 13회차 400%)", "cont_bonus": 0.0, "cont_desc": ""}
-                return {"next_month": 4.0, "split": 6.0, "total": 10.0, "basis": "서포트100건강종신 일반형 20년납 총 1,000% (익월 400% + 13회차 600%)", "cont_bonus": 0.0, "cont_desc": ""}
+                    return _kdb_dec(4.0, 4.0, "서포트100건강종신 간편심사형 20년납 총 800% (익월 400% + 13회차 400%)")
+                return _kdb_dec(4.0, 6.0, "서포트100건강종신 일반형 20년납 총 1,000% (익월 400% + 13회차 600%)")
             if is_ganpyeon:
-                return {"next_month": 3.0, "split": 2.0, "total": 5.0, "basis": "서포트100건강종신 간편심사형 10/15년납 총 500% (익월 300% + 13회차 200%)", "cont_bonus": 0.0, "cont_desc": ""}
-            return {"next_month": 3.0, "split": 4.0, "total": 7.0, "basis": "서포트100건강종신 일반형 10/15년납 총 700% (익월 300% + 13회차 400%)", "cont_bonus": 0.0, "cont_desc": ""}
+                return _kdb_dec(3.0, 2.0, "서포트100건강종신 간편심사형 10/15년납 총 500% (익월 300% + 13회차 200%)")
+            return _kdb_dec(3.0, 4.0, "서포트100건강종신 일반형 10/15년납 총 700% (익월 300% + 13회차 400%)")
         elif any(k in prod for k in ['더블찬스', '무심사버팀목']):
-            return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "종신 익월 200% (5/7/10년납)", "cont_bonus": 0.0, "cont_desc": ""}
+            return _kdb_dec(2.0, 0.0, "종신 익월 200% (더블찬스종신Ⅱ 5/7/10년납)")
         elif any(k in prod for k in ['라이프핏', '암만생각해도', '암보험']):
-            return {"next_month": 5.0, "split": 7.0, "total": 12.0, "basis": "건강보험 총 1,200% (익월 500% + 13회차 700%)", "cont_bonus": 0.0, "cont_desc": ""}
+            return _kdb_dec(5.0, 7.0, "건강보험 총 1,200% (익월 500% + 13회차 700%) · 다건시상(2건100·3건150·5건↑200%)·특약10개↑ 보너스 300%는 건수·담보 조건 별도")
         else:
             # 버팀목 NEW케어보험·버팀목 치매보장·트리플찬스종신 등
-            # 11월 KDB 시책지(종신 4종)에 이름이 없는 상품 → 0원
+            # 12월 KDB 시책지(연금 2종·종신 3종·건강 2종)에 이름이 없는 상품 → 0원
             return no_life_incentive(comp_name, product_name)
 
     # 12. ABL생명
@@ -3895,35 +3923,35 @@ FLYER_MAP = {
     "KB생명": "KB라이프_12월.jpg",
     "케이비라이프": "KB라이프_12월.jpg",
     "케이비생명": "KB라이프_12월.jpg",
-    "라이나생명": "라이나생명_11월.png",
-    "라이나": "라이나생명_11월.png",
+    "라이나생명": "라이나생명_12월.jpg",
+    "라이나": "라이나생명_12월.jpg",
     "한화생명": "한화생명_12월.jpg",
     "한화": "한화생명_12월.jpg",
-    "흥국생명": "흥국생명_11월.png",
-    "흥국": "흥국생명_11월.png",
+    "흥국생명": "흥국생명_12월.jpg",
+    "흥국": "흥국생명_12월.jpg",
     "DB생명": "DB생명_12월.jpg",
     "동부생명": "DB생명_12월.jpg",
     "디비생명": "DB생명_12월.jpg",
-    "DB손해보험": "DB손보_1주.jpg",
-    "DB손보": "DB손보_1주.jpg",
-    "디비손보": "DB손보_1주.jpg",
-    "디비": "DB손보_1주.jpg",
-    "현대해상": "현대해상_1주.png",
-    "현대": "현대해상_1주.png",
-    "KB손보": "KB손보_1주차.jpg",
-    "KB손해보험": "KB손보_1주차.jpg",
+    "DB손해보험": "DB손보_12월_1주차.jpg",
+    "DB손보": "DB손보_12월_1주차.jpg",
+    "디비손보": "DB손보_12월_1주차.jpg",
+    "디비": "DB손보_12월_1주차.jpg",
+    "현대해상": "현대해상_12월_1주차.jpg",
+    "현대": "현대해상_12월_1주차.jpg",
+    "KB손보": "KB손보_12월_1주차.jpg",
+    "KB손해보험": "KB손보_12월_1주차.jpg",
     "한화손보": "한화손보_12월_1주차.jpg",
     "한화손해보험": "한화손보_12월_1주차.jpg",
-    "메리츠": "메리츠_11월_1주.jpg",
-    "메리츠화재": "메리츠_11월_1주.jpg",
+    "메리츠": "메리츠_12월_1주차.jpg",
+    "메리츠화재": "메리츠_12월_1주차.jpg",
     "동양생명": "동양생명_12월.jpg",
     "동양": "동양생명_12월.jpg",
     "교보생명": "교보생명_12월.jpg",
     "교보": "교보생명_12월.jpg",
     "농협생명": "농협생명_12월.jpg",
     "농협": "농협생명_12월.jpg",
-    "KDB생명": "KDB생명_11월.jpg",
-    "KDB": "KDB생명_11월.jpg",
+    "KDB생명": "KDB생명_12월.jpg",
+    "KDB": "KDB생명_12월.jpg",
     "푸본현대": "푸본현대_12월.jpg",
     "푸본": "푸본현대_12월.jpg",
     "미래에셋": "미래에셋_12월.jpg",
@@ -3935,13 +3963,13 @@ FLYER_MAP = {
     "하나생명": "하나생명_12월.jpg",
     "IBK연금": "IBK연금_12월.jpg",
     "IM라이프": "IM라이프_12월.jpg",
-    "롯데손보": "롯데손보_1주.jpg",
-    "롯데": "롯데손보_1주.jpg",
-    "하나손보": "하나손보_1주.jpg",
-    "하나손해보험": "하나손보_1주.jpg",
-    "농협손보": "농협손보_1주.jpg",
-    "농협손해보험": "농협손보_1주.jpg",
-    "흥국화재": "흥국화재_1주.jpg",
+    "롯데손보": "롯데손보_12월_1주차.jpg",
+    "롯데": "롯데손보_12월_1주차.jpg",
+    "하나손보": "하나손보_12월_1주차.jpg",
+    "하나손해보험": "하나손보_12월_1주차.jpg",
+    "농협손보": "농협손보_12월_1주차.jpg",
+    "농협손해보험": "농협손보_12월_1주차.jpg",
+    "흥국화재": "흥국화재_12월_1주차.jpg",
     "SKY": "SKY_12월.jpg",
     "스카이블루에셋": "SKY_12월.jpg",
     "SKY시상": "SKY_12월.jpg"
@@ -4062,17 +4090,17 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "신한생명" in c_norm or "신한라이프" in c_norm or c_norm == "신한":
         return "신한라이프", "신한라이프_12월.png"
     if "kb손" in c_norm:
-        return "KB손해보험", "KB손보_1주차.jpg"
+        return "KB손해보험", "KB손보_12월_1주차.jpg"
     if "kdb" in c_norm:
-        return "KDB생명", "KDB생명_11월.jpg"
+        return "KDB생명", "KDB생명_12월.jpg"
     if "db생명" in c_norm or "동부생명" in c_norm or "디비생명" in c_norm:
         return "DB생명", "DB생명_12월.jpg"
     if "db손" in c_norm or "동부화재" in c_norm or "디비손" in c_norm:
-        return "DB손해보험", "DB손보_1주.jpg"
+        return "DB손해보험", "DB손보_12월_1주차.jpg"
     if "흥국생명" in c_norm:
-        return "흥국생명", "흥국생명_11월.png"
+        return "흥국생명", "흥국생명_12월.jpg"
     if "흥국화재" in c_norm:
-        return "흥국화재", "흥국화재_1주.jpg"
+        return "흥국화재", "흥국화재_12월_1주차.jpg"
     if "한화생명" in c_norm:
         return "한화생명", "한화생명_12월.jpg"
     if "한화손" in c_norm:
@@ -4080,7 +4108,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "미래" in c_norm:
         return "미래에셋", "미래에셋_12월.jpg"
     if "라이나" in c_norm:
-        return "라이나생명", "라이나생명_11월.png"
+        return "라이나생명", "라이나생명_12월.jpg"
     if "메트" in c_norm:
         return "메트라이프", "메트라이프_12월.jpg"
 
@@ -4253,8 +4281,8 @@ def continuous_phrase(mode: str) -> str:
     m = (mode or "none").lower()
     if m in ("c2", "핑크"):
         return "핑크멤버스 포함"
-    if m in ("c1", "10-11"):
-        return "10-11월 연속포함"
+    if m in ("c1", "10-11", "11-12"):
+        return "11-12월 연속포함"
     if "both" in m or "all" in m or m in ("full", "true"):
         return "풀연속포함"
     return ""
@@ -4602,7 +4630,7 @@ def build_heungkuk_continuous_inquiry_response() -> Dict[str, Any]:
     base = f"흥국생명 {prod} 20만원 {term}".strip()
 
     quick_replies = [
-        {"messageText": f"{base} 10-11월 연속포함", "action": "message", "label": "🔥 10~11월연속"},
+        {"messageText": f"{base} 11-12월 연속포함", "action": "message", "label": "🔥 11~12월연속"},
         {"messageText": f"{base} 핑크멤버스 포함", "action": "message", "label": "🌸 핑크멤버스"},
         {"messageText": f"{base} 풀연속포함", "action": "message", "label": "💎 둘다포함"},
         {"messageText": base, "action": "message", "label": "단건 시상"},
@@ -4612,10 +4640,10 @@ def build_heungkuk_continuous_inquiry_response() -> Dict[str, Any]:
     guide_text = (
         "🔥 흥국생명 연속시상 안내\n\n"
         "흥국생명 연속시상은 2종입니다.\n"
-        "① 10~11월 연속가동 (전월 10만원↑ 달성 시)\n"
+        "① 11~12월 연속가동 (전월 10만원↑ 달성 시)\n"
         "② 핑크멤버스 연속시상\n\n"
         "상품과 월 보험료를 함께 입력하시면 연속 조건까지 합산해 계산해 드립니다.\n"
-        f"(예: `흥국생명 {prod} 20만 {term} 10-11월 연속포함`)\n\n"
+        f"(예: `흥국생명 {prod} 20만 {term} 11-12월 연속포함`)\n\n"
         "아래 버튼으로 바로 확인하실 수 있습니다!"
     )
     return {
@@ -5474,9 +5502,9 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
             })
         if "c1" not in c_mode and "both" not in c_mode and "all" not in c_mode and c1_man > 0:
             quick_replies.append({
-                "messageText": " ".join(x for x in ["흥국생명", prod, prem_str, term, "10-11월 연속포함"] if x),
+                "messageText": " ".join(x for x in ["흥국생명", prod, prem_str, term, "11-12월 연속포함"] if x),
                 "action": "message",
-                "label": f"🔥 10~11월연속 (+{c1_man}만)"
+                "label": f"🔥 11~12월연속 (+{c1_man}만)"
             })
         if "c2" not in c_mode and "both" not in c_mode and "all" not in c_mode and c2_man > 0:
             quick_replies.append({
@@ -5550,7 +5578,7 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
     elif month_pending:
         basis_text += f"\n(※ 12월 기준 · {comp} 원수사 시책지 업로드 대기중 — 원수사 시상 0원. 수수료는 S환산 기준 정상 계산)"
     elif is_heungkuk and c_mode == "none":
-        basis_text += f"\n(※ 10~11월 연속가동 또는 핑크멤버스 연속 시책은 아래 퀵버튼을 눌러 합산하실 수 있습니다)"
+        basis_text += f"\n(※ 11~12월 연속가동 또는 핑크멤버스 연속 시책은 아래 퀵버튼을 눌러 합산하실 수 있습니다)"
     elif not is_heungkuk and c_mode == "none" and cont_bonus_rate > 0:
         basis_text += f"\n(※ 연속가동 시상은 아래 [🔥 연속포함] 버튼을 누르면 즉시 합산됩니다)"
 
@@ -6144,7 +6172,7 @@ async def handle_kakao_skill_request(request: Request):
         continuous_mode = "none"
         if "핑크" in utterance:
             continuous_mode = "c2"
-        elif any(kw in utterance for kw in ['10-11', '10월연속', '연속가동']):
+        elif any(kw in utterance for kw in ['10-11', '11-12', '10월연속', '11월연속', '연속가동']):
             continuous_mode = "c1"
         elif any(kw in utterance for kw in ['풀', '모두', '둘다', '전체', '연속포함', '연속', '연계']):
             continuous_mode = "both"
