@@ -944,7 +944,7 @@ ALL_COMPANIES = {
     },
     "IM라이프": {
         "category": "생명보험",
-        "aliases": ["IM라이프", "IM"],
+        "aliases": ["IM라이프", "IM", "아이엠라이프", "아이엠생명", "아이엠"],
         "default_prod": "당당한인생",
         "default_term": "7년납",
         "flyer": "IM라이프_12월.jpg",
@@ -1251,6 +1251,14 @@ for d in LIFE_PRODUCTS:
             for token in ['플러스', 'plus']:
                 if token in k:
                     search_keys.add(k.replace(token, ''))
+        # 12월 신상품 하나플러스 건강종신(암종신) — 시책지 표기 '암종신'으로도 찾게 한다
+        if '하나플러스건강종신' in norm_p:
+            search_keys.update([normalize_text(k) for k in [
+                '암종신', '하나암종신', '하나플러스건강종신보험', '하나플러스암종신', '플러스건강종신'
+            ]])
+        # 12월 신상품 교보(간편)가치더함종신 — 현장 표기
+        if '가치더함' in prod:
+            search_keys.update([normalize_text(k) for k in ['가치더함종신보험', '교보가치더함', '가치더함']])
         if '더블업' in prod:
             search_keys.update([normalize_text(k) for k in [
                 '더블업', '더블업암', '더블업암치료', '더블업암치료보장', '더블업암치료보장간편포함', '더블업보장',
