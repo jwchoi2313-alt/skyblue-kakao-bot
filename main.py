@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
 - 카카오 i 오픈빌더 ItemCard 영수증 포맷 및 퀵리플라이 원클릭 전환
@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.6")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.7")
 
 app.add_middleware(
     CORSMiddleware,
@@ -650,11 +650,62 @@ def nonlife_month_label() -> str:
         return CURRENT_MONTH_LABEL
 
 
+def _parse_dec_period(period: str):
+    """'12.07 ~ 12.11' → (1207, 1211). 형식이 다르면 None (v3.9.7)."""
+    m = re.match(r'\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*~\s*(\d{1,2})\s*\.\s*(\d{1,2})', period or '')
+    if not m:
+        return None
+    return (int(m.group(1)) * 100 + int(m.group(2)), int(m.group(3)) * 100 + int(m.group(4)))
+
+
+def dec_period_week(now: Optional[datetime.datetime] = None) -> Optional[str]:
+    """12월 시책지에 인쇄된 적용 기간으로 '오늘의 주차'를 판정 (v3.9.7).
+
+    손보 시책 주차 경계가 달력 기준(1~8 / 9~15 / 16~22 / 23~)과 다르다 — 12월 1주차는
+    12.01~12.06, 2주차는 12.07~12.11(12/12~13 전산통합으로 수납 중단)로 인쇄됐다.
+    달력 함수만 쓰면 12/7에도 이미 끝난 1주차 시책으로 계산된다.
+    기간이 인쇄된 주차만 대상으로 하고, 오늘이 모든 기간 밖이면 다음 주차(대기중 표기용)를 돌려준다.
+    """
+    now = now or datetime.datetime.now()
+    if now.month != 12:
+        return None
+    today = now.month * 100 + now.day
+    known = []
+    for wk, w_obj in (dec_nonlife_weeks() or {}).items():
+        idx = week_index(wk)
+        rng = _parse_dec_period((w_obj or {}).get("period"))
+        if idx >= 0 and rng:
+            known.append((idx, wk, rng))
+    if not known:
+        return None
+    known.sort()
+    for idx, wk, (s, e) in known:
+        if s <= today <= e:
+            return wk
+    if today < known[0][2][0]:
+        return known[0][1]
+    later = [k for k in known if k[2][1] < today]
+    if later:
+        nxt = later[-1][0] + 1
+        for wk in WEEK_LABELS:
+            if week_index(wk) == nxt:
+                return wk
+        return later[-1][1]
+    return known[-1][1]
+
+
 def nonlife_target_week(now: Optional[datetime.datetime] = None) -> str:
-    """대기 기준 주차 — 12월 기준인데 날짜가 아직 11월이면 12월 1주차로 본다 (v3.9.1)."""
+    """대기 기준 주차 — 12월 기준인데 날짜가 아직 11월이면 12월 1주차로 본다 (v3.9.1).
+
+    v3.9.7: 12월에는 전단지 적용 기간(months.2026-12.weeks.*.period)으로 판정한다.
+    """
     now = now or datetime.datetime.now()
     if nonlife_december_mode() and now.year == 2026 and now.month < 12:
         return "1주차"
+    if nonlife_december_mode():
+        wk = dec_period_week(now)
+        if wk:
+            return wk
     return current_calendar_week(now)
 
 
@@ -782,7 +833,7 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["한화손해보험", "한화손보"],
         "default_prod": "주력보종",
-        "flyer": "한화손보_12월_1주차.jpg",
+        "flyer": "한화손보_12월_2주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "메리츠": {
@@ -3948,8 +3999,8 @@ FLYER_MAP = {
     "현대": "현대해상_12월_1주차.jpg",
     "KB손보": "KB손보_12월_1주차.jpg",
     "KB손해보험": "KB손보_12월_1주차.jpg",
-    "한화손보": "한화손보_12월_1주차.jpg",
-    "한화손해보험": "한화손보_12월_1주차.jpg",
+    "한화손보": "한화손보_12월_2주차.jpg",
+    "한화손해보험": "한화손보_12월_2주차.jpg",
     "메리츠": "메리츠_12월_1주차.jpg",
     "메리츠화재": "메리츠_12월_1주차.jpg",
     "동양생명": "동양생명_12월.jpg",
@@ -4112,7 +4163,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "한화생명" in c_norm:
         return "한화생명", "한화생명_12월.jpg"
     if "한화손" in c_norm:
-        return "한화손해보험", "한화손보_12월_1주차.jpg"
+        return "한화손해보험", "한화손보_12월_2주차.jpg"
     if "미래" in c_norm:
         return "미래에셋", "미래에셋_12월.jpg"
     if "라이나" in c_norm:
