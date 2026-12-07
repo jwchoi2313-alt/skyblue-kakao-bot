@@ -7,6 +7,7 @@ import urllib.error
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
+- v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
 - 카카오 i 오픈빌더 ItemCard 영수증 포맷 및 퀵리플라이 원클릭 전환
 """
@@ -22,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.7")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.8")
 
 app.add_middleware(
     CORSMiddleware,
@@ -41,7 +42,11 @@ import datetime
 import urllib.error
 import threading
 
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN") or base64.b64decode("Z2hwX2l5cEtoQ1Z2aFZ4TnRlb2ptclBMM1psVlR2bkZIMWdzMGV6").decode("utf-8")
+# v3.9.8 보안: 코드에 박혀 있던 GitHub 토큰(공개 저장소 노출로 이미 폐기·401)을 제거했다.
+# 이제 토큰은 Render 환경변수 GITHUB_TOKEN으로만 주입하며, 없으면 GitHub 동기화를 건너뛴다.
+GITHUB_TOKEN = (os.environ.get("GITHUB_TOKEN") or "").strip()
+# v3.9.8 보안: 저장소 비공개 전환에 맞춰 auth_db.json의 GitHub 커밋을 기본 차단한다.
+AUTH_PUSH_ENABLED = (os.environ.get("AUTH_PUSH_TO_GITHUB") or "0").strip() == "1"
 GITHUB_REPO = "jwchoi2313-alt/skyblue-kakao-bot"
 AUTH_FILE = "auth_db.json"
 
@@ -135,8 +140,28 @@ def get_now_kst() -> str:
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     return now.strftime("%Y-%m-%d %H:%M:%S")
 
+def _load_auth_db_local():
+    """GitHub 동기화를 쓸 수 없을 때(토큰 없음·저장소 비공개) 로컬 auth_db.json으로 폴백 (v3.9.8)."""
+    global AUTH_CACHE
+    if not os.path.exists(AUTH_FILE):
+        return
+    try:
+        with open(AUTH_FILE, "r", encoding="utf-8") as f:
+            AUTH_CACHE = json.load(f)
+        for k in ["admins", "participants", "blocked", "authorized_users"]:
+            if k not in AUTH_CACHE:
+                AUTH_CACHE[k] = [] if k == "admins" else {}
+        print(f"Auth DB loaded from local file. Participants: {len(AUTH_CACHE.get('participants', {}))}")
+    except Exception as e:
+        print(f"Error loading local auth DB: {e}")
+
+
 def load_auth_db():
     global AUTH_CACHE, AUTH_SHA
+    if not GITHUB_TOKEN:
+        print("GITHUB_TOKEN 미설정 — GitHub auth DB 동기화를 건너뛰고 로컬 파일을 사용합니다.")
+        _load_auth_db_local()
+        return
     url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{AUTH_FILE}"
     headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
@@ -188,6 +213,11 @@ def load_auth_db():
                 pass
 
 def _push_auth_to_github_worker(commit_msg: str):
+    # v3.9.8 보안: 참여자 명단·강퇴 목록(auth_db.json)을 저장소에 커밋하지 않는다(기본 차단).
+    # 필요하면 Render 환경변수 AUTH_PUSH_TO_GITHUB=1 로만 되살린다.
+    if not AUTH_PUSH_ENABLED or not GITHUB_TOKEN:
+        print(f"Auth push skipped ({commit_msg}) — AUTH_PUSH_TO_GITHUB={os.environ.get('AUTH_PUSH_TO_GITHUB', '0')}, token={'set' if GITHUB_TOKEN else 'none'}")
+        return
     global AUTH_SHA
     url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{AUTH_FILE}"
     headers = {
@@ -4226,7 +4256,7 @@ def build_flyer_response(comp_name: str, week: Optional[str] = None) -> Dict[str
     encoded_filename = urllib.parse.quote(filename)
     week_param = f"?week={urllib.parse.quote(week)}" if week else ""
     flyer_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{encoded_comp}{week_param}"
-    img_url = f"https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{encoded_filename}"
+    img_url = f"https://skyblue-kakao-bot.onrender.com/flyer-img/{encoded_filename}"
     
     month_label = "12월" if "_12월" in filename else "11월"
     return {
@@ -5799,14 +5829,13 @@ def health_check():
 @app.get("/flyer-img/{filename}")
 def get_flyer_img(filename: str):
     import os
-    import urllib.parse
-    from fastapi.responses import FileResponse, RedirectResponse
-    path = os.path.join("flyers", filename)
-    if os.path.exists(path):
+    from fastapi.responses import FileResponse, JSONResponse
+    safe_name = os.path.basename(filename)
+    path = os.path.join("flyers", safe_name)
+    if os.path.isfile(path):
         return FileResponse(path)
-    encoded_fn = urllib.parse.quote(filename)
-    raw_url = f"https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{encoded_fn}"
-    return RedirectResponse(raw_url)
+    # 저장소 비공개 전환(v3.9.8): raw.githubusercontent.com 폴백은 404가 되므로 제거.
+    return JSONResponse({"error": "not_found", "filename": safe_name}, status_code=404)
 
 
 def _pending_flyer_html(comp_name: str, week: Optional[str] = None) -> HTMLResponse:
@@ -5846,20 +5875,20 @@ def view_flyer_html(company_name: str, week: Optional[str] = None):
         return _pending_flyer_html(matched_k, week=week)
     month_label = "12월" if "_12월" in filename else "11월"
     encoded_filename = urllib.parse.quote(filename)
-    raw_cdn_url = f"https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{encoded_filename}"
-    local_img_url = f"/flyer-img/{filename}"
+    abs_img_url = f"https://skyblue-kakao-bot.onrender.com/flyer-img/{encoded_filename}"
+    local_img_url = f"/flyer-img/{encoded_filename}"
     week_str = f" ({week})" if week else ""
     
     if "신한" in matched_k and "_11월" in filename:
         pages = ["신한라이프_11월_p1.png", "신한라이프_11월_p2.png", "신한라이프_11월_p3.png"]
-        img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{p}" onerror="this.src=\'/flyer-img/{p}\'" alt="신한라이프 시책지 {i+1}페이지"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 3 페이지 ]</p></div>' for i, p in enumerate(pages)])
+        img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://skyblue-kakao-bot.onrender.com/flyer-img/{urllib.parse.quote(p)}" alt="신한라이프 시책지 {i+1}페이지"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 3 페이지 ]</p></div>' for i, p in enumerate(pages)])
     elif "신한" in matched_k and "신한라이프_12월" in filename:
         # 12월 신한라이프는 시책지 2종 — ① 1주차 건강시상 ② 상품별 익월 시상(GA소식지) (v3.9.3)
         pages = [("신한라이프_12월.png", "12월 1주차 건강시상 (13회차 구간·연속·연말 프로모션)"),
                  ("신한라이프_종신_12월.jpg", "12월 상품별 시상 (건강 익월 250% · 종신·정기·연금·변액)")]
-        img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://raw.githubusercontent.com/jwchoi2313-alt/skyblue-kakao-bot/main/flyers/{p}" onerror="this.src=\'/flyer-img/{p}\'" alt="신한라이프 {label}"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 2 · {label} ]</p></div>' for i, (p, label) in enumerate(pages)])
+        img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://skyblue-kakao-bot.onrender.com/flyer-img/{urllib.parse.quote(p)}" alt="신한라이프 {label}"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 2 · {label} ]</p></div>' for i, (p, label) in enumerate(pages)])
     else:
-        img_tags = f'<img src="{raw_cdn_url}" onerror="this.src=\'{local_img_url}\'" alt="{matched_k} 시책지">'
+        img_tags = f'<img src="{local_img_url}" alt="{matched_k} 시책지">'
         
     html = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -5930,7 +5959,7 @@ def view_flyer_html(company_name: str, week: Optional[str] = None):
     <div class="header">
         <h1 class="title">📑 {matched_k} {month_label} 공식 시책지</h1>
         <div class="btn-group">
-            <a class="action-btn secondary" href="{raw_cdn_url}" target="_blank">고화질 원본</a>
+            <a class="action-btn secondary" href="{abs_img_url}" target="_blank">고화질 원본</a>
             <a class="action-btn" href="{local_img_url}" download>다운로드</a>
         </div>
     </div>
@@ -5949,22 +5978,31 @@ def view_flyer_html(company_name: str, week: Optional[str] = None):
 # ==========================================
 # 0-1. 관리자 REST API (최총무 앱 전용)
 # ==========================================
+# v3.9.8 보안: 관리자 키를 코드에 두지 않고 Render 환경변수 ADMIN_KEY로만 받는다.
+# 값이 비어 있으면 관리자 API는 전부 unauthorized(비활성)로 응답한다.
+ADMIN_KEY = (os.environ.get("ADMIN_KEY") or "").strip()
+
+
+def _is_admin_key(key: Optional[str]) -> bool:
+    return bool(ADMIN_KEY) and key is not None and key.strip() == ADMIN_KEY
+
+
 @app.get("/admin/users")
 def get_admin_users(key: str = ""):
-    if key != "skyblue2026admin":
+    if not _is_admin_key(key):
         return {"error": "unauthorized"}
     return AUTH_CACHE
 
 @app.post("/admin/reload")
 def admin_reload(key: str = ""):
-    if key != "skyblue2026admin":
+    if not _is_admin_key(key):
         return {"error": "unauthorized"}
     load_auth_db()
     return {"ok": True, "msg": "Auth DB reloaded from GitHub"}
 
 @app.get("/admin/participants")
 def get_admin_participants(key: str = ""):
-    if key != "skyblue2026admin":
+    if not _is_admin_key(key):
         return {"error": "unauthorized"}
     parts = get_sorted_participants()
     for p in parts:
@@ -5985,7 +6023,7 @@ class InviteCodeApiRequest(BaseModel):
 @app.post("/admin/invite_code")
 async def admin_manage_invite_code(request: Request):
     data = await request.json()
-    if data.get("key") != "skyblue2026admin":
+    if not _is_admin_key(data.get("key")):
         return {"error": "unauthorized"}
     action = data.get("action", "get")
     if action == "set" and data.get("code"):
@@ -6000,7 +6038,7 @@ async def admin_manage_invite_code(request: Request):
 @app.post("/admin/block")
 async def admin_block_user(request: Request):
     data = await request.json()
-    if data.get("key") != "skyblue2026admin":
+    if not _is_admin_key(data.get("key")):
         return {"error": "unauthorized"}
     target = str(data.get("target", ""))
     ok, msg = block_user_by_target(target)
@@ -6009,7 +6047,7 @@ async def admin_block_user(request: Request):
 @app.post("/admin/unblock")
 async def admin_unblock_user(request: Request):
     data = await request.json()
-    if data.get("key") != "skyblue2026admin":
+    if not _is_admin_key(data.get("key")):
         return {"error": "unauthorized"}
     target = str(data.get("target", ""))
     ok, msg = unblock_user_by_target(target)
