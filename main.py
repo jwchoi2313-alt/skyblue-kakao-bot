@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.8")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.9")
 
 app.add_middleware(
     CORSMiddleware,
@@ -856,7 +856,7 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["KB손해보험", "KB손보", "케이비손보"],
         "default_prod": "주력보종",
-        "flyer": "KB손보_12월_1주차.jpg",
+        "flyer": "KB손보_12월_2주차.jpg",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "한화손보": {
@@ -3916,6 +3916,11 @@ def calculate_nonlife(
             comp_period = w1_data.get("period", "11.01 ~ 11.08")
             comp_week = "1주차"
 
+    # v3.9.9: 같은 주차라도 회사별 적용기간이 다르다 — 회사 전단지에 인쇄된 기간을 우선 표기
+    #         (12월 2주차: KB손보 12.07~12.13 / 한화손보 12.07~12.11)
+    if not month_pending and (comp_week_info or {}).get("period"):
+        comp_period = comp_week_info["period"]
+
     flyer_file = comp_week_info.get("flyer", ALL_COMPANIES.get(comp_matched, {}).get("flyer", f"{comp_matched}_1주.jpg"))
     inc_dict = comp_week_info.get(incentive_type, {})
     
@@ -3927,6 +3932,10 @@ def calculate_nonlife(
         inc_dict = NONLIFE_RULES.get('incentives', {}).get(comp_matched, {}).get(incentive_type, {})
     if not inc_dict and not month_pending:
         inc_dict = NONLIFE_RULES.get('incentives', {}).get('현대해상', {}).get('주력', {})
+
+    # v3.9.9: 회사별 '10만원 미만' 최소 구간 — 전단지의 10만↑ 요건 때문에 10만 미만 단건은 기본 요율만
+    if not month_pending and premium < 100000 and (comp_week_info or {}).get("below_100k"):
+        inc_dict = comp_week_info["below_100k"]
         
     if month_pending:
         next_month_inc_rate = 0.0
@@ -4027,8 +4036,8 @@ FLYER_MAP = {
     "디비": "DB손보_12월_1주차.jpg",
     "현대해상": "현대해상_12월_1주차.jpg",
     "현대": "현대해상_12월_1주차.jpg",
-    "KB손보": "KB손보_12월_1주차.jpg",
-    "KB손해보험": "KB손보_12월_1주차.jpg",
+    "KB손보": "KB손보_12월_2주차.jpg",
+    "KB손해보험": "KB손보_12월_2주차.jpg",
     "한화손보": "한화손보_12월_2주차.jpg",
     "한화손해보험": "한화손보_12월_2주차.jpg",
     "메리츠": "메리츠_12월_1주차.jpg",
@@ -4179,7 +4188,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "신한생명" in c_norm or "신한라이프" in c_norm or c_norm == "신한":
         return "신한라이프", "신한라이프_12월.png"
     if "kb손" in c_norm:
-        return "KB손해보험", "KB손보_12월_1주차.jpg"
+        return "KB손해보험", "KB손보_12월_2주차.jpg"
     if "kdb" in c_norm:
         return "KDB생명", "KDB생명_12월.jpg"
     if "db생명" in c_norm or "동부생명" in c_norm or "디비생명" in c_norm:
