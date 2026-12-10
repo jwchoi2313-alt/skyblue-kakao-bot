@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.10")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.11")
 
 app.add_middleware(
     CORSMiddleware,
@@ -1327,6 +1327,15 @@ for d in LIFE_PRODUCTS:
                                 '더행복플러스업연금', '행복플러스up연금보험', '행복플러스업연금보험'])
 
         search_keys = {normalize_text(k) for k in search_keys if k}
+        # v3.9.11: 현장에서 '보험'을 떼고 부르는 표기 대응 (예: '농협 스텝업700NH종신')
+        for _k in list(search_keys):
+            if _k.endswith('보험') and len(_k) - 2 >= 4:
+                search_keys.add(_k[:-2])
+        # v3.9.11: '하나로 THE연결된 종신'을 '하나 THE연결된 종신'으로 부르는 현장 표기
+        if '연결된' in prod:
+            search_keys.update([normalize_text(x) for x in [
+                'THE연결된', 'THE연결된종신', '하나THE연결된종신', '하나로THE연결된종신', '연결된종신'
+            ]])
         # 'Plus/플러스'를 빼고 부르는 현장 표기 대응 (예: 변액연금 동행 2종 사망보장형)
         for k in list(search_keys):
             for token in ['플러스', 'plus']:
@@ -1363,13 +1372,32 @@ for d in LIFE_PRODUCTS:
     g = d.get('gubun', '').strip()
     t = d.get('term', '').strip()
     # 납기형 표기(10년납, 20년납 이상)나 일반,간편 병합 표기는 별도 선택지 질문에서 제외
-    if g and not re.search(r'^\d+\s*년', g):
+    # (v3.9.11: 숫자로 시작해도 납기와 같지 않은 구분은 살린다 — 푸본현대 정기보험 스마트픽 가입기간 10년·31년이상)
+    if g:
         if g not in ['-', '일반,간편', '일반심사 간편심사']:
             if g not in LIFE_CATALOG[key]['gubuns']:
                 LIFE_CATALOG[key]['gubuns'].append(g)
     if t and t not in LIFE_CATALOG[key]['terms']:
         LIFE_CATALOG[key]['terms'].append(t)
     LIFE_CATALOG[key]['items'].append(d)
+
+
+# v3.9.11: 구분 칸이 납기를 그대로 옮겨 적은 것(=납기와 같은 값)은 구분 선택지에서 뺀다.
+for _key, _grp in LIFE_CATALOG.items():
+    _term_norms = {normalize_text(x) for x in _grp['terms'] if x}
+    _grp['gubuns'] = [g for g in _grp['gubuns'] if normalize_text(g) not in _term_norms]
+
+# v3.9.11: 'Plus/플러스'를 떼어 낸 검색키가 다른 상품의 이름과 똑같아지면 그 키를 지운다.
+# (신한모아더드림Plus종신의 '신한모아더드림종신' 키가 진짜 신한모아더드림종신을 가로챘다)
+_comp_names = {}
+for _key, _grp in LIFE_CATALOG.items():
+    _c = _grp['company'].replace('\n', '').strip()
+    _comp_names.setdefault(_c, set()).update({_grp['norm_name'], _grp['clean_norm']})
+for _key, _grp in LIFE_CATALOG.items():
+    _c = _grp['company'].replace('\n', '').strip()
+    _others = _comp_names.get(_c, set()) - {_grp['norm_name'], _grp['clean_norm']}
+    if _others:
+        _grp['search_keys'] = {k for k in _grp['search_keys'] if k not in _others}
 
 
 def extract_gubun_from_query(query: str) -> Optional[str]:
@@ -1647,7 +1675,15 @@ def _find_candidate_products_core(company: str, utterance: str) -> List[Dict[str
     if q_norm_raw:
         exact_raw = [p for p in sheet_prods if p['norm_name'] == q_norm_raw or q_norm_raw in p.get('search_keys', set())]
         if len(exact_raw) == 1:
-            return exact_raw
+            # v3.9.11: 상품군 접미('종합건강보험'→'종합건강')를 떼기 전 원문에 더 긴 이름이 통째로 들어 있으면
+            # 그 상품을 우선한다 (ABL '우리WON건강N더보장 종합건강보험' 갱신형이 다른 상품으로 새지 않게)
+            _raw_n = normalize_text(utterance)
+            _base_len = len(exact_raw[0]['norm_name'])
+            _longer = [p for p in sheet_prods
+                       if p is not exact_raw[0] and p['norm_name'] and len(p['norm_name']) > _base_len
+                       and (p['norm_name'] in _raw_n or any(k in _raw_n for k in p.get('search_keys', set()) if len(k) > _base_len))]
+            if not _longer:
+                return exact_raw
 
     # 2. 구분(종: 일반/간편/기본/체증형/비갱신/갱신/미지급 등) 키워드 분리
     detected_gubun = extract_gubun_from_query(utterance)
@@ -1669,16 +1705,24 @@ def _find_candidate_products_core(company: str, utterance: str) -> List[Dict[str
     # [3단계] 원본 발화(공백·특수문자만 제거) 내에 상품명 전체가 포함되어 있는 경우 (최우선 부분문자열 일치)
     raw_norm = normalize_text(utterance)
     # 회사명 제거한 순수 상품명 검색
-    contained_in_raw = [
-        p for p in sheet_prods
-        if (p['norm_name'] in raw_norm or p['clean_norm'] in raw_norm or any(k in raw_norm for k in p.get('search_keys', set())))
-        and len(p['clean_norm']) >= 3
-    ]
+    #   v3.9.11: 상품명 길이가 아니라 '실제로 걸린 키의 길이'로 우선순위를 정한다.
+    #   (신한모아더드림Plus종신의 '모아더드림종신' 키가 진짜 신한모아더드림종신 질의를 가로채지 않게)
+    _contained = []
+    for p in sheet_prods:
+        if len(p['clean_norm']) < 3:
+            continue
+        hit_len = 0
+        for _k in [p['norm_name'], p.get('clean_norm', '')] + list(p.get('search_keys', set())):
+            if _k and len(_k) >= 3 and _k in raw_norm:
+                hit_len = max(hit_len, len(_k))
+        if hit_len:
+            _contained.append((hit_len, p))
+    contained_in_raw = [p for _, p in _contained]
     if len(contained_in_raw) == 1:
         return contained_in_raw
     elif len(contained_in_raw) > 1:
-        max_l = max(len(p['clean_norm']) for p in contained_in_raw)
-        longest = [p for p in contained_in_raw if len(p['clean_norm']) == max_l]
+        max_l = max(hit for hit, _ in _contained)
+        longest = [p for hit, p in _contained if hit == max_l]
         if len(longest) == 1:
             return longest
         if detected_gubun:
@@ -1808,10 +1852,18 @@ def match_gubun_in_text(prod_group: Optional[Dict[str, Any]], utterance: str) ->
         return gubuns[0]
 
     u_norm = normalize_text(utterance)
-    # 1. 직접 포함 검사
-    for g in gubuns:
+    # 1. 직접 포함 검사 — 긴 구분부터 본다 ('미보증형'이 '보증형'으로 새지 않게, v3.9.11)
+    #    '10년'·'31년이상'처럼 납기와 모양이 같은 구분(푸본현대 정기보험 스마트픽 가입기간)은
+    #    발화에서 납기 토큰('10년납')을 걷어낸 뒤 본다.
+    u_wo_term_norm = normalize_text(re.sub(r'\d+\s*년\s*납', ' ', utterance))
+    gubuns_ordered = sorted(gubuns, key=lambda g: len(normalize_text(g)), reverse=True)
+    for g in gubuns_ordered:
         g_norm = normalize_text(g)
+        if not g_norm:
+            continue
         if g_norm in u_norm:
+            if re.match(r'^\d+년', g_norm) and g_norm not in u_wo_term_norm:
+                continue  # 납기('10년납')에 붙은 숫자를 가입기간 구분으로 오인하지 않는다
             return g
 
     detected = extract_gubun_from_query(utterance)
@@ -1851,16 +1903,79 @@ def parse_term_to_years(t_str: str) -> Optional[int]:
     m = re.search(r'(\d+)\s*년', t_str)
     return int(m.group(1)) if m else None
 
+def term_in_text(term: str, text: str) -> bool:
+    """납기 문자열이 발화에 포함되는지 — 숫자 꼬리 오인식을 막는다 (v3.9.11).
+
+    '15년납' 안의 '5년납', '15년납 이상' 안의 '5년납 이상'처럼
+    더 긴 숫자의 일부로 걸리는 것을 포함으로 치지 않는다.
+    """
+    t = (term or '').replace(' ', '')
+    if not t or t == '-':
+        return False
+    plain = (text or '').replace(' ', '')
+    start = 0
+    while True:
+        i = plain.find(t, start)
+        if i < 0:
+            return False
+        if i == 0 or not plain[i - 1].isdigit():
+            return True
+        start = i + 1
+
+def _terms_longest_first(terms: List[str]) -> List[str]:
+    return sorted([t for t in terms if t], key=lambda t: len(t.replace(' ', '')), reverse=True)
+
+def terms_for_gubun(prod_group: Optional[Dict[str, Any]], gubun: str = "") -> List[str]:
+    """선택된 구분('종')에 조견표에 실제로 존재하는 납기만 돌려준다 (v3.9.11).
+
+    예: 푸본현대 MAX 경영인정기 탑픽Ⅱ 간편가입은 조견표 납기 칸이 '-' 하나뿐인데
+    일반가입의 55세미만/55세이상까지 선택지로 내밀면 없는 납기를 고르게 된다.
+    """
+    if not prod_group:
+        return []
+    items = prod_group.get('items', [])
+    all_terms = prod_group.get('terms', [])
+    if not gubun:
+        return all_terms
+    g_norm = normalize_text(gubun)
+    matched = []
+    for it in items:
+        ig = it.get('gubun', '') or ''
+        ig_norm = normalize_text(ig)
+        if not ig_norm:
+            continue
+        if ig_norm == g_norm or ig_norm in g_norm or g_norm in ig_norm:
+            t = it.get('term', '')
+            if t and t not in matched:
+                matched.append(t)
+    if matched:
+        return matched
+    return all_terms
+
 def resolve_term_against_valid_terms(user_term_str: str, valid_terms: List[str]) -> Optional[str]:
     if not valid_terms:
         return user_term_str
 
     u_clean = user_term_str.replace(' ', '')
 
-    # 1. 완전 텍스트 일치 또는 포함
+    # 1. 완전 텍스트 일치 → 접두 일치(짧은 납기 우선) → 포함 일치(긴 납기 우선)
+    #    '15년납'을 '5년납'으로, '10년'을 '10년미만'으로 떨어뜨리지 않는다 (v3.9.11)
     for t in valid_terms:
-        t_clean = t.replace(' ', '')
-        if u_clean == t_clean or u_clean in t_clean or t_clean in u_clean:
+        if t.replace(' ', '') == u_clean:
+            return t
+    if u_clean:
+        for t in sorted(valid_terms, key=lambda x: len(x.replace(' ', ''))):
+            t_clean = t.replace(' ', '')
+            if not t_clean:
+                continue
+            if t_clean.startswith(u_clean):
+                rest = t_clean[len(u_clean):]
+                if not rest or not rest[0].isdigit():
+                    if ('미만' in t or '이하' in t) and not ('미만' in user_term_str or '이하' in user_term_str):
+                        continue
+                    return t
+    for t in _terms_longest_first(valid_terms):
+        if term_in_text(t, u_clean):
             # 사용자가 '10년'처럼 명시했는데 '10년미만', '10년이하'에 오매칭되는 것 방지
             if ('미만' in t or '이하' in t) and not ('미만' in user_term_str or '이하' in user_term_str):
                 continue
@@ -1937,7 +2052,7 @@ def extract_requested_term_from_utterance(utterance: str, prod_group: Optional[D
         return m.group(0).replace(" ", "")
     return None
 
-def match_term_in_text(prod_group: Optional[Dict[str, Any]], utterance: str) -> Tuple[Optional[str], Optional[str]]:
+def match_term_in_text(prod_group: Optional[Dict[str, Any]], utterance: str, gubun: str = "") -> Tuple[Optional[str], Optional[str]]:
     """
     반환: (matched_term, invalid_requested_term)
     - matched_term: 유효한 조견표 납기 (계산 가능)
@@ -1946,15 +2061,19 @@ def match_term_in_text(prod_group: Optional[Dict[str, Any]], utterance: str) -> 
     """
     if not prod_group:
         return None, None
-    valid_terms = prod_group.get('terms', [])
+    valid_terms = terms_for_gubun(prod_group, gubun) or prod_group.get('terms', [])
     if not valid_terms:
         return "20년납", None
+    # 조견표 납기 칸이 '-' 하나뿐인 상품(푸본현대 MAX 경영인정기 탑픽Ⅱ 간편가입 등)은 묻지 않고 계산
+    if [t for t in valid_terms if t and t != '-'] == []:
+        return '-', None
 
     u_clean = utterance.replace(" ", "")
 
-    # 1. 발화 내에 유효 납기가 직접 포함되어 있는지 검사 (예: 1형 (5%체증형), 해약환급금일부지급형, 90세납, 10년만기 등)
-    for t in valid_terms:
-        if t and t != '-' and t.replace(" ", "") in u_clean:
+    # 1. 발화 내에 유효 납기가 직접 포함되어 있는지 검사
+    #    긴 납기부터 보므로 '15년납'을 '5년납'으로 집지 않는다 (v3.9.11)
+    for t in _terms_longest_first(valid_terms):
+        if t and t != '-' and term_in_text(t, u_clean):
             # 단, '10년'이 '10년미만'에 부분일치되는 오인식 방지
             if ('미만' in t or '이하' in t) and not ('미만' in utterance or '이하' in utterance):
                 continue
@@ -1963,11 +2082,11 @@ def match_term_in_text(prod_group: Optional[Dict[str, Any]], utterance: str) -> 
     # 1-B. 괄호 수식어를 뗀 핵심 표기도 인정 (예: '1형 (5%체증형)' → '1형')
     #      납기 버튼이 짧게 표기돼도 같은 조견표 납기로 되돌아오게 한다 (경영인 정기 무한루프 방지)
     core_hits = []
-    for t in valid_terms:
+    for t in _terms_longest_first(valid_terms):
         if not t or t == '-':
             continue
         core = re.sub(r'\(.*?\)', '', t).replace(" ", "").strip()
-        if len(core) >= 2 and core in u_clean:
+        if len(core) >= 2 and term_in_text(core, u_clean):
             if ('미만' in t or '이하' in t) and not ('미만' in utterance or '이하' in utterance):
                 continue
             core_hits.append(t)
@@ -2002,8 +2121,12 @@ def match_master_item(prod_group: Dict[str, Any], term: str, gubun: str) -> Dict
         matched = [it for it in items if it['term'] == term and (gubun in it['gubun'] or it['gubun'] in gubun)]
         if matched: return matched[0]
 
-    matched = [it for it in items if it['term'] == term or term in it['term']]
+    # 납기 완전 일치 우선 — '10년'이 '10년미만' 행을 집지 않게 한다 (v3.9.11)
+    matched = [it for it in items if it['term'] == term]
     if matched: return matched[0]
+    for it in items:
+        if term and term != '-' and term_in_text(term, it['term']):
+            return it
     return items[0]
 
 def search_life_product(company: str, query: str, term: str = "") -> Optional[Dict[str, Any]]:
@@ -2155,18 +2278,26 @@ def get_sky_jongshin_bonus(comp: str, prod: str, term: str, premium: int, is_cor
     return 0, ""
 
 
-def get_sky_health_bonus(comp: str, prod: str, premium: int) -> Tuple[float, str]:
-    """스카이블루에셋 12월 본사 건강전략상품 추가시상안 (P 10만↑ 100%, P 20만↑ 200% 익월지급 — 11월과 동일)"""
+def get_sky_health_bonus(comp: str, prod: str, premium: int, gubun: str = "") -> Tuple[float, str]:
+    """스카이블루에셋 12월 본사 건강전략상품 추가시상안 (P 10만↑ 100%, P 20만↑ 200% 익월지급 — 11월과 동일)
+
+    SKY_12월.jpg 3항: 대상은 'DB건강 4종'과 '흥국건강 6종'에 한정하고 DB 표준형은 제외한다 (v3.9.11 정정).
+    """
     c = comp.lower()
     p = prod.lower()
-    
+    g = (gubun or '').lower()
+
     # 1. DB건강 4종: {생활비암, 내가고른, 건강100, 치매간병} (더블업 암치료는 별도 건강종신 추가지원안 적용)
-    if ('db' in c or '디비' in c) and any(k in p for k in ['생활비암', '내가고른', '건강100', '치매간병', '치매', '간병', '7대질병', '올케어', '건강', '통합']) and not any(k in p for k in ['더블업', '암치료']):
+    #    시책지 각주 'DB표준형 제외'
+    if ('db' in c or '디비' in c) and any(k in p for k in ['생활비암', '내가고른', '건강100', '치매간병', '7대질병']) and not any(k in p for k in ['더블업', '암치료']):
+        if '표준' in g or '표준' in p:
+            return 0.0, ""
         if premium >= 200000: return 2.0, "SKY본사 건강추가 200%(익월)"
         elif premium >= 100000: return 1.0, "SKY본사 건강추가 100%(익월)"
             
-    # 2. 흥국건강 5종: {오튼튼, 3.10.5, 고당+, 3.8.5.5, 다사랑3N5, 치매담은(시니어, PLUS)}
-    elif '흥국' in c and any(k in p for k in ['오튼튼', '3.10.5', '고당', '3.8.5.5', '3n5', '다사랑', '치매담은', '시니어', '건강', '암']):
+    # 2. 흥국건강 6종: {오튼튼, 5.10.5, 3.10.5, 고당+, 3.8.5.5, 다사랑3N5, 치매담은(시니어, PLUS)}
+    #    '건강'·'암'만으로는 넓게 걸려 대상 아닌 상품(다사랑암·3.1.1 등)에 붙었다 (v3.9.11 정정)
+    elif '흥국' in c and any(k in p for k in ['오튼튼', '5.10.5', '3.10.5', '고당', '3.8.5.5', '3n5', '치매담은']):
         if premium >= 200000: return 2.0, "SKY본사200"
         elif premium >= 100000: return 1.0, "SKY본사100"
             
@@ -2343,7 +2474,8 @@ def _shinhan_dec_tier(table: list, premium: int) -> int:
 # ── 2026년 12월 흥국생명 1~2주차 시상 (flyers/흥국생명_12월.jpg, v3.9.5) ──
 #   익월 건강보험 400% / 13회차: 전략6종 특별 + 1~2주차 가동 + 11~12월 연속가동 + 핑크멤버스
 #   · 표준형 상품은 산출액의 50% 인정 · 종신·저축성은 시책비 지급제외(0원)
-HK_DEC_STRAT_KEYS = ('오튼튼', '3.10.5', '3.8.5.5', '3.6.5.1', '치매담은')
+# 시책지 13회차 '전략6종 특별시상' 대상: 오튼튼 / 3.10.5.5 / 3.10.5 / 3.8.5.5 / 3.6.5.1 / 치매담은Plus
+HK_DEC_STRAT_KEYS = ('오튼튼', '3.10.5', '3.8.5.5', '3.6.5.1', '치매담은plus')
 HK_DEC_WEEK_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
                      (500000, 3000000), (700000, 4200000), (1000000, 7000000)]
 HK_DEC_STRAT_TIERS = [(100000, 200000), (200000, 400000), (300000, 600000),
@@ -2413,9 +2545,12 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 3.0, "split": 0.0, "total": 3.0, "basis": "익월 300% (모두의 달러종신)", "cont_bonus": 0.0, "cont_desc": ""}
         if '백만인' in prod:
             if '달러' in prod:
+                # 시책지: 5년납 250% / 7·10년납 400% — 그 밖의 납기는 수록 없음 (v3.9.11)
                 if years is not None and years <= 5:
                     return {"next_month": 2.5, "split": 0.0, "total": 2.5, "basis": "익월 250% (백만인을 위한 달러종신 Plus 5년납)", "cont_bonus": 0.0, "cont_desc": ""}
-                return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": f"익월 400% (백만인을 위한 달러종신 Plus {term} 400%)", "cont_bonus": 0.0, "cont_desc": ""}
+                if years in (7, 10):
+                    return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": f"익월 400% (백만인을 위한 달러종신 Plus {term} 400%)", "cont_bonus": 0.0, "cont_desc": ""}
+                return no_life_incentive(comp_name, product_name)
             # 원화 백만인 종신 Plus: 11월 시책지 미수록 (달러종신 Plus만 기재) → 0원
             return no_life_incentive(comp_name, product_name)
         if '오늘의종신' in prod or 'vip' in prod or '모두의상속' in prod or '모두의종신' in prod:
@@ -2426,7 +2561,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 0.0, "split": 4.0, "total": 4.0, "basis": "13차월 400% (간편가입 360 종합보장보험 무해약환급형)", "cont_bonus": 0.0, "cont_desc": ""}
         if '암' in prod:
             return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (360 암보험 100%)", "cont_bonus": 0.0, "cont_desc": ""}
-        if '360' in prod or '종합' in prod or '간편' in prod:
+        # 시책지 수록: '간편가입 360 종합보장보험(갱신형)' 200% 한정.
+        #   일반 '360 종합보장보험'까지 '종합'으로 묶어 200%를 주지 않는다 (v3.9.11)
+        if '간편' in prod and '종합' in prod:
             return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "익월 200% (간편가입 360 종합보장보험 갱신형 200%)", "cont_bonus": 0.0, "cont_desc": ""}
         # 11월 시책지에 이름이 없는 메트 상품 → 0원
         return no_life_incentive(comp_name, product_name)
@@ -2608,7 +2745,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                     return _hw(4.0, 0.0, "익월 400% (밸류플러스2.0 10년납 간편 — 각주 '13회 50% 제외')")
                 return _hw(3.5, 1.0, "익월 350% + 13회차 100% (밸류플러스2.0 10년납 450%)")
             if is_ganpyeon:
-                return _hw(3.5, 0.5, "익월 350% + 13회차 50% (밸류플러스2.0 7년납 450%)")
+                # 시책지 각주는 10년납 간편(13회 50% 제외)·5년납 간편(익월400+13회100)만 달리 적고
+                # 7년납은 일반과 같은 요율이다 — 이전 350%가 400%로 새던 것을 정정 (v3.9.11)
+                return _hw(4.0, 0.5, "익월 400% + 13회차 50% (밸류플러스2.0 7년납 간편 450%)")
             return _hw(4.0, 0.5, "익월 400% + 13회차 50% (밸류플러스2.0 7년납 450%)")
         if '건강더한' in prod:
             if '7년' in term:
@@ -2619,8 +2758,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 return _hw(4.0, 0.5, "익월 400% + 13회차 50% (건강더한종신 10년납 간편 450%)")
             return _hw(3.5, 1.5, "익월 350% + 13회차 150% (건강더한종신 10년납 500%)")
         if '제로백' in prod:
-            # 제로백H종신은 12월 시책지 보장성 표에 이름이 없다 → 0원
-            return no_life_incentive(comp_name, product_name)
+            # 표에 없지만 시책지 하단 '상기외 보장성 100%' 각주가 그대로 적용된다 (v3.9.11 정정)
+            return _hw(1.0, 0.0, "익월 100% (시책지 하단 '상기외 보장성' 100%)")
         if 'h종신' in prod and '상속' not in prod:
             if '5년' in term and premium >= 1500000:
                 return _hw(4.5, 0.0, "익월 450% (H종신 5년납 150만 이상 450%)")
@@ -2786,17 +2925,19 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
 
             # 건강보험 구간 시상 (2차년·13회차): 5만↑25만 / 10만↑50만 / 20만↑100만 / 30만↑150만
             # 시책지 각주 '건강 최대 인정금액 30만원' → 계약 1건은 30만원까지만 인정(그 위 구간은 누적 실적용)
+            # 시책지 각주 '표준형 50% 실적 인정' (v3.9.11 — 금액도 절반으로 계산)
+            _std = 0.5 if ('표준' in (gubun or '')) else 1.0
             eff_p = min(premium, 300000)
             high_bonus = 0
             if eff_p >= 300000: high_bonus = 1500000
             elif eff_p >= 200000: high_bonus = 1000000
             elif eff_p >= 100000: high_bonus = 500000
             elif eff_p >= 50000: high_bonus = 250000
-            high_split_rate = (high_bonus / premium) if (premium > 0 and high_bonus > 0) else 0.0
+            high_split_rate = (high_bonus * _std / premium) if (premium > 0 and high_bonus > 0) else 0.0
 
             # 주차별 가동 시상 (2차년·13회차): 대상 건강보험, 11/1~15·11/16~30 각 기간 5만↑
             # 1회 달성 20만 / 2회 달성 40만(월 최대 40만) → 단건 계산은 1회 달성분 20만 반영
-            week_bonus = 200000 if premium >= 50000 else 0
+            week_bonus = int(200000 * _std) if premium >= 50000 else 0
             week_split_rate = (week_bonus / premium) if (premium > 0 and week_bonus > 0) else 0.0
 
             # 연속 가동 팬클럽 시상 (2차년·13회차): 대상 건강보험
@@ -2807,10 +2948,11 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if premium >= 200000: fan_amount = 1500000
             elif premium >= 100000: fan_amount = 1000000
             elif premium >= 50000: fan_amount = 500000
+            fan_amount = int(fan_amount * _std)
             fan_rate = (fan_amount / premium) if premium > 0 else 0.0
             applied_fan = fan_rate if (continuous_mode and continuous_mode != "none") else 0.0
 
-            sky_rate, sky_desc = get_sky_health_bonus("DB생명", prod, premium)
+            sky_rate, sky_desc = get_sky_health_bonus("DB생명", prod, premium, gubun)
             basis_parts = [basis_desc]
             if high_bonus > 0:
                 basis_parts.append(f"건강구간 {high_bonus//10000}만(13회)")
@@ -2858,7 +3000,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 4.0, "split": 0.0, "total": 4.0,
                     "basis": "익월 400% (신한리필·신한3케어리워드 종신)",
                     "cont_bonus": 0.0, "cont_desc": ""}
-        if 'the든든한' in prod or ('든든한' in prod and '실속' in prod):
+        if 'the든든한' in prod or ('든든한' in prod and ('실속' in prod or 'vip상속' in prod)):
             return {"next_month": 4.0, "split": 0.0, "total": 4.0,
                     "basis": "익월 400% (THE든든한·든든한실속(상속)종신 — 특약은 업적의 50%)",
                     "cont_bonus": 0.0, "cont_desc": ""}
@@ -2901,7 +3043,10 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         m_y = re.search(r'(\d+)\s*년', term)
         term_years = int(m_y.group(1)) if m_y else 20
         is_renew = ('갱신' in (gubun or '')) or ('갱신' in prod)
-        if term_years <= 10 and not is_renew and ('고당' in prod or '통합건강' in prod):
+        #   시책지 각주: 통합건강ONE·라이트원 고당지(납기 10년 이하·비갱신)만 50% 인정,
+        #   슈퍼원·라이트원·케어받는암·통합건강ONE(갱신형)은 100% 인정 (v3.9.11 — 슈퍼원·라이트원 정정)
+        _half_target = ('고당' in prod) or ('통합건강' in prod and '슈퍼원' not in prod and '라이트원' not in prod)
+        if term_years <= 10 and not is_renew and _half_target:
             next_m = 1.25
 
         tier_amount, tier_label = shinhan_dec_split_tier(premium)
@@ -2934,7 +3079,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
 
     # 6. 라이나생명 (12월 프로모션 — 새로담는건강·브레인케어·치아/치매·종신, v3.9.5)
     elif '라이나' in comp:
-        if '새로담는' in prod or '브레인' in prod or ('건강' in prod and '종신' not in prod and '치아' not in prod):
+        # 시책지 수록: '새로담는 건강보험(간편·플러스)'와 '브레인케어건강보험(간편)'만.
+        # '건강'만으로 넓게 잡으면 시책지에 없는 골라담는(간편)건강보험까지 2,500%가 붙는다 (v3.9.11 정정)
+        if '새로담는' in prod or '브레인' in prod:
             next_m = 3.0
             base_split = 1.0
             split_amount = 0
@@ -2980,18 +3127,18 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             tot_rate = next_m + split_rate
             basis = f"익월 300% + 13회차 구간 {split_amount//10000}만 원({int(split_rate*100)}%)"
             return {"next_month": next_m, "split": split_rate, "total": tot_rate, "basis": basis, "cont_bonus": 0.0, "cont_desc": ""}
-        elif any(k in prod for k in ['채우는', '착한', '간편고지종신']):
+        elif '채우는' in prod:
+            # 시책지: THE채우는종신 7년 500 / 10년(일반심사) 1,000 / 10년(간편심사) 450 — 수록 납기만 지급
             if '7년' in term:
                 return {"next_month": 3.5, "split": 1.5, "total": 5.0, "basis": "익월 350% + 13회차 150% (THE채우는종신 7년납 500%)", "cont_bonus": 0.0, "cont_desc": ""}
-            elif '간편' in term or '간편' in prod:
-                if '10년' in term:
+            if '10년' in term:
+                if '간편' in prod or '간편' in (gubun or ''):
                     return {"next_month": 3.0, "split": 1.5, "total": 4.5, "basis": "익월 300% + 13회차 150% (THE채우는종신 10년납 간편 450%)", "cont_bonus": 0.0, "cont_desc": ""}
-                else:
-                    return {"next_month": 2.5, "split": 1.0, "total": 3.5, "basis": "익월 250% + 13회차 100% (THE착한간편종신 350%)", "cont_bonus": 0.0, "cont_desc": ""}
-            elif '10년' in term:
                 return {"next_month": 3.0, "split": 7.0, "total": 10.0, "basis": "익월 300% + 13회차 700% (THE채우는종신 10년납 일반심사 1,000%)", "cont_bonus": 0.0, "cont_desc": ""}
-            else:
-                return {"next_month": 2.5, "split": 1.0, "total": 3.5, "basis": "익월 250% + 13회차 100% (THE착한간편종신 350%)", "cont_bonus": 0.0, "cont_desc": ""}
+            return no_life_incentive(comp_name, product_name)
+        elif any(k in prod for k in ['착한', '간편고지종신']):
+            # THE건강/간편/착한간편종신 — 익월 250% + 13회차 100% (기본형 제외)
+            return {"next_month": 2.5, "split": 1.0, "total": 3.5, "basis": "익월 250% + 13회차 100% (THE착한간편종신 350%)", "cont_bonus": 0.0, "cont_desc": ""}
         else:
             # 11월 라이나 시책지에 이름이 없는 상품(THE건강해지는종신·전에없던초간편종신·GOLD 등) → 0원
             return no_life_incentive(comp_name, product_name)
@@ -2999,8 +3146,19 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
     # 7. 미래에셋생명 (건강파트 익월 250% + 구간시상)
     elif '미래' in comp:
         if '연금' in prod:
-            rate = 2.0 if premium >= 200000 else (1.0 if premium >= 100000 else 0.0)
-            return {"next_month": rate, "split": 0.0, "total": rate, "basis": f"익월 {int(rate*100)}% (변액연금 강화형)", "cont_bonus": 0.0, "cont_desc": ""}
+            # 시책지: 연금액 강화형 & 10년납 & 건당 20만원↑ 익월 200% / 10만원↑ 100% / 일시납 0.5%
+            #   '기본형' 변액연금은 시책지 미수록 → 0원 (v3.9.11 — 전 납기 200%로 새던 것 정정)
+            if '일시납' in term or '일시납' in (gubun or ''):
+                return {"next_month": 0.005, "split": 0.0, "total": 0.005, "basis": "익월 0.5% (변액연금 일시납)", "cont_bonus": 0.0, "cont_desc": ""}
+            # 조견표에는 이 변액연금 한 종만 있어(구분 칸이 보종코드) '연금액 강화형' 조건을 이름으로 가릴 수 없다.
+            #   → 시책지 조건(10년납·20만원↑)을 그대로 적용하고 산출근거에 조건을 적는다.
+            is_enhanced = True
+            if is_enhanced and '10년' in term:
+                if premium >= 200000:
+                    return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "익월 200% (연금액 강화형·10년납·20만원↑)", "cont_bonus": 0.0, "cont_desc": ""}
+                if premium >= 100000:
+                    return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (연금액 강화형·10년납·10만원↑)", "cont_bonus": 0.0, "cont_desc": ""}
+            return no_life_incentive(comp_name, product_name)
         elif '변액' in prod and '정기' in prod:
             # 헤리티지 변액정기보험: 11월 미래에셋 시책지 미수록(변액종신·연금만) → 0원
             return no_life_incentive(comp_name, product_name)
@@ -3018,7 +3176,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 2.0, "split": 4.5, "total": 6.5, "basis": "익월 200% + 13회차 450% (상속종신 헤리티지 650%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '치아' in prod:
             return {"next_month": 1.0, "split": 1.0, "total": 2.0, "basis": "익월 100% + 13회차 100% (치아보험 200%)", "cont_bonus": 0.0, "cont_desc": ""}
-        elif (gubun or '').strip() == '기본형':
+        elif '기본형' in (gubun or ''):
             # 시책지 주석: M-케어 건강 & 0세부터 건강 '기본형'은 익월 250% + 13회 150% (구간시상 대신)
             #   조견표가 '기본형, 해약환급금이없는유형'을 한 칸에 묶은 행은 구분이 갈리지 않아 구간시상으로 계산한다
             return {"next_month": 2.5, "split": 1.5, "total": 4.0, "basis": "익월 250% + 13회차 150% (M-케어 건강 기본형 400%)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3073,6 +3231,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         elif '약속플러스' in prod_low:
             return {"next_month": 3.0, "split": 0.0, "total": 3.0, "basis": "익월 300% (약속플러스종신 300%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '넥스트' in prod_low:
+            # 시책지 표기 '넥스트레벨업 연금 (보증형) 익월 400%' — 미보증형은 수록 없음 (v3.9.11)
+            if '미보증' in gubun_low:
+                return no_life_incentive(comp_name, product_name)
             return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (넥스트레벨업 연금 보증형 — 12월 시책지 익월 400%)", "cont_bonus": 0.0, "cont_desc": ""}
 
         # 딱좋은 건강보험 상품군 (5.10.5, 3.10.5, 3.N.5, 딱좋은 0540, 골든라이프 간병 등)
@@ -3194,11 +3355,13 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         elif any(k in prod for k in ['치매', '간병', '보장', '건강한보장']) and '알뜰' not in prod:
             is_standard = ('표준형' in prod) or ('표준형' in gubun)
             if is_standard:
+                # 전단지: 치매간병 표준형은 익월 200%, 보장보험 표준형은 익월 400% (구간시상은 자/무지급형만)
+                _std_nm = 2.0 if ('치매' in prod or '간병' in prod) else 4.0
                 return {
-                    "next_month": 2.0,
+                    "next_month": _std_nm,
                     "split": 0.0,
-                    "total": 2.0,
-                    "basis": "익월 200% (표준형, 구간시상 제외)",
+                    "total": _std_nm,
+                    "basis": f"익월 {int(_std_nm*100)}% (표준형, 구간시상 제외)",
                     "cont_bonus": 0.0,
                     "cont_desc": ""
                 }
@@ -3309,7 +3472,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
     elif '푸본' in comp:
         if '연금' in prod:
             if '연금다운' in prod:
-                if '2형' in prod or '미부과' in prod:
+                # 형(1형/2형)은 구분 칸에 적혀 있다 — 구분까지 봐야 2형(보증비용미부과형)을 0원 처리한다 (v3.9.11)
+                if '2형' in prod or '미부과' in prod or '2형' in (gubun or '') or '미부과' in (gubun or ''):
                     return {"next_month": 0.0, "split": 0.0, "total": 0.0,
                             "basis": "MAX 연금다운 연금보험 2형(보증비용미부과형)은 12월 시책 없음",
                             "cont_bonus": 0.0, "cont_desc": ""}
@@ -3346,10 +3510,13 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 base_next = 4.1   # 익월 410%
                 base_split = 3.9  # 13회차 390%
                 base_basis = "원수사 800%(익월410+13회390 · 5년납)"
-            else:
+            elif term_years == 7:
                 base_next = 2.0   # 익월 200%
                 base_split = 3.0  # 13회차 300%
                 base_basis = "원수사 500%(익월200+13회300 · 7년납)"
+            else:
+                # 시책지는 5·7년납만 명시 — 다른 납기는 원수사 시상 없음 (v3.9.11)
+                return no_life_incentive(comp_name, product_name)
             sky_amount, sky_desc = get_sky_jongshin_bonus("푸본현대", prod, term, premium, is_corp=is_corp)
             sky_next = 0.0
             sky_split = 0.0
@@ -3424,7 +3591,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if is_ganpyeon:
                 return _kdb_dec(3.0, 2.0, "서포트100건강종신 간편심사형 10/15년납 총 500% (익월 300% + 13회차 200%)")
             return _kdb_dec(3.0, 4.0, "서포트100건강종신 일반형 10/15년납 총 700% (익월 300% + 13회차 400%)")
-        elif any(k in prod for k in ['더블찬스', '무심사버팀목']):
+        elif '더블찬스' in prod:
+            # 시책지 종신보험 3종은 더!행복플러스종신·서포트100건강종신·더블찬스종신Ⅱ뿐.
+            #   '무심사 버팀목 종신'이 이 분기에 묶여 200%를 받던 것을 제외 (v3.9.11)
             return _kdb_dec(2.0, 0.0, "종신 익월 200% (더블찬스종신Ⅱ 5/7/10년납)")
         elif any(k in prod for k in ['라이프핏', '암만생각해도', '암보험']):
             return _kdb_dec(5.0, 7.0, "건강보험 총 1,200% (익월 500% + 13회차 700%) · 다건시상(2건100·3건150·5건↑200%)·특약10개↑ 보너스 300%는 건수·담보 조건 별도")
@@ -3460,6 +3629,10 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             else:
                 return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (우리WON더블종신 15년납 이상 100%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif any(k in prod for k in ['간편건강', '3.10.5', '건강n더보장', '케어간병', '톡톡튀는', '더담은암']):
+            # 시책지: 건강/암/간병 5종은 '10년납 이상' 한정 (5년납은 수록 없음 — v3.9.11 정정)
+            _y = parse_term_to_years(term)
+            if _y is not None and _y < 10:
+                return no_life_incentive(comp_name, product_name)
             return {"next_month": 2.5, "split": 8.0, "total": 10.5, "basis": "익월 250% + 13차월 800% (우리WON 건강/암/간병 10년납 이상 1,050%)", "cont_bonus": 0.0, "cont_desc": ""}
         elif '상속' in prod:
             return {"next_month": 2.0, "split": 2.0, "total": 4.0, "basis": "익월 200% + 13차월 200% (우리WON상속종신 전 납기 400%)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3481,7 +3654,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return no_life_incentive(comp_name, product_name)
         # 건강채움NH암종신 (스마트피 10/15년 500% · 일반피 10년 700% / 15년 600%)
         if '건강채움' in prod:
-            if '스텝' in gubun or '스텝' in prod:
+            # 구분 표기는 '스마트 페이형' — '스텝'으로 찾아 스마트페이가 일반페이 요율로 새던 것 정정 (v3.9.11)
+            if '스마트' in (gubun or '') or '스마트' in prod:
                 return {"next_month": 4.5, "split": 0.5, "total": 5.0, "basis": "익월 450% + 13회차 50% (건강채움NH암종신 스마트피 500%)", "cont_bonus": 0.0, "cont_desc": ""}
             if '15년' in term:
                 return {"next_month": 3.8, "split": 2.2, "total": 6.0, "basis": "익월 380% + 13회차 220% (건강채움NH암종신 일반피 15년납 600%)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3551,7 +3725,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
     elif '교보' in comp:
         # 1) (간편)3밸런스보장보험PLUS (일반/간편 동일 환산·시책)
         if '3밸런스' in prod:
-            if '5년' in term:
+            # '15년납~19년납'이 '5년' 부분일치로 5년납 제외 분기에 걸리던 오류 (v3.9.11)
+            if re.match(r'^\s*5\s*년', term):
                 return {"next_month": 0.0, "split": 0.0, "total": 0.0, "basis": "3밸런스 5년납: 시상 지원 제외 (0%)", "cont_bonus": 0.0, "cont_desc": ""}
             elif any(t in term for t in ['20년', '20년납']):
                 return {"next_month": 2.5, "split": 4.5, "total": 7.0, "basis": "익월 250% + 13차월 450% (3밸런스보장보험PLUS 20년납 700% · 일반/간편 동일)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3648,7 +3823,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 3.0, "split": 2.0, "total": 5.0, "basis": "익월 300% + 13회차 200% (iM Active Care 치매간병 10·15년 500%)", "cont_bonus": 0.0, "cont_desc": ""}
         # ── 연금: 마이솔루션AI S(변액) · 트래블(변액) ──
         if '마이솔루션' in prod:
-            if '12년' in term:
+            if term.replace(' ', '').startswith('12') or '12년이상' in term:
                 return {"next_month": 1.5, "split": 0.0, "total": 1.5, "basis": "익월 150% (마이솔루션AI S 12년↑, 보험료 20만↑)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (마이솔루션AI S 10년↑, 보험료 20만↑)", "cont_bonus": 0.0, "cont_desc": ""}
         if '트래블' in prod:
@@ -3672,7 +3847,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 # 신상품: 10년납 익월 400% + 13회차 400% (일반/간편 구분 없음)
                 base_next, base_split = 4.0, 4.0
             elif '7년' in term:
-                base_next, base_split = (2.5 if is_ganpyeon else 3.5), 0.0
+                # 시책지: 7년납 일반 350% / 간편 300% (v3.9.11 — 간편 250% 오기 정정)
+                base_next, base_split = (3.0 if is_ganpyeon else 3.5), 0.0
             else:
                 base_next, base_split = (2.0 if is_ganpyeon else 3.0), 0.0
             is_corp = (contract_type == "법인")
@@ -3797,6 +3973,7 @@ def calculate_life(
         "category": "생명보험",
         "company": display_comp,
         "product_name": product_name,
+        "gubun": gubun,
         "term": term,
         "premium": premium,
         "s_factor": s_factor,
@@ -4438,6 +4615,8 @@ def build_ask_similar_product_response(comp: str, candidates: list, premium: int
     }
 
 def build_ask_gubun_response(comp: str, prod_group: dict, premium: int, term: str = "", continuous_mode: str = "none") -> dict:
+    if term and term.strip() == '-':
+        term = ""  # 조견표 납기 칸이 '-'인 상품은 버튼 문구에 '-'를 남기지 않는다 (v3.9.11)
     prem_man = premium // 10000
     prem_str = f"{prem_man}만원" if prem_man > 0 else f"{premium:,}원"
     prod_name = clean_prod_short_name(prod_group['full_product'])
@@ -4498,6 +4677,11 @@ def build_ask_term_response(comp: str, prod_name: str, premium: int, terms: List
     cont_phrase = continuous_phrase(continuous_mode)
     
     quick_replies = []
+    terms = [t for t in terms if t] or ['10년납']
+    # 조견표 납기 칸이 '-'뿐인 상품 외에는 '-' 버튼을 내밀지 않는다 (눌러도 빈 발화가 되어 루프가 난다 — v3.9.11)
+    _real_terms = [t for t in terms if t.strip() != '-']
+    if _real_terms:
+        terms = _real_terms
     for t in terms[:8]:
         clean_t = re.sub(r'\(.*?\)', '', t).strip()
         btn_label = clean_t
@@ -4800,7 +4984,11 @@ def build_item_card_dict(calc_result: Dict[str, Any], tag: str = "") -> Dict[str
         flyer_query = f"?week={urllib.parse.quote(week)}" if week else ""
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}{flyer_query}"
     else:
-        card_desc = f"{clean_product_display_name(prod)} · {term}" if term else clean_product_display_name(prod)
+        # 납기 칸이 '-'인 상품(농협 행복한NH경영인정기 등)은 카드에 형(구분)을 보여 준다 (v3.9.11)
+        _desc_term = term
+        if not _desc_term or str(_desc_term).strip() in ('-', 'None'):
+            _desc_term = calc_result.get('gubun', '') or ''
+        card_desc = f"{clean_product_display_name(prod)} · {_desc_term}" if _desc_term and str(_desc_term).strip() != '-' else clean_product_display_name(prod)
         flyer_btn_label = f"📑 {comp} 12월 시책지 대기중" if month_pending else f"📑 {comp} 시책지 보기"
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}"
 
@@ -4932,11 +5120,12 @@ def evaluate_single_product_calc(utterance: str, default_premium: int = 200000) 
         prod_group = candidates[0]
         prod_name = clean_prod_short_name(prod_group['full_product'])
         
-        term, _ = match_term_in_text(prod_group, utterance)
+        _g_pre = match_gubun_in_text(prod_group, utterance)
+        term, _ = match_term_in_text(prod_group, utterance, _g_pre or "")
         if not term:
             term = prod_group['terms'][0] if prod_group['terms'] else "10년납"
             
-        gubun = match_gubun_in_text(prod_group, utterance)
+        gubun = _g_pre
         if not gubun and prod_group['gubuns']:
             gubun = prod_group['gubuns'][0]
             
@@ -5694,7 +5883,11 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
         flyer_query = f"?week={urllib.parse.quote(week)}" if week else ""
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}{flyer_query}"
     else:
-        card_desc = f"{clean_product_display_name(prod)} · {term}" if term else clean_product_display_name(prod)
+        # 납기 칸이 '-'인 상품(농협 행복한NH경영인정기 등)은 카드에 형(구분)을 보여 준다 (v3.9.11)
+        _desc_term = term
+        if not _desc_term or str(_desc_term).strip() in ('-', 'None'):
+            _desc_term = calc_result.get('gubun', '') or ''
+        card_desc = f"{clean_product_display_name(prod)} · {_desc_term}" if _desc_term and str(_desc_term).strip() != '-' else clean_product_display_name(prod)
         flyer_btn_label = f"📑 {comp} 12월 시책지 대기중" if month_pending else f"📑 {comp} 시책지 보기"
         flyer_btn_url = f"https://skyblue-kakao-bot.onrender.com/flyer/{urllib.parse.quote(comp)}"
         
@@ -6401,9 +6594,10 @@ async def handle_kakao_skill_request(request: Request):
                 gubun = match_gubun_in_text(prod_group, utterance)
 
                 # 1단계: 납입기간(term) 확인 (납기가 없으면 납기 질문 유도!)
-                term, invalid_term = match_term_in_text(prod_group, utterance)
+                #    v3.9.11: 고른 구분('종')에 실제로 있는 납기만 묻는다
+                term, invalid_term = match_term_in_text(prod_group, utterance, gubun or "")
                 if not term:
-                    valid_terms = prod_group['terms'] if prod_group['terms'] else ["10년납", "15년납", "20년납"]
+                    valid_terms = terms_for_gubun(prod_group, gubun or "") or (prod_group['terms'] if prod_group['terms'] else ["10년납", "15년납", "20년납"])
                     return build_ask_term_response(comp, prod_name, calc_prem, valid_terms, gubun=gubun or "", invalid_term=invalid_term, continuous_mode=continuous_mode)
 
                 # 2단계: 구분('형'/'종') 확인 (납기가 결정된 후 구분이 여러 개 있는 경우 질문 유도!)
@@ -6445,9 +6639,9 @@ async def handle_kakao_skill_request(request: Request):
                         comp = p['company']
                         prod_name = "더블암보장"
                         gubun = match_gubun_in_text(p, utterance)
-                        term, invalid_term = match_term_in_text(p, utterance)
+                        term, invalid_term = match_term_in_text(p, utterance, gubun or "")
                         if not term:
-                            valid_terms = p['terms'] if p['terms'] else ["10년납", "15년납", "20년납"]
+                            valid_terms = terms_for_gubun(p, gubun or "") or (p['terms'] if p['terms'] else ["10년납", "15년납", "20년납"])
                             return build_ask_term_response(comp, prod_name, premium, valid_terms, gubun=gubun or "", invalid_term=invalid_term, continuous_mode=continuous_mode)
                         if gubun is None and len(p['gubuns']) > 1:
                             return build_ask_gubun_response(comp, p, premium, term=term, continuous_mode=continuous_mode)
@@ -6496,9 +6690,9 @@ async def handle_kakao_skill_request(request: Request):
                 gubun = match_gubun_in_text(p, utterance)
 
                 # 1단계: 납입기간(term) 확인
-                term, invalid_term = match_term_in_text(p, utterance)
+                term, invalid_term = match_term_in_text(p, utterance, gubun or "")
                 if not term:
-                    valid_terms = p['terms'] if p['terms'] else ["10년납", "15년납", "20년납"]
+                    valid_terms = terms_for_gubun(p, gubun or "") or (p['terms'] if p['terms'] else ["10년납", "15년납", "20년납"])
                     return build_ask_term_response(comp, prod_name, premium, valid_terms, gubun=gubun or "", invalid_term=invalid_term, continuous_mode=continuous_mode)
 
                 # 2단계: 구분('형'/'종') 확인
