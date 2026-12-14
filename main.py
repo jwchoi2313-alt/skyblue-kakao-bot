@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.11")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.12")
 
 app.add_middleware(
     CORSMiddleware,
@@ -909,7 +909,7 @@ ALL_COMPANIES = {
         "default_prod": "오튼튼",
         "default_term": "20년납",
         "flyer": "흥국생명_12월.jpg",
-        "recommendations": ["오튼튼 20만 20년납", "오튼튼 20만 11-12월 연속포함", "오튼튼 20만 핑크멤버스 포함", "다사랑 20만 20년납"]
+        "recommendations": ["오튼튼 20만 20년납", "오튼튼 20만 핑크멤버스 포함", "3.10.5 20만 20년납", "다사랑 20만 20년납"]
     },
     "한화생명": {
         "category": "생명보험",
@@ -2471,17 +2471,21 @@ def _shinhan_dec_tier(table: list, premium: int) -> int:
     return amount
 
 
-# ── 2026년 12월 흥국생명 1~2주차 시상 (flyers/흥국생명_12월.jpg, v3.9.5) ──
-#   익월 건강보험 400% / 13회차: 전략6종 특별 + 1~2주차 가동 + 11~12월 연속가동 + 핑크멤버스
+# ── 2026년 12월 흥국생명 3~4주차 시상 (flyers/흥국생명_12월.jpg, v3.9.12) ──
+#   익월 건강보험 400% / 13회차: 전략6종 특별 + 3~4주차 가동(12.14~27) + 핑크멤버스
+#   · 11~12월 연속가동(1~2주차 12.1~13)은 3~4주차 전단지에서 종료 → 이 엔진에서 미적용
 #   · 표준형 상품은 산출액의 50% 인정 · 종신·저축성은 시책비 지급제외(0원)
 # 시책지 13회차 '전략6종 특별시상' 대상: 오튼튼 / 3.10.5.5 / 3.10.5 / 3.8.5.5 / 3.6.5.1 / 치매담은Plus
 HK_DEC_STRAT_KEYS = ('오튼튼', '3.10.5', '3.8.5.5', '3.6.5.1', '치매담은plus')
-HK_DEC_WEEK_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
-                     (500000, 3000000), (700000, 4200000), (1000000, 7000000)]
+HK_DEC_WEEK_LABEL = '3~4주차가동'
+# 12.14~27 전단지: 10만↑30만 / 20만↑60만 / 30만↑90만 / 50만↑200만 / 70만↑280만 / 100만↑500만 (최대 500%)
+HK_DEC_WEEK_TIERS = [(100000, 300000), (200000, 600000), (300000, 900000),
+                     (500000, 2000000), (700000, 2800000), (1000000, 5000000)]
 HK_DEC_STRAT_TIERS = [(100000, 200000), (200000, 400000), (300000, 600000),
                       (500000, 1000000), (700000, 1400000), (1000000, 2000000)]
-HK_DEC_CONT_TIERS = [(100000, 400000), (200000, 800000), (300000, 1200000),
-                     (500000, 3000000), (700000, 4200000), (1000000, 6000000)]
+# v3.9.12: 3~4주차 전단지에 '건강보험 11~12월 연속 가동' 표가 없다(1~2주차 12.13 종료) → 연속시상은 핑크멤버스 1종만 남는다
+HK_DEC_CONT_TIERS: list = []
+# 핑크멤버스(전월 11월 10만↑ + 당월 10만↑): 10만↑50만 ~ 100만↑500만 (최대 500%)
 HK_DEC_PINK_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
                      (500000, 2500000), (700000, 3500000), (1000000, 5000000)]
 
@@ -2568,8 +2572,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         # 11월 시책지에 이름이 없는 메트 상품 → 0원
         return no_life_incentive(comp_name, product_name)
 
-    # 2. 흥국생명 (12월 1~2주차 시상 — flyers/흥국생명_12월.jpg, v3.9.5)
-    #    익월 건강보험 400% + 13회차: 전략6종특별/1~2주차가동/11~12월연속가동/핑크멤버스
+    # 2. 흥국생명 (12월 3~4주차 시상 12.14~27 — flyers/흥국생명_12월.jpg, v3.9.12)
+    #    익월 건강보험 400% + 13회차: 전략6종특별/3~4주차가동/핑크멤버스(연속)
     elif '흥국' in comp:
         # 시책지 하단: "시책비 지급제외 — 종신보험, 저축성보험, 단체보험…"
         if '종신' in prod:
@@ -2587,28 +2591,34 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         week_amount = int(round(_dec_tier_amount(HK_DEC_WEEK_TIERS, premium) * std_mult))
         strat_amount = int(round(_dec_tier_amount(HK_DEC_STRAT_TIERS, premium) * std_mult)) if is_strat else 0
 
-        c1_amount = int(round(_dec_tier_amount(HK_DEC_CONT_TIERS, premium) * std_mult))
+        # 3~4주차: 11~12월 연속가동 표 없음(1~2주차 종료) → c1 0원, 연속시상은 핑크멤버스만
+        c1_amount = 0
         c2_amount = int(round(_dec_tier_amount(HK_DEC_PINK_TIERS, premium) * std_mult))
 
         week_rate = (week_amount / premium) if premium > 0 else 0.0
         strat_rate = (strat_amount / premium) if premium > 0 else 0.0
-        c1_rate = (c1_amount / premium) if premium > 0 else 0.0
+        c1_rate = 0.0
         c2_rate = (c2_amount / premium) if premium > 0 else 0.0
 
         applied_cont_rate = 0.0
         applied_desc = ""
         c_mode = (continuous_mode or "none").lower()
-        if "c1" in c_mode or "11-12" in c_mode or "10-11" in c_mode or "10월연속" in c_mode or "11월연속" in c_mode or "연속가동" in c_mode:
-            applied_cont_rate = c1_rate
-            applied_desc = f"[11~12월 연속가동 +{c1_amount//10000}만 원({int(round(c1_rate*100))}%) 합산]"
-        elif "c2" in c_mode or "핑크" in c_mode:
+        # '연속' 요청은 이제 핑크멤버스 한 가지 — 풀연속(둘다)도 핑크멤버스로 계산한다
+        wants_pink = ("c2" in c_mode or "핑크" in c_mode
+                      or "both" in c_mode or "all" in c_mode or "full" in c_mode
+                      or "풀" in c_mode or "모두" in c_mode or "둘다" in c_mode
+                      or "연속포함" in c_mode or c_mode == "true")
+        wants_c1_only = (not wants_pink) and ("c1" in c_mode or "11-12" in c_mode or "10-11" in c_mode
+                                             or "10월연속" in c_mode or "11월연속" in c_mode or "연속가동" in c_mode)
+        if wants_pink:
             applied_cont_rate = c2_rate
             applied_desc = f"[핑크멤버스 +{c2_amount//10000}만 원({int(round(c2_rate*100))}%) 합산]"
-        elif "both" in c_mode or "all" in c_mode or "full" in c_mode or "풀" in c_mode or "모두" in c_mode or "둘다" in c_mode or "연속포함" in c_mode or c_mode == "true":
-            applied_cont_rate = c1_rate + c2_rate
-            applied_desc = f"[연속 2종 모두포함 +{(c1_amount+c2_amount)//10000}만 원({int(round((c1_rate+c2_rate)*100))}%) 합산]"
+        elif wants_c1_only:
+            applied_cont_rate = 0.0
+            applied_desc = ("[11~12월 연속가동은 1~2주차(12.13) 종료 — 3~4주차 미적용, "
+                            "3~4주차 연속시상은 핑크멤버스뿐]")
 
-        split_parts = [f"1~2주차가동 {int(round(week_rate*100))}%"]
+        split_parts = [f"{HK_DEC_WEEK_LABEL} {int(round(week_rate*100))}%"]
         if strat_rate > 0:
             split_parts.append(f"전략6종특별 {int(round(strat_rate*100))}%")
         split_rate = week_rate + strat_rate + applied_cont_rate
@@ -2627,7 +2637,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             "c1_amount": c1_amount,
             "c2_amount": c2_amount,
             "cont_bonus": c1_rate + c2_rate,
-            "cont_desc": f"① 11~12월 연속가동(+{c1_amount//10000}만) ② 핑크멤버스(+{c2_amount//10000}만)",
+            "cont_desc": (f"3~4주차 연속시상은 핑크멤버스 1종 — +{c2_amount//10000}만 "
+                          "(전월 11월 10만↑ · 당월 10만↑ 달성 시, 11~12월 연속가동은 1~2주차 종료)"),
             "is_heungkuk": True,
             "continuous_mode": continuous_mode
         }
@@ -4905,27 +4916,26 @@ def build_ask_amount_response(comp: str, prod_name: str = "", term: str = "") ->
 
 
 def build_heungkuk_continuous_inquiry_response() -> Dict[str, Any]:
-    """흥국생명 연속시상 질의(상품·금액 없음)에 연속 2종 선택지와 함께 되묻는다 (v3.8.9: 누락 함수 복구)."""
+    """흥국생명 연속시상 질의(상품·금액 없음)에 연속 선택지와 함께 되묻는다 (v3.9.12: 3~4주차 12.14~27 기준)."""
     info = ALL_COMPANIES.get("흥국생명", {})
     prod = clean_prod_short_name(info.get("default_prod", "오튼튼"))
     term = info.get("default_term", "20년납")
     base = f"흥국생명 {prod} 20만원 {term}".strip()
 
     quick_replies = [
-        {"messageText": f"{base} 11-12월 연속포함", "action": "message", "label": "🔥 11~12월연속"},
         {"messageText": f"{base} 핑크멤버스 포함", "action": "message", "label": "🌸 핑크멤버스"},
-        {"messageText": f"{base} 풀연속포함", "action": "message", "label": "💎 둘다포함"},
         {"messageText": base, "action": "message", "label": "단건 시상"},
         {"messageText": "도움말", "action": "message", "label": "💡 사용법 안내"},
     ]
 
     guide_text = (
-        "🔥 흥국생명 연속시상 안내\n\n"
-        "흥국생명 연속시상은 2종입니다.\n"
-        "① 11~12월 연속가동 (전월 10만원↑ 달성 시)\n"
-        "② 핑크멤버스 연속시상\n\n"
+        "🔥 흥국생명 3~4주차(12.14~27) 연속시상 안내\n\n"
+        "3~4주차 시책지 기준 연속시상은 핑크멤버스 1종입니다.\n"
+        "• 전월(11월) 10만원↑ + 당월(12월) 10만원↑ 달성 시\n"
+        "  10만 50만 / 20만 100만 / 30만 150만 / 50만 250만 / 70만 350만 / 100만 500만 (최대 500%)\n"
+        "• 11~12월 연속가동은 1~2주차(12.1~13)로 종료되어 3~4주차에는 없습니다.\n\n"
         "상품과 월 보험료를 함께 입력하시면 연속 조건까지 합산해 계산해 드립니다.\n"
-        f"(예: `흥국생명 {prod} 20만 {term} 11-12월 연속포함`)\n\n"
+        f"(예: `흥국생명 {prod} 20만 {term} 핑크멤버스 포함`)\n\n"
         "아래 버튼으로 바로 확인하실 수 있습니다!"
     )
     return {
@@ -5779,7 +5789,6 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
     ]
     
     if is_heungkuk:
-        c1_man = c1_amount // 10000
         c2_man = c2_amount // 10000
         if c_mode != "none":
             quick_replies.append({
@@ -5787,23 +5796,14 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
                 "action": "message",
                 "label": "↩️ 단건 시상으로 보기"
             })
-        if "c1" not in c_mode and "both" not in c_mode and "all" not in c_mode and c1_man > 0:
-            quick_replies.append({
-                "messageText": " ".join(x for x in ["흥국생명", prod, prem_str, term, "11-12월 연속포함"] if x),
-                "action": "message",
-                "label": f"🔥 11~12월연속 (+{c1_man}만)"
-            })
-        if "c2" not in c_mode and "both" not in c_mode and "all" not in c_mode and c2_man > 0:
+        # v3.9.12 3~4주차: 연속시상은 핑크멤버스 1종 (11~12월 연속가동은 1~2주차 종료 — 버튼 제거)
+        _pink_applied = any(k in c_mode for k in ("c2", "핑크", "both", "all", "full", "풀",
+                                                  "모두", "둘다", "연속포함", "true"))
+        if not _pink_applied and c2_man > 0:
             quick_replies.append({
                 "messageText": " ".join(x for x in ["흥국생명", prod, prem_str, term, "핑크멤버스 포함"] if x),
                 "action": "message",
                 "label": f"🌸 핑크멤버스 (+{c2_man}만)"
-            })
-        if "both" not in c_mode and "all" not in c_mode and (c1_man + c2_man) > 0:
-            quick_replies.append({
-                "messageText": " ".join(x for x in ["흥국생명", prod, prem_str, term, "풀연속포함"] if x),
-                "action": "message",
-                "label": f"💎 둘다포함 (+{c1_man+c2_man}만)"
             })
     else:
         if cont_bonus_rate > 0:
@@ -5865,7 +5865,8 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
     elif month_pending:
         basis_text += f"\n(※ 12월 기준 · {comp} 원수사 시책지 업로드 대기중 — 원수사 시상 0원. 수수료는 S환산 기준 정상 계산)"
     elif is_heungkuk and c_mode == "none":
-        basis_text += f"\n(※ 11~12월 연속가동 또는 핑크멤버스 연속 시책은 아래 퀵버튼을 눌러 합산하실 수 있습니다)"
+        basis_text += ("\n(※ 3~4주차(12.14~27) 연속시상은 핑크멤버스 1종 — "
+                       "아래 [🌸 핑크멤버스] 버튼으로 합산됩니다. 11~12월 연속가동은 1~2주차(12.13) 종료)")
     elif not is_heungkuk and c_mode == "none" and cont_bonus_rate > 0:
         basis_text += f"\n(※ 연속가동 시상은 아래 [🔥 연속포함] 버튼을 누르면 즉시 합산됩니다)"
 
