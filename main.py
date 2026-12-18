@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.17: 26.12.18 답변 직후 '이어서 보기' 동적 힌트 — 방금 계산한 상품·금액·납기·형·주차 맥락에서 같은 회사 같은 납기 TOP3·납기별 비교(20년납↑=20년납 기준)·타사 같은 종/형 TOP3·시상 구간 경계·계산 근거 보기(산출근거 보기 핸들러 신설)를 매번 새로 생성. 퀵버튼은 힌트를 눌러 기존 계산 경로로 이어지고(생보·손보), 보험 계산식·시책 데이터는 변경 없음. 손보 '일반' 인보험 계산 분기 추가. 버전 3.9.17. v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.16")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.17")
 
 app.add_middleware(
     CORSMiddleware,
@@ -1123,7 +1123,7 @@ def parse_amount_only(text: str) -> Optional[int]:
 
 def make_life_calc_ctx(company: str, product_name: str, s_factor: float, term: str,
                        gubun: str = "", contract_type: str = "개인",
-                       continuous_mode: str = "none") -> Dict[str, Any]:
+                       continuous_mode: str = "none", premium: int = 200000) -> Dict[str, Any]:
     return {
         "category": "생명보험",
         "company": company,
@@ -1134,12 +1134,13 @@ def make_life_calc_ctx(company: str, product_name: str, s_factor: float, term: s
         "contract_type": contract_type or "개인",
         "continuous_mode": continuous_mode or "none",
         "incentive_type": "전략",
+        "premium": premium,
     }
 
 
 def make_nonlife_calc_ctx(company: str, product_name: str, continuous_mode: str = "none",
                           requested_week: Optional[str] = None,
-                          incentive_type: str = "주력") -> Dict[str, Any]:
+                          incentive_type: str = "주력", premium: int = 200000) -> Dict[str, Any]:
     return {
         "category": "손해보험",
         "company": company,
@@ -1147,6 +1148,7 @@ def make_nonlife_calc_ctx(company: str, product_name: str, continuous_mode: str 
         "continuous_mode": continuous_mode or "none",
         "requested_week": requested_week,
         "incentive_type": incentive_type,
+        "premium": premium,
     }
 
 
@@ -4011,6 +4013,8 @@ def calculate_life(
         "c2_amount": c2_amount,
         "is_heungkuk": is_heungkuk,
         "month_pending": inc_info.get("month_pending", False),
+        "not_listed": inc_info.get("not_listed", False),
+        "contract_type": contract_type or "개인",
         "continuous_mode": continuous_mode
     }
 
@@ -4188,6 +4192,7 @@ def calculate_nonlife(
         "cont_bonus_rate": cont_bonus_rate,
         "cont_desc": cont_desc,
         "is_heungkuk": False,
+        "incentive_type": incentive_type,
         "continuous_mode": continuous_mode,
         "week": comp_week,
         "period": comp_period,
@@ -5741,6 +5746,829 @@ def ensure_top10_in_response(resp: Dict[str, Any]) -> Dict[str, Any]:
     return resp
 
 
+# ==========================================
+# v3.9.17: 답변 직후 동적 '이어서 보기' 힌트
+# ==========================================
+# 정우 님이 직접 확인·승인한 기능(2026-12-18 통화):
+#   "...연계해서 찾아볼 수 있는 다른 어떤 힌트를 좀 줬으면 좋겠는데, 거의 정해진 대로만
+#    챗봇이 나오니까 그게 좀 아쉽더라고." / "응, 그럼 너무 좋지. 그렇게 해야 이게 계속
+#    연속적으로 이어져서 질문을 해보고 어떤 게 더 유리한지 나쁜지 이걸 명확하게 판단하지 않을까?"
+# 고정 목록이 아니라 방금 계산한 상품·금액·납기·형·주차 맥락에서 매번 새로 만든다.
+# 모든 숫자는 기존 calculate_life/calculate_nonlife(☆시책 데이터)로만 산출한다.
+HINT_BASIS_QUERY = "산출근거 보기"
+HINT_MAX_CONTENT = 4
+LIFE_TABLE_CRITERIA_DATE = "26.12.02"
+
+
+def _hint_won(n) -> str:
+    try:
+        return f"{int(round(float(n))):,}원"
+    except Exception:
+        return "0원"
+
+
+def _hint_prem_str(prem) -> str:
+    try:
+        prem = int(prem)
+    except Exception:
+        return str(prem)
+    if prem > 0 and prem % 10000 == 0:
+        return f"{prem // 10000}만원"
+    return f"{prem:,}원"
+
+
+def _hint_norm_comp(name: str) -> str:
+    c = (name or '').replace('생명', '').replace('라이프', '').replace('화재', '').replace('손보', '').replace('연금', '').strip().lower()
+    if c in ['kb', '케이비']:
+        return 'KB'
+    if c in ['디비', 'db']:
+        return 'DB'
+    if c in ['아이엠', 'im']:
+        return 'IM'
+    if c in ['미래', '미래에셋']:
+        return '미래'
+    if c in ['ibk', '기업']:
+        return 'IBK'
+    return c
+
+
+def _hint_company_display(mcomp: str) -> str:
+    """조견표 회사 표기('한화'·'DB'·'KB'·'흥국' 등)를 정식 생보사명으로 바꾼다.
+    손보사('한화손보'·'DB손보'·'KB손보' 등)가 접두로 먼저 걸리지 않도록 생보사만 먼저 본다."""
+    mc = (mcomp or '').replace('\n', '').replace(' ', '').strip()
+    if not mc:
+        return ''
+    life_comps = [c for c, i in ALL_COMPANIES.items() if i.get('category') == '생명보험']
+    for comp in life_comps:
+        if comp == mc:
+            return comp
+    for comp in life_comps:
+        if comp.startswith(mc):
+            return comp
+    for comp in life_comps:
+        if any(a.replace(' ', '') == mc for a in ALL_COMPANIES[comp].get('aliases', [])):
+            return comp
+    for comp in ALL_COMPANIES.keys():
+        if comp == mc or comp.startswith(mc):
+            return comp
+    return mc
+
+
+def _hint_term_key(term: str) -> str:
+    """납기 비교용 키 — '20년납↑'·'20년납이상'·'20년/30년납' 같은 20년납 이상 표기는 20년납으로 묶는다."""
+    t = (term or '').replace(' ', '')
+    if not t or t == '-':
+        return ''
+    if '전기' in t:
+        return '전기납'
+    m = re.search(r'(\d+)', t)
+    if not m:
+        return t
+    y = int(m.group(1))
+    if y == 20 and (any(k in t for k in ['이상', '↑', '/']) or t in ('20년납', '20년')):
+        return '20년납'
+    if '20년' in t and '/' in t:
+        return '20년납'
+    return t
+
+
+def _hint_family(prod_name: str) -> str:
+    if is_wholelife_product(prod_name or ''):
+        return '종신'
+    return product_category_of(prod_name or '') or ''
+
+
+def _hint_gubun_kind(g: str) -> str:
+    g = g or ''
+    if '간편' in g:
+        return '간편'
+    if '갱신' in g:
+        return '갱신'
+    if '미지급' in g or '무해지' in g:
+        return '미지급'
+    if '일반' in g or '표준' in g:
+        return '일반'
+    if '종' in g:
+        return '종'
+    return ''
+
+
+def _hint_life_message(comp_disp: str, short_name: str, gubun: str, term: str, prem_str: str, cr: Dict[str, Any]) -> str:
+    """기존 생보 계산 경로(회사 상품 구분 금액 납기)로 그대로 들어가는 버튼 문구."""
+    parts = [comp_disp, short_name]
+    if gubun and gubun.replace(' ', '').lower() not in short_name.replace(' ', '').lower():
+        parts.append(gubun)
+    parts.append(prem_str)
+    if term and str(term).strip() != '-':
+        parts.append(term)
+    if (cr.get("contract_type") or "개인") == "법인":
+        parts.append("법인")
+    cp = continuous_phrase(cr.get("continuous_mode", "none"))
+    if cp:
+        parts.append(cp)
+    return " ".join(p for p in parts if p).strip()
+
+
+def _hint_find_life_group(cr: Dict[str, Any]):
+    """계산 결과를 조견표 상품군(group)과 행(item)으로 되짚는다."""
+    comp_clean = _hint_norm_comp(cr.get("company", ""))
+    prod_raw = cr.get("product_name", "") or ""
+    gubun = cr.get("gubun", "") or ""
+    base = prod_raw
+    if gubun:
+        base = re.sub(r'\s*\(\s*' + re.escape(gubun) + r'\s*\)\s*$', '', base).strip()
+    nb = normalize_text(clean_prod_short_name(base))
+    term = cr.get("term", "") or ""
+    sf = float(cr.get("s_factor") or 0)
+    matches = []
+    for key, g in LIFE_CATALOG.items():
+        if not _sheet_matches_company(g.get('sheet', ''), comp_clean, g.get('company', '')):
+            continue
+        names = {normalize_text(clean_prod_short_name(g['full_product'])), g.get('norm_name', ''), g.get('clean_norm', '')}
+        if nb and (nb in names or normalize_text(g['full_product']) == nb):
+            matches.append(g)
+    if not matches and nb:
+        for key, g in LIFE_CATALOG.items():
+            if not _sheet_matches_company(g.get('sheet', ''), comp_clean, g.get('company', '')):
+                continue
+            cname = normalize_text(clean_prod_short_name(g['full_product']))
+            if cname and (nb in cname or cname in nb):
+                matches.append(g)
+    if not matches:
+        return None, None
+    kind = _hint_gubun_kind(gubun)
+    for g in matches:
+        for it in g.get('items', []):
+            if it.get('term') == term and abs(float(it.get('s_factor') or 0) - sf) < 0.05:
+                ig = it.get('gubun', '') or ''
+                if (not gubun) or ig == gubun or _hint_gubun_kind(ig) == kind:
+                    return g, it
+    for g in matches:
+        for it in g.get('items', []):
+            if it.get('term') == term and abs(float(it.get('s_factor') or 0) - sf) < 0.05:
+                return g, it
+    return matches[0], None
+
+
+def _hint_calc_life_candidate(comp_disp: str, group: Dict[str, Any], item: Dict[str, Any], cr: Dict[str, Any], prem: int):
+    short = clean_prod_short_name(group['full_product'])
+    gubun = item.get('gubun', '') or ''
+    pname = f"{short} ({gubun})" if gubun and gubun not in short else short
+    return calculate_life(
+        company=comp_disp,
+        product_name=pname,
+        premium=prem,
+        s_factor=item.get('s_factor', 1000.0),
+        term=item.get('term', ''),
+        incentive_type="전략",
+        continuous_mode=cr.get("continuous_mode", "none"),
+        contract_type=cr.get("contract_type", "개인") or "개인",
+        gubun=gubun,
+    )
+
+
+def _hint_life_peer_candidates(cr: Dict[str, Any], group, cur_item, same_company: bool, limit: int = 3):
+    """같은 회사(또는 타사) 같은 납기의 상품 후보를 실제 엔진으로 계산해 총수령 순으로 돌려준다."""
+    comp_disp = cr.get("company", "")
+    comp_clean = _hint_norm_comp(comp_disp)
+    prem = int(cr.get("premium") or 0)
+    cur_tk = _hint_term_key(cr.get("term", ""))
+    cur_kind = _hint_gubun_kind(cr.get("gubun", ""))
+    fam = _hint_family(group['full_product']) if group else _hint_family(cr.get("product_name", ""))
+    cur_norm = normalize_text(clean_prod_short_name(group['full_product'])) if group else normalize_text(clean_prod_short_name(cr.get("product_name", "")))
+    entries = []
+    pending = 0
+    for key, g in LIFE_CATALOG.items():
+        is_same = _sheet_matches_company(g.get('sheet', ''), comp_clean, g.get('company', ''))
+        if same_company != is_same:
+            continue
+        g_norm = normalize_text(clean_prod_short_name(g['full_product']))
+        if same_company and (g_norm == cur_norm):
+            continue
+        if not same_company and _hint_family(g['full_product']) != fam:
+            continue
+        cand_items = [it for it in g.get('items', []) if _hint_term_key(it.get('term', '')) == cur_tk]
+        if not cand_items:
+            continue
+        if cur_kind:
+            pref = [it for it in cand_items if _hint_gubun_kind(it.get('gubun', '')) == cur_kind]
+            if pref:
+                cand_items = pref
+        target_comp = comp_disp if is_same else _hint_company_display(g.get('company', ''))
+        best = None
+        for it in cand_items:
+            try:
+                r = _hint_calc_life_candidate(target_comp, g, it, cr, prem)
+            except Exception:
+                continue
+            if r.get("not_listed") or r.get("month_pending"):
+                pending += 1
+                continue
+            if best is None or r.get('grand_total', 0) > best['res'].get('grand_total', 0):
+                best = {
+                    'res': r, 'item': it, 'gubun': it.get('gubun', '') or '',
+                    'comp': target_comp, 'short': clean_prod_short_name(g['full_product']),
+                    'term': it.get('term', ''), 'group': g,
+                }
+        if best:
+            entries.append(best)
+    entries.sort(key=lambda x: x['res'].get('grand_total', 0), reverse=True)
+    # 같은 회사는 상품 중복만 정리하고, 타사 비교는 회사당 대표 1개(최고 총수령)만 남긴다
+    uniq, seen = [], set()
+    for e in entries:
+        if same_company:
+            k = (e['comp'], normalize_text(e['short']))
+        else:
+            k = normalize_text(_hint_company_display(e['comp']))
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(e)
+    return uniq[:limit], pending
+
+
+def _hint_life_same_company_any_term(cr: Dict[str, Any], group, cur_item):
+    """납기가 특이해 같은 납기 후보가 없을 때 — 같은 회사·같은 상품군(종)의 다른 상품을 자기 납기로 계산해 TOP3로 보여 준다."""
+    comp = cr.get("company", "")
+    comp_clean = _hint_norm_comp(comp)
+    prem = int(cr.get("premium") or 0)
+    cur_kind = _hint_gubun_kind(cr.get("gubun", ""))
+    fam = _hint_family(group['full_product']) if group else _hint_family(cr.get("product_name", ""))
+    cur_norm = normalize_text(clean_prod_short_name(group['full_product'])) if group else normalize_text(clean_prod_short_name(cr.get("product_name", "")))
+    entries = []
+    for key, g in LIFE_CATALOG.items():
+        if not _sheet_matches_company(g.get('sheet', ''), comp_clean, g.get('company', '')):
+            continue
+        if normalize_text(clean_prod_short_name(g['full_product'])) == cur_norm:
+            continue
+        if fam and _hint_family(g['full_product']) != fam:
+            continue
+        cand_items = list(g.get('items', []))
+        if cur_kind:
+            pref = [it for it in cand_items if _hint_gubun_kind(it.get('gubun', '')) == cur_kind]
+            if pref:
+                cand_items = pref
+        best = None
+        for it in cand_items:
+            try:
+                r = _hint_calc_life_candidate(comp, g, it, cr, prem)
+            except Exception:
+                continue
+            if r.get("not_listed") or r.get("month_pending"):
+                continue
+            if best is None or r.get('grand_total', 0) > best['res'].get('grand_total', 0):
+                best = {'res': r, 'item': it, 'gubun': it.get('gubun', '') or '',
+                        'comp': comp, 'short': clean_prod_short_name(g['full_product']),
+                        'term': it.get('term', ''), 'group': g}
+        if best:
+            entries.append(best)
+    entries.sort(key=lambda x: x['res'].get('grand_total', 0), reverse=True)
+    if not entries:
+        return None
+    top3 = entries[:3]
+    parts = [f"{i}위 {p['short']}({p['term']}) {_hint_won(p['res'].get('grand_total', 0))}" for i, p in enumerate(top3, 1)]
+    line = f"같은 회사 {fam or '다른'} 다른 납기 상품 TOP{len(top3)}: " + " · ".join(parts)
+    top = top3[0]
+    msg = _hint_life_message(comp, top['short'], top['gubun'], top['term'], _hint_prem_str(prem), cr)
+    return {"line": line, "message": msg, "label": "↪ 같은회사 1위"}
+
+
+def _hint_life_term_options(cr: Dict[str, Any], group, cur_item):
+    """같은 상품·같은 형의 납기별 총수령 비교(20년납 이상 표기는 20년납 기준으로 묶음)."""
+    if not group or not cur_item:
+        return [], []
+    comp_disp = cr.get("company", "")
+    prem = int(cr.get("premium") or 0)
+    gubun = cr.get("gubun", "") or cur_item.get('gubun', '') or ''
+    short = clean_prod_short_name(group['full_product'])
+    cur_tk = _hint_term_key(cr.get("term", ""))
+    items = group.get('items', [])
+    same_g = [it for it in items if gubun and (it.get('gubun', '') == gubun or gubun in (it.get('gubun', '') or '') or (it.get('gubun', '') or '') in gubun)]
+    if same_g:
+        items = same_g
+    # 20년납 이상 표기 여러 행이면 첫 행 사용
+    by_key = {}
+    for it in items:
+        tk = _hint_term_key(it.get('term', ''))
+        if tk and tk not in by_key:
+            by_key[tk] = it
+    curious = {'tk': cur_tk, 'term': cr.get("term", ""), 'gubun': gubun, 'res': cr, 'current': True}
+    opts = [curious]
+    for tk, it in by_key.items():
+        if tk == cur_tk:
+            continue
+        try:
+            r = _hint_calc_life_candidate(comp_disp, group, it, cr, prem)
+        except Exception:
+            continue
+        if r.get("not_listed") or r.get("month_pending"):
+            continue
+        opts.append({'tk': tk, 'term': it.get('term', ''), 'gubun': it.get('gubun', '') or gubun, 'res': r, 'current': False})
+    def _year_key(o):
+        m = re.search(r'(\d+)', o.get('term', '') or '')
+        return int(m.group(1)) if m else 999
+    opts.sort(key=_year_key)
+    others = [o for o in opts if not o.get('current')]
+    return opts, others
+
+
+def _hint_life_tier(cr: Dict[str, Any], group, cur_item):
+    """시상 구간 경계 — 시책지 구간표가 있는 경우에만 실제 구간표로 계산한다."""
+    comp = cr.get("company", "")
+    prod = cr.get("product_name", "") or ""
+    gubun = cr.get("gubun", "") or ""
+    term = cr.get("term", "") or ""
+    prem = int(cr.get("premium") or 0)
+    basis = cr.get("basis_desc", "") or ""
+    if prem <= 0:
+        return None
+
+    # 1) 흥국생명 3~4주차: 13회차 가동 + 전략6종 특별 구간표 (12.14~27)
+    if '흥국' in comp and '종신' not in prod:
+        mult = 0.5 if (('표준' in gubun) or ('표준' in prod)) else 1.0
+        is_strat = any(k in prod for k in HK_DEC_STRAT_KEYS)
+        next_need = None
+        for need, _pay in HK_DEC_WEEK_TIERS:
+            if need > prem:
+                next_need = need
+                break
+        if next_need is None:
+            return None
+        def _tot13(p):
+            w = _dec_tier_amount(HK_DEC_WEEK_TIERS, p)
+            s = _dec_tier_amount(HK_DEC_STRAT_TIERS, p) if is_strat else 0
+            return int(round((w + s) * mult))
+        cur_need = 0
+        for need, _pay in HK_DEC_WEEK_TIERS:
+            if prem >= need:
+                cur_need = need
+        cur_txt = f"{cur_need // 10000}만↑ {_hint_won(_tot13(prem))}" if cur_need else "구간 미달"
+        nxt_txt = f"{next_need // 10000}만↑ {_hint_won(_tot13(next_need))}"
+        line = (f"시상 구간: 현재 {cur_txt} · 다음 {nxt_txt}까지 "
+                f"{_hint_won(next_need - prem)} 남음(13회차{'·전략6종 포함' if is_strat else ''})")
+        return {"line": line, "prem": next_need, "label": f"↪ {next_need // 10000}만 구간 보기"}
+
+    # 2) DB생명 더블업·암종신·리턴 등 고능률 구간 (2차년 13회차)
+    if ('DB생명' in comp) and ('고능률' in basis or any(k in prod for k in ['더블업', '암종신', '리턴'])):
+        is_3jong = ('3종' in gubun) or ('3종' in prod)
+        mult = 1.5 if is_3jong else 1.0
+        eff = int(prem * mult)
+        tiers = [(300000, 500000), (500000, 1000000), (1000000, 2000000),
+                 (2000000, 4000000), (3000000, 6000000)]
+        next_t = next_amt = None
+        for need, amt in tiers:
+            if need > eff:
+                next_t, next_amt = need, amt
+                break
+        if next_t is None:
+            return None
+        cur_need = 0
+        cur_amt = 0
+        for need, amt in tiers:
+            if eff >= need:
+                cur_need, cur_amt = need, amt
+        if is_3jong:
+            raw = (next_t * 2) // 3
+            need_prem = ((raw + 9999) // 10000) * 10000
+            cur_part = f"현재 인정 {_hint_won(eff)}" + (f"({cur_need // 10000}만↑ {_hint_won(cur_amt)})" if cur_need else "")
+            line = (f"고능률 구간(3종 150% 인정): {cur_part} · 다음 {next_t // 10000}만↑ "
+                    f"{_hint_won(next_amt)}까지 월납 {_hint_won(need_prem)}({_hint_won(need_prem - prem)} 추가)")
+        else:
+            cur_part = f"현재 {_hint_won(eff)}" + (f"({cur_need // 10000}만↑ {_hint_won(cur_amt)})" if cur_need else "")
+            line = (f"고능률 구간: {cur_part} · 다음 {next_t // 10000}만↑ {_hint_won(next_amt)}까지 "
+                    f"{_hint_won(next_t - eff)} 남음(13회차)")
+            need_prem = next_t
+        return {"line": line, "prem": need_prem, "label": f"↪ {need_prem // 10000}만 구간 보기"}
+
+    # 3) 한화생명 통합보험 13회 구간프로모션
+    if ('한화생명' in comp) and ('통합' in prod):
+        period = hw_dec_promo_period()
+        promo = HW_DEC_PROMO1.get(period) or HW_DEC_PROMO1.get("12.1~27")
+        steps = HW_DEC_TIER_STEPS
+        next_idx = next_need = None
+        for i, (need, _idx) in enumerate(steps):
+            if need > prem:
+                next_idx, next_need = i, need
+                break
+        if next_need is None or not promo or next_idx >= len(promo):
+            return None
+        cur_idx = 0
+        for i, (need, _idx) in enumerate(steps):
+            if prem >= need:
+                cur_idx = i
+        cur_amt = promo[cur_idx] if cur_idx < len(promo) else 0
+        nxt_amt = promo[next_idx]
+        line = (f"13회 구간프로모션({period}): 현재 {steps[cur_idx][0] // 10000}만↑ {_hint_won(cur_amt)} · "
+                f"다음 {next_need // 10000}만↑ {_hint_won(nxt_amt)}까지 {_hint_won(next_need - prem)}")
+        return {"line": line, "prem": next_need, "label": f"↪ {next_need // 10000}만 구간 보기"}
+
+    return None
+
+
+def _hint_nonlife_comp_key(comp_disp: str, week_obj: Dict[str, Any]) -> Optional[str]:
+    ali = _comp_alias_key(comp_disp)
+    for c in ((week_obj or {}).get("companies") or {}).keys():
+        if _comp_alias_key(c) == ali or c in comp_disp or comp_disp.startswith(c):
+            return c
+    return None
+
+
+def _hint_nonlife_tier(cr: Dict[str, Any]):
+    """손보 시상 구간 경계 — 해당 주차 시책지 비고(note)에 적힌 구간표에서 다음 경계를 찾는다."""
+    week = cr.get("week", "")
+    comp = cr.get("company", "")
+    prem = int(cr.get("premium") or 0)
+    if not week or prem <= 0 or cr.get("month_pending"):
+        return None
+    w_obj = (dec_nonlife_weeks() or {}).get(week) or {}
+    ckey = _hint_nonlife_comp_key(comp, w_obj) or comp
+    cinfo = (w_obj.get("companies") or {}).get(ckey) or {}
+    note = (cinfo.get("note") or "") + " " + ((cinfo.get(cr.get("incentive_type", "주력")) or {}).get("basis") or "")
+    # 시책지 구간표 표기 '10만↑10만·20만↑20만·30만↑30만·50만↑50만' 형태에서
+    # 가장 먼저 나오는 괄호 안의 본 시책 구간표만 취한다(뒤따르는 연속·선택 조건 구간과 섞지 않는다).
+    thresholds = []
+    for m in re.finditer(r'\(([^()]{2,220})\)', note):
+        seg = m.group(1)
+        vals = [int(x) * 10000 for x in re.findall(r'(\d{1,3})\s*만\s*↑', seg) if 50000 <= int(x) * 10000 <= 1000000]
+        vals = sorted(set(vals))
+        if len(vals) >= 2:
+            thresholds = vals
+            break
+    if not thresholds:
+        # 괄호 구간표가 없으면 시책 전문 첫 구간표의 달성구간 하나라도 경계로 쓴다
+        m = re.search(r'(\d{1,3})\s*만\s*↑', note)
+        if m:
+            v = int(m.group(1)) * 10000
+            if 50000 <= v <= 1000000:
+                thresholds = [v]
+    if not thresholds:
+        return None
+    next_need = None
+    for t in thresholds:
+        if t > prem:
+            next_need = t
+            break
+    if next_need is None:
+        return None
+    try:
+        nxt = calculate_nonlife(comp, cr.get("product_name", "주력보종"), next_need,
+                                cr.get("incentive_type", "주력"), cr.get("continuous_mode", "none"),
+                                requested_week=week)
+        nxt_txt = f"{next_need // 10000}만↑ 총 {_hint_won(nxt.get('grand_total', 0))}"
+    except Exception:
+        nxt_txt = f"{next_need // 10000}만↑"
+    line = f"시상 구간: 현재 {_hint_won(prem)} · 다음 {nxt_txt}까지 {_hint_won(next_need - prem)} 남음"
+    return {"line": line, "prem": next_need,
+            "message": f"{next_need // 10000}만원 {comp}" + (f" {week}" if week else ""),
+            "label": f"↪ {next_need // 10000}만 구간 보기"}
+
+
+def _hint_nonlife_messages(cr: Dict[str, Any]):
+    """손보사 계산 결과용 동적 힌트(타사 비교·주력/일반·주차 비교·구간 경계)."""
+    comp = cr.get("company", "")
+    prem = int(cr.get("premium") or 0)
+    week = cr.get("week", "") or ""
+    cur_type = cr.get("incentive_type", "주력") or "주력"
+    prem_str = _hint_prem_str(prem)
+    hints = []
+    if prem <= 0:
+        return hints
+
+    # 1) 같은 금액 타사 같은 주차 비교 TOP3 (현재 주력/일반 구분 그대로 비교)
+    if week:
+        w_obj = (dec_nonlife_weeks() or {}).get(week) or {}
+        cur_key = _hint_nonlife_comp_key(comp, w_obj)
+        if cur_key is None:
+            for ck in NONLIFE_RULES.get('companies', []):
+                if _comp_alias_key(ck) == _comp_alias_key(comp) or ck in comp or comp.startswith(ck):
+                    cur_key = ck
+                    break
+        rows, pending = [], 0
+        for ckey in NONLIFE_RULES.get('companies', []):
+            if ckey == cur_key or _comp_alias_key(ckey) == _comp_alias_key(comp):
+                continue
+            try:
+                r = calculate_nonlife(ckey, "주력보종" if cur_type != "일반" else "일반 인보험", prem, cur_type,
+                                      cr.get("continuous_mode", "none"), requested_week=week)
+            except Exception:
+                continue
+            if r.get("month_pending"):
+                pending += 1
+                continue
+            rows.append(r)
+        rows.sort(key=lambda x: x.get('grand_total', 0), reverse=True)
+        top = rows[:3]
+        if top:
+            parts = []
+            for i, r in enumerate(top, 1):
+                parts.append(f"{i}위 {r.get('company', '')} {_hint_won(r.get('grand_total', 0))}")
+            type_tag = f" {cur_type}" if cur_type == "일반" else ""
+            line = f"타사 {week} {_hint_won(prem)}{type_tag} TOP{len(top)}: " + " · ".join(parts)
+            if pending:
+                line += f" (미입고 {pending}개사 시책 업데이트중)"
+            first = top[0]
+            msg = f"{first.get('company', '')} {prem_str} {week}".strip()
+            hints.append({"line": line, "message": msg, "label": f"↪ 타사 {first.get('company', '')}"[:14]})
+
+    # 2) 같은 회사 주력 vs 일반 비교
+    if week and not cr.get("month_pending"):
+        w_obj = (dec_nonlife_weeks() or {}).get(week) or {}
+        ckey = _hint_nonlife_comp_key(comp, w_obj)
+        cinfo = (w_obj.get("companies") or {}).get(ckey) or {} if ckey else {}
+        if cinfo.get('주력') and cinfo.get('일반'):
+            other_type = "일반" if cur_type != "일반" else "주력"
+            try:
+                ro = calculate_nonlife(comp, f"{other_type} 인보험", prem, other_type,
+                                       cr.get("continuous_mode", "none"), requested_week=week)
+                diff = ro.get('grand_total', 0) - cr.get('grand_total', 0)
+                if diff > 0:
+                    cmp_txt = f"{other_type}이 {_hint_won(diff)} 높음"
+                elif diff < 0:
+                    cmp_txt = f"{other_type}이 {_hint_won(-diff)} 낮음"
+                else:
+                    cmp_txt = "동일"
+                line = (f"같은 회사 {other_type} 비교: 현재 {cur_type} {_hint_won(cr.get('grand_total', 0))} · "
+                        f"{other_type} {_hint_won(ro.get('grand_total', 0))} ({cmp_txt})")
+                msg = f"{comp} {prem_str} {week} {other_type}".strip()
+                hints.append({"line": line, "message": msg, "label": f"↪ {other_type} 보기"})
+            except Exception:
+                pass
+
+    # 3) 같은 회사 다른 주차와 비교 (현재 주차가 대기중이어도 데이터가 있는 주차와 비교)
+    if week:
+        other_weeks = []
+        for wk, w_obj in (dec_nonlife_weeks() or {}).items():
+            if wk == week:
+                continue
+            ckey = _hint_nonlife_comp_key(comp, w_obj or {})
+            if not ckey:
+                continue
+            try:
+                rw = calculate_nonlife(comp, "주력보종" if cur_type != "일반" else "일반 인보험", prem, cur_type,
+                                       cr.get("continuous_mode", "none"), requested_week=wk)
+            except Exception:
+                continue
+            if rw.get("month_pending"):
+                continue
+            other_weeks.append((week_index(wk), wk, rw))
+        other_weeks.sort()
+        if other_weeks:
+            # 현재 주차에 가장 가까운 이전 주차 1개 + 다음 주차 1개까지
+            cur_i = week_index(week)
+            prevs = [x for x in other_weeks if x[0] < cur_i]
+            nxts = [x for x in other_weeks if x[0] > cur_i]
+            picks = (prevs[-1:] if prevs else []) + (nxts[:1] if nxts else [])
+            parts = []
+            for _, wk, rw in picks:
+                parts.append(f"{wk} {_hint_won(rw.get('grand_total', 0))}")
+            if parts:
+                line = f"주차별 비교({_hint_won(prem)}): " + " · ".join(parts) + f" · 현재 {week} {_hint_won(cr.get('grand_total', 0))}"
+                target = picks[0][1]
+                msg = f"{target} {comp} {prem_str}".strip()
+                hints.append({"line": line, "message": msg, "label": f"↪ {target} 보기"})
+
+    # 4) 시상 구간 경계
+    tier = _hint_nonlife_tier(cr)
+    if tier:
+        hints.append({"line": tier["line"], "message": tier["message"], "label": tier["label"]})
+
+    return hints
+
+
+def _hint_life_messages(cr: Dict[str, Any]):
+    """생보사 계산 결과용 동적 힌트(같은 회사 TOP·납기 비교·타사 비교·구간 경계)."""
+    comp = cr.get("company", "")
+    prem = int(cr.get("premium") or 0)
+    prem_str = _hint_prem_str(prem)
+    hints = []
+    if prem <= 0 or cr.get("month_pending"):
+        return hints
+    group, cur_item = _hint_find_life_group(cr)
+
+    # 1) 같은 회사·같은 납기 다른 상품 TOP3
+    peers, same_pending = _hint_life_peer_candidates(cr, group, cur_item, same_company=True, limit=3)
+    if peers:
+        parts = [f"{i}위 {p['short']} {_hint_won(p['res'].get('grand_total', 0))}" for i, p in enumerate(peers, 1)]
+        line = f"같은 회사 같은 납기 TOP{len(peers)}: " + " · ".join(parts)
+        if same_pending:
+            line += f" · 시책 업데이트중 {same_pending}건 제외"
+        top = peers[0]
+        msg = _hint_life_message(comp, top['short'], top['gubun'], top['term'], prem_str, cr)
+        hints.append({"line": line, "message": msg, "label": "↪ 같은회사 1위"})
+    elif same_pending:
+        hints.append({"line": f"같은 회사 같은 납기 다른 상품 {same_pending}건 시책 업데이트중"})
+
+    # 2) 같은 상품 납기별 비교 (20년납↑ 등 20년납 이상 표기는 20년납 기준으로 묶어 계산)
+    opts, others = _hint_life_term_options(cr, group, cur_item)
+    if others:
+        parts = []
+        for o in opts[:4]:
+            parts.append(f"{o['term']} {_hint_won(o['res'].get('grand_total', 0))}")
+        has_20plus = any(_hint_term_key(o.get('term', '')) == '20년납' and ('↑' in (o.get('term') or '') or '이상' in (o.get('term') or '')) for o in opts)
+        line = ("납기별 비교(20년납↑=20년납 기준): " if has_20plus else "납기별 비교: ") + " · ".join(parts)
+        # 현재보다 총수령이 큰 대안이 있으면 그 납기, 없으면 가장 높은 대안
+        best = max(others, key=lambda x: x['res'].get('grand_total', 0))
+        msg = _hint_life_message(comp, clean_prod_short_name(group['full_product']) if group else clean_product_display_name(cr.get('product_name', '')), best['gubun'], best['term'], prem_str, cr)
+        hints.append({"line": line, "message": msg, "label": f"↪ {best['term']} 보기"[:14]})
+
+    # 3) 타사 유사 상품(같은 종·같은 형·같은 납기) TOP3
+    fam = _hint_family(group['full_product']) if group else _hint_family(cr.get("product_name", ""))
+    opp, opending = _hint_life_peer_candidates(cr, group, cur_item, same_company=False, limit=3)
+    if opp:
+        parts = [f"{i}위 {p['comp']} {p['short']} {_hint_won(p['res'].get('grand_total', 0))}" for i, p in enumerate(opp, 1)]
+        line = f"타사 {fam or '유사'} 같은 납기 TOP{len(opp)}: " + " · ".join(parts)
+        if opending:
+            line += f" · 시책 업데이트중 {opending}건 제외"
+        top = opp[0]
+        msg = _hint_life_message(top['comp'], top['short'], top['gubun'], top['term'], prem_str, cr)
+        hints.append({"line": line, "message": msg, "label": f"↪ 타사 {top['comp']}"[:14]})
+
+    # 4) 시상 구간 경계
+    tier = _hint_life_tier(cr, group, cur_item)
+    if tier:
+        if group:
+            g_for_btn = cr.get("gubun", "") or (cur_item.get('gubun', '') if cur_item else '')
+            msg = _hint_life_message(comp, clean_prod_short_name(group['full_product']), g_for_btn,
+                                     cr.get("term", ""), _hint_prem_str(tier['prem']), cr)
+        else:
+            msg = f"{comp} {clean_product_display_name(cr.get('product_name', ''))} {_hint_prem_str(tier['prem'])} {cr.get('term', '')}".strip()
+        hints.append({"line": tier["line"], "message": msg, "label": tier["label"]})
+
+    # 납기·형이 특이해 위 후보가 거의 없으면 같은 회사 같은 상품군의 다른 납기 상품으로 채운다
+    if len(hints) < 2:
+        extra = _hint_life_same_company_any_term(cr, group, cur_item)
+        if extra:
+            hints.append(extra)
+
+    return hints
+
+
+def _hint_basis_line(cr: Dict[str, Any]) -> str:
+    if cr.get("category") == "손해보험":
+        return (f"📋 계산 근거 보기 — 적용 요율·시상 항목·12월 {cr.get('week', '')} 시책 기준"
+                f"({cr.get('period', '')})")
+    return (f"📋 계산 근거 보기 — 적용 요율·시상 항목·S환산 조견표 "
+            f"{LIFE_TABLE_CRITERIA_DATE} 기준")
+
+
+def build_dynamic_hints(calc_result: Dict[str, Any]):
+    """(힌트 텍스트, 힌트 퀵버튼 목록) 반환. 힌트 3~5개를 항상 같은 형식으로 만든다."""
+    cr = calc_result or {}
+    prem = int(cr.get("premium") or 0)
+    if prem <= 0:
+        return "", []
+    content = []
+    if cr.get("category") == "손해보험":
+        content = _hint_nonlife_messages(cr)
+    else:
+        content = _hint_life_messages(cr)
+    content = content[:HINT_MAX_CONTENT]
+
+    # 힌트가 3개 미만이면 같은 상품의 금액대별 총수령 비교로 채운다(임의 계산 없이 엔진 재계산).
+    if len(content) < 2 and cr.get("category") != "손해보험":
+        try:
+            amounts = [100000, 200000, 300000]
+            if prem not in amounts:
+                amounts.append(prem)
+                amounts = sorted(set(amounts))[:4]
+            parts = []
+            alt_ctx = None
+            for a in amounts:
+                if cr.get("category") == "생명보험":
+                    r = calculate_life(cr.get("company", ""), cr.get("product_name", ""), a,
+                                       cr.get("s_factor", 1000.0), cr.get("term", ""),
+                                       cr.get("incentive_type", "전략"), cr.get("continuous_mode", "none"),
+                                       contract_type=cr.get("contract_type", "개인") or "개인",
+                                       gubun=cr.get("gubun", ""))
+                else:
+                    continue
+                parts.append(f"{a // 10000}만 {_hint_won(r.get('grand_total', 0))}")
+            if parts:
+                top_a = amounts[-1]
+                line = "금액대별 총수령: " + " · ".join(parts)
+                msg = f"{cr.get('company', '')} {clean_product_display_name(cr.get('product_name', ''))} {_hint_prem_str(top_a)} {cr.get('term', '')}".strip()
+                content.append({"line": line, "message": msg, "label": f"↪ {top_a // 10000}만 보기"})
+        except Exception:
+            pass
+
+    # 그래도 2개 미만이면(힌트+근거 합계 3개를 채우기 위해) 금액만 바꿔 재계산하는 힌트를 더한다.
+    if len(content) < 2 and cr.get("category") != "손해보험":
+        try:
+            alt_amount = 300000 if prem != 300000 else 500000
+            if cr.get("category") == "생명보험":
+                r_alt = calculate_life(cr.get("company", ""), cr.get("product_name", ""), alt_amount,
+                                       cr.get("s_factor", 1000.0), cr.get("term", ""),
+                                       cr.get("incentive_type", "전략"), cr.get("continuous_mode", "none"),
+                                       contract_type=cr.get("contract_type", "개인") or "개인",
+                                       gubun=cr.get("gubun", ""))
+                line = (f"금액만 바꿔 보기: {_hint_won(alt_amount)} 기준 총 "
+                        f"{_hint_won(r_alt.get('grand_total', 0))}(금액만 입력하면 같은 조건으로 재계산)")
+                content.append({"line": line, "message": f"{alt_amount // 10000}만",
+                                "label": f"↪ {alt_amount // 10000}만 재계산"})
+        except Exception:
+            pass
+
+    hint_qrs = []
+    lines = []
+    for i, h in enumerate(content, 1):
+        lines.append(f"{i}) {h['line']}")
+        m = h.get("message") or ""
+        if m:
+            lbl = h.get("label") or ("↪ 보기")
+            if len(lbl) > 14:
+                lbl = lbl[:13] + "…"
+            hint_qrs.append({"messageText": m, "action": "message", "label": lbl})
+    # 마지막 힌트: 계산 근거 보기
+    n = len(lines) + 1
+    lines.append(f"{n}) {_hint_basis_line(cr)}")
+    hint_qrs.append({"messageText": HINT_BASIS_QUERY, "action": "message", "label": "📋 산출근거"})
+
+    if not lines:
+        return "", []
+    header = (f"🔎 이어서 보기(총수령=수수료+시상) · {cr.get('company', '')} "
+              f"{clean_product_display_name(cr.get('product_name', ''))}"
+              + (f" · {cr.get('term', '')}" if cr.get('category') != '손해보험' and cr.get('term') else "")
+              + f" · {_hint_won(prem)}")
+    return header + "\n" + "\n".join(lines), hint_qrs
+
+
+def _recalc_from_ctx(prev_ctx: Dict[str, Any]) -> Dict[str, Any]:
+    if prev_ctx.get("category") == "손해보험":
+        return calculate_nonlife(
+            prev_ctx.get("company", "현대해상"),
+            prev_ctx.get("product_name", "주력보종"),
+            prev_ctx.get("premium", 200000),
+            prev_ctx.get("incentive_type", "주력"),
+            prev_ctx.get("continuous_mode", "none"),
+            requested_week=prev_ctx.get("requested_week")
+        )
+    return calculate_life(
+        company=prev_ctx.get("company", ""),
+        product_name=prev_ctx.get("product_name", ""),
+        premium=prev_ctx.get("premium", 200000),
+        s_factor=prev_ctx.get("s_factor", 1000.0),
+        term=prev_ctx.get("term", "10년납"),
+        incentive_type=prev_ctx.get("incentive_type", "전략"),
+        continuous_mode=prev_ctx.get("continuous_mode", "none"),
+        contract_type=prev_ctx.get("contract_type", "개인"),
+        gubun=prev_ctx.get("gubun", "")
+    )
+
+
+def build_basis_detail_response(prev_ctx: Dict[str, Any]) -> Dict[str, Any]:
+    """'계산 근거 보기' — 직전 계산의 적용 요율·시상 항목·조견표 기준일을 그대로 보여 준다."""
+    try:
+        cr = _recalc_from_ctx(prev_ctx)
+    except Exception:
+        return build_fallback_response()
+    cat = cr.get("category", "")
+    comp = cr.get("company", "")
+    prod = clean_product_display_name(cr.get("product_name", ""))
+    term = cr.get("term", "")
+    gubun = cr.get("gubun", "") or ""
+    prem = int(cr.get("premium") or 0)
+    head = f"📋 계산 근거 — [{cat}] {comp} · {prod}"
+    if cat != "손해보험" and term:
+        head += f" · {term}"
+    if gubun and gubun not in prod:
+        head += f" · {gubun}"
+    head += f" · 월 {prem:,}원"
+
+    lines = [head]
+    lines.append(f"• S환산: {cr.get('conversion_rate', 0):.1f}% (s_factor {cr.get('s_factor', 0):g}) → S환산성적 {cr.get('s_grade', 0):,}원")
+    lines.append(f"• 수수료: 익월 {cr.get('next_month_comm_rate', 0):.0f}% {cr.get('next_month_comm', 0):,}원 + "
+                 f"분급 {cr.get('installment_comm_rate', 0):.0f}% {cr.get('installment_comm', 0):,}원 = {cr.get('total_comm', 0):,}원")
+    lines.append(f"• 시상: 익월시상 {cr.get('next_month_inc_rate', 0):.0f}% {cr.get('next_month_inc', 0):,}원 + "
+                 f"13회차/분할 {cr.get('split_inc_rate', 0):.0f}% {cr.get('split_inc', 0):,}원 = {cr.get('total_inc', 0):,}원({cr.get('total_inc_rate', 0):g}%)")
+    lines.append(f"• 시상 산출: {cr.get('basis_desc', '')}")
+    if cr.get("cont_desc"):
+        lines.append(f"• 연속 시상 조건: {cr.get('cont_desc')}")
+    if cr.get("not_listed"):
+        lines.append("• 시책지 미수록 상품 — 시상 업데이트중(수수료는 S환산 기준)")
+    if cr.get("month_pending"):
+        lines.append("• 12월 시책지 업로드 대기중 — 시상 업데이트중(업로드 시 자동 반영)")
+    if cat == "손해보험":
+        lines.append(f"• 기준: 12월 {cr.get('week', '')} 손보 시책 [적용기간: {cr.get('period', '')}] · 92% 환산 · 전단지 {cr.get('flyer', '') or '대기중'}")
+    else:
+        lines.append(f"• 기준: 12월 원수사 시책지 · S환산 조견표 {LIFE_TABLE_CRITERIA_DATE} 기준")
+        tk = _hint_term_key(term)
+        if tk == '20년납' and term.replace(' ', '') not in ('20년납',):
+            lines.append("• 20년납 이상 표기(20년납↑·20년납이상)는 20년납 기준으로 산입")
+    lines.append(f"• 최종 합계(수수료+시상): {cr.get('grand_total', 0):,}원")
+
+    qr = with_top10_quick([
+        {"messageText": "계산초기화", "action": "message", "label": "🔄 계산초기화"},
+        {"messageText": "도움말", "action": "message", "label": "💡 사용법"},
+    ])
+    return {
+        "version": "2.0",
+        "template": {
+            "outputs": [{"simpleText": {"text": "\n".join(lines)}}],
+            "quickReplies": qr,
+        },
+    }
+
+
 def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
     cat = calc_result.get("category", "")
     comp = calc_result.get("company", "")
@@ -5878,9 +6706,15 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
     elif not is_heungkuk and c_mode == "none" and cont_bonus_rate > 0:
         basis_text += f"\n(※ 연속가동 시상은 아래 [🔥 연속포함] 버튼을 누르면 즉시 합산됩니다)"
 
+    # v3.9.17: 방금 계산한 상품·금액·납기 맥락에서 매번 새로 만드는 '이어서 보기' 힌트
+    hint_text, hint_qrs = build_dynamic_hints(calc_result)
+    if hint_text:
+        basis_text += "\n\n" + hint_text
+
     if cat == "손해보험":
         if month_pending:
             card_desc = f"{clean_product_display_name(prod)} · {nl_month} {week} [시책지 대기중 · 시상 0원]"
+
         elif is_fallback:
             card_desc = f"{clean_product_display_name(prod)} · {nl_month} {week}({period}) [{target_week} 대기]"
         else:
@@ -5931,9 +6765,38 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
                     }
                 }
             ],
-            "quickReplies": with_top10_quick(quick_replies[:5])
+            "quickReplies": with_top10_quick(_compose_calc_quick_replies(quick_replies, hint_qrs), TOP10_QUICK_MAX)
         }
     }
+
+
+def _compose_calc_quick_replies(existing: List[Dict[str, Any]], hint_qrs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """계산 카드 퀵버튼 순서: 연속/핑크 같은 기존 연계질문 → 이어서 보기 힌트 → 비교하기·초기화 → 사용법 → 금액 버튼.
+    카카오톡 quickReplies는 최대 10개(TOP10 포함)라 낮은 우선순위 버튼부터 잘린다."""
+    special, usage, compare, reset, amounts = [], [], [], [], []
+    for q in (existing or []):
+        if not isinstance(q, dict):
+            continue
+        lbl = q.get("label", "")
+        if any(k in lbl for k in ("연속", "핑크", "단건")):
+            special.append(q)
+        elif "사용법" in lbl:
+            usage.append(q)
+        elif "비교하기" in lbl:
+            compare.append(q)
+        elif "계산초기화" in lbl:
+            reset.append(q)
+        else:
+            amounts.append(q)
+    ordered = special + list(hint_qrs or []) + compare + reset + usage + amounts
+    out, seen = [], set()
+    for q in ordered:
+        key = (q.get("messageText", ""), q.get("label", ""))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(q)
+    return out
 
 
 def build_recalc_response(prev_ctx: Dict[str, Any], new_premium: int) -> Tuple[Dict[str, Any], Dict[str, Any]]:
@@ -5977,8 +6840,8 @@ def build_recalc_response(prev_ctx: Dict[str, Any], new_premium: int) -> Tuple[D
     }
     resp["template"]["outputs"] = [note] + resp["template"]["outputs"]
 
-    # 재계산 결과에도 [⚖️ 비교하기]·[🔄 계산초기화]를 반드시 남긴다
-    qr = list(resp["template"].get("quickReplies", []))
+    # 재계산 결과에도 동적 힌트와 [⚖️ 비교하기]·[🔄 계산초기화]를 그대로 남긴다 (v3.9.17)
+    qr = [q for q in resp["template"].get("quickReplies", []) if q.get("messageText") != TOP10_QUICK.get("messageText")]
     labels = " ".join(q.get("label", "") for q in qr)
     if "비교하기" not in labels:
         prem_man = new_premium // 10000
@@ -5990,7 +6853,7 @@ def build_recalc_response(prev_ctx: Dict[str, Any], new_premium: int) -> Tuple[D
         })
     if "계산초기화" not in labels:
         qr.append({"messageText": "계산초기화", "action": "message", "label": "🔄 계산초기화"})
-    resp["template"]["quickReplies"] = with_top10_quick(qr[-5:])
+    resp["template"]["quickReplies"] = with_top10_quick(qr, TOP10_QUICK_MAX)
     return resp, calc_res
 
 
@@ -6308,6 +7171,23 @@ async def handle_kakao_skill_request(request: Request):
         clear_top10_session(user_id)
         return build_help_response()
 
+    # [계산 근거 보기] (v3.9.17) — 직전 계산 조건 그대로 적용 요율·시상 항목·조견표 기준일을 보여 준다
+    if utterance.strip() in (HINT_BASIS_QUERY, "산출근거", "계산근거 보기", "📋 산출근거"):
+        prev_ctx = get_last_calc(user_id)
+        if prev_ctx:
+            return build_basis_detail_response(prev_ctx)
+        return {
+            "version": "2.0",
+            "template": {
+                "outputs": [{"simpleText": {
+                    "text": "📋 계산 근거를 볼 직전 계산이 없습니다.\n회사·상품·금액을 입력해 계산한 뒤 다시 눌러 주세요."
+                }}],
+                "quickReplies": with_top10_quick([
+                    {"messageText": "도움말", "action": "message", "label": "💡 사용법"}
+                ])
+            }
+        }
+
     # [종신보험 총수령 TOP10] (v3.8.15)
     #  "5년납 종신보험 총수령 top10", "종신TOP10" 버튼, "종신 top 10" 모두 여기서 처리한다.
     #  단건 계산·비교·금액 재계산 라우팅보다 먼저 잡아 종신 상품 매칭과 충돌하지 않게 한다.
@@ -6571,13 +7451,18 @@ async def handle_kakao_skill_request(request: Request):
                 m_week = re.search(r'([1-5])\s*주차?', utterance)
                 requested_week = f"{m_week.group(1)}주차" if m_week else None
 
+                incentive_type = "주력"
                 prod_name = "주력보종"
                 for p in ['퍼펙트', '간편', '굿앤굿', '주력', '종합', '자녀', '나에게맞춘', '참좋은', '훼밀리', '아이러브', '행복플러스']:
                     if p in utterance:
                         prod_name = p
                         break
-                calc_res = calculate_nonlife(comp, prod_name, calc_prem, incentive_type="주력", continuous_mode=continuous_mode, requested_week=requested_week)
-                remember_last_calc(user_id, make_nonlife_calc_ctx(comp, prod_name, continuous_mode, requested_week, "주력"))
+                # v3.9.17: '일반'으로 계산해 달라는 힌트·질의는 일반 인보험 시책으로 계산
+                if "일반" in utterance and "주력" not in utterance:
+                    incentive_type = "일반"
+                    prod_name = "일반 인보험"
+                calc_res = calculate_nonlife(comp, prod_name, calc_prem, incentive_type=incentive_type, continuous_mode=continuous_mode, requested_week=requested_week)
+                remember_last_calc(user_id, make_nonlife_calc_ctx(comp, prod_name, continuous_mode, requested_week, incentive_type, calc_prem))
                 return build_kakao_response(calc_res)
                 
             # 생명보험: 계층형 질의 유도 및 정밀 S환산 계산
@@ -6633,7 +7518,7 @@ async def handle_kakao_skill_request(request: Request):
                     contract_type=contract_type or "개인",
                     gubun=gubun or ""
                 )
-                remember_last_calc(user_id, make_life_calc_ctx(comp, calc_product_name, s_factor, term, gubun or "", contract_type or "개인", continuous_mode))
+                remember_last_calc(user_id, make_life_calc_ctx(comp, calc_product_name, s_factor, term, gubun or "", contract_type or "개인", continuous_mode, calc_prem))
                 return build_kakao_response(calc_res)
 
         # 5. 회사명은 없지만 대표 상품명이 직접 들어온 경우 (전체 생보사 카탈로그 자동 검색)
@@ -6656,7 +7541,7 @@ async def handle_kakao_skill_request(request: Request):
                             return build_ask_gubun_response(comp, p, premium, term=term, continuous_mode=continuous_mode)
                         item = match_master_item(p, term, gubun or "")
                         calc_res = calculate_life(comp, prod_name, premium, item['s_factor'], term, "전략", continuous_mode, contract_type=contract_type or "개인", gubun=gubun or "")
-                        remember_last_calc(user_id, make_life_calc_ctx(comp, prod_name, item['s_factor'], term, gubun or "", contract_type or "개인", continuous_mode))
+                        remember_last_calc(user_id, make_life_calc_ctx(comp, prod_name, item['s_factor'], term, gubun or "", contract_type or "개인", continuous_mode, premium))
                         return build_kakao_response(calc_res)
             all_candidates = []
             detected_g = extract_gubun_from_query(utterance)
@@ -6711,7 +7596,7 @@ async def handle_kakao_skill_request(request: Request):
                     return build_ask_contract_type_response(comp, prod_name, premium, term, gubun=gubun or "", continuous_mode=continuous_mode)
                 item = match_master_item(p, term, gubun or "")
                 calc_res = calculate_life(comp, prod_name, premium, item['s_factor'], term, "전략", continuous_mode, contract_type=contract_type or "개인", gubun=gubun or "")
-                remember_last_calc(user_id, make_life_calc_ctx(comp, prod_name, item['s_factor'], term, gubun or "", contract_type or "개인", continuous_mode))
+                remember_last_calc(user_id, make_life_calc_ctx(comp, prod_name, item['s_factor'], term, gubun or "", contract_type or "개인", continuous_mode, premium))
                 return build_kakao_response(calc_res)
             elif len(all_candidates) > 1:
                 m_term = re.search(r'(\d+)\s*년\s*납?|전기납', utterance)
@@ -6722,7 +7607,7 @@ async def handle_kakao_skill_request(request: Request):
                 m_week = re.search(r'([1-5])\s*주차?', utterance)
                 requested_week = f"{m_week.group(1)}주차" if m_week else None
                 calc_res = calculate_nonlife("현대해상", "주력보종", premium, "주력", continuous_mode, requested_week=requested_week)
-                remember_last_calc(user_id, make_nonlife_calc_ctx("현대해상", "주력보종", continuous_mode, requested_week, "주력"))
+                remember_last_calc(user_id, make_nonlife_calc_ctx("현대해상", "주력보종", continuous_mode, requested_week, "주력", premium))
                 return build_kakao_response(calc_res)
 
         # 6. 해석 불가 질문 -> 사용자 지정 표준 폴백 메시지 반환
