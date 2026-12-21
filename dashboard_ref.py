@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.18.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.19.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -48,7 +48,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.18'
+SERVER_VERSION = '3.9.19'
 
 
 def _norm(s):
@@ -60,7 +60,11 @@ def _contains(hay, needle):
 
 
 def _term_year(term):
-    m = re.search(r'(\d+)', str(term or ''))
+    # '55세미만'·'66세이상' 같은 가입연령 구분은 납기(년)가 아니다 — 납기 마스크(1~40년)에 넣지 않는다.
+    s = str(term or '')
+    if ('세미만' in s) or ('세이상' in s) or ('세 이상' in s) or ('세 미만' in s):
+        return None
+    m = re.search(r'(\d+)', s)
     return int(m.group(1)) if m else None
 
 
@@ -174,6 +178,18 @@ def _premium_tiers(code, product, term, gubun, m, y):
     월납 구간만 서버 로직을 직접 재평가해 반영한다.
     반환: (기본 m, 기본 y, tiers) — tiers가 None이면 구간 없음.
     """
+    # 미래에셋 변액연금 10년납: 익월 100%(건당 10만↑) / 200%(건당 20만↑) — 구간별 요율
+    if code == '미래' and '변액연금' in product and _term_year(term) == 10:
+        m0, y0, _ = _base_rates(code, product, term, gubun, 50000)
+        tiers, prev = [], (m0, y0)
+        for thr in (100000, 200000):
+            mt, yt, _ = _base_rates(code, product, term, gubun, thr)
+            if (mt, yt) != prev:
+                tiers.append({'min': thr, 'm': mt, 'y': yt})
+                prev = (mt, yt)
+        if tiers:
+            return m0, y0, tiers
+        return m, y, None
     if code not in ('한화', '흥국'):
         return m, y, None
     p = product.replace(' ', '')
@@ -223,6 +239,15 @@ def _build_rules(base):
             continue
         product = (d.get('product') or '').strip()
         groups.setdefault((code, product), []).append(d)
+
+    # 조견표(LIFE_PRODUCTS)에 없지만 12월 ABL 시책지에 명시된 '우리WON더드림종신보험'
+    # (7년 450% = 익월300+13회150 · 5/10년 200% · 15년↑ 100%)을 대시보드 규칙에 보강한다.
+    _abl_dream = ('ABL', '우리WON더드림종신보험 (해약환급금 일부지급형)')
+    if _abl_dream not in groups:
+        groups[_abl_dream] = [
+            {'company': 'ABL', 'product': _abl_dream[1], 'gubun': '', 'term': t}
+            for t in ('5년납', '7년납', '10년납', '15년납', '20년이상')
+        ]
 
     entries = []  # 한 계약행 = 한 entry
     for (code, product), grp in groups.items():
@@ -291,6 +316,9 @@ def _build_rules(base):
             kws = _gen_keywords(product)
             for k in old_keywords(code, product):
                 if _norm(k) in [_norm(x) for x in kws] or len(_norm(k)) < 2:
+                    continue
+                # ABL '드림종신'은 더드림종신까지 잡는 과도한 키워드 — 상품별 규칙(드림종신III / 더드림종신)으로 분리
+                if code == 'ABL' and _norm(k) == '드림종신':
                     continue
                 bad = False
                 for other in lst:

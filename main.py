@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.18: 26.12.21 소득면담 대시보드 12월 실시간 연동 — `GET /api/dashboard-ref` 신설. 생보 조견표 878행에 12월 시책 로직(get_life_incentive)을 직접 평가한 원수사 시상 규칙 373개 + 12월 SKY 영업지원안(종신전략 SKY_DEC_JONGSHIN·건강전략·DB 더블업 건강종신) + 손보 12월 최신 주차(3주차 12.14~20, 시책지 미업로드사 0원)를 대시보드 __REF_DATA__ 스키마로 반환(CORS 허용, sisangBasis에 서버 버전 포함). 기존 카카오 스킬(/skill/calculate)·계산 로직은 변경 없음. 버전 3.9.18. v3.9.17: 26.12.18 답변 직후 '이어서 보기' 동적 힌트 — 방금 계산한 상품·금액·납기·형·주차 맥락에서 같은 회사 같은 납기 TOP3·납기별 비교(20년납↑=20년납 기준)·타사 같은 종/형 TOP3·시상 구간 경계·계산 근거 보기(산출근거 보기 핸들러 신설)를 매번 새로 생성. 퀵버튼은 힌트를 눌러 기존 계산 경로로 이어지고(생보·손보), 보험 계산식·시책 데이터는 변경 없음. 손보 '일반' 인보험 계산 분기 추가. 버전 3.9.17. v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.19: 26.12.21 본부장 전용 /dashboard(로그인 잠금·전체 팀장 요약·자료발행·관리 패널) 구축 및 12월 생보 시책지 재판독 반영 — 한화 케어백 간병플러스 익월 450/300/400%, IM 마이솔루션AI변액연금S 12년↑150%. 1217i 대비 시책지 원본으로 ABL 드림종신III(0)·흥국 종신(제외)·KDB 10년납 미만 50%·신한 10년 이하 50%·농협 구분별 요율 유지 확인. 버전 3.9.19. v3.9.18: 26.12.21 소득면담 대시보드 12월 실시간 연동 — `GET /api/dashboard-ref` 신설. 생보 조견표 878행에 12월 시책 로직(get_life_incentive)을 직접 평가한 원수사 시상 규칙 373개 + 12월 SKY 영업지원안(종신전략 SKY_DEC_JONGSHIN·건강전략·DB 더블업 건강종신) + 손보 12월 최신 주차(3주차 12.14~20, 시책지 미업로드사 0원)를 대시보드 __REF_DATA__ 스키마로 반환(CORS 허용, sisangBasis에 서버 버전 포함). 기존 카카오 스킬(/skill/calculate)·계산 로직은 변경 없음. 버전 3.9.18. v3.9.17: 26.12.18 답변 직후 '이어서 보기' 동적 힌트 — 방금 계산한 상품·금액·납기·형·주차 맥락에서 같은 회사 같은 납기 TOP3·납기별 비교(20년납↑=20년납 기준)·타사 같은 종/형 TOP3·시상 구간 경계·계산 근거 보기(산출근거 보기 핸들러 신설)를 매번 새로 생성. 퀵버튼은 힌트를 눌러 기존 계산 경로로 이어지고(생보·손보), 보험 계산식·시책 데이터는 변경 없음. 손보 '일반' 인보험 계산 분기 추가. 버전 3.9.17. v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -17,13 +17,22 @@ import re
 import json
 import base64
 import datetime
+import hashlib
+import hmac
 from typing import Dict, Any, List, Optional, Tuple
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse
+try:
+    from fastapi.responses import JSONResponse, RedirectResponse
+except ImportError:  # 구형 단위테스트의 fastapi mock 호환
+    def JSONResponse(*args, **kwargs):
+        return None
+    def RedirectResponse(*args, **kwargs):
+        return None
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.18")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.19")
 
 app.add_middleware(
     CORSMiddleware,
@@ -2693,12 +2702,12 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             }
 
         # 3-2) 보장성 상품 표 (12월 요율 동일 — 납기·형 구분 정밀 반영)
-        if '치매담은' in prod:
+        if '치매담은' in prod or '케어백' in prod:
             if '20년' in term:
-                return _hw(4.0, 0.0, "익월 400% (치매담은 간병플러스 20년납 400%)")
+                return _hw(4.0, 0.0, "익월 400% (치매담은 간병플러스·케어백 간병플러스 20년납 400%)")
             if '15년' in term:
-                return _hw(3.0, 2.5, "익월 300% + 13회차 250% (치매담은 간병플러스 15년납 550%)")
-            return _hw(4.5, 3.5, "익월 450% + 13회차 350% (치매담은 간병플러스 10년납 800%)")
+                return _hw(3.0, 2.5, "익월 300% + 13회차 250% (치매담은 간병플러스·케어백 간병플러스 15년납 550%)")
+            return _hw(4.5, 3.5, "익월 450% + 13회차 350% (치매담은 간병플러스·케어백 간병플러스 10년납 800%)")
         if '실속가득' in prod and ('치매' in prod or '간병' in prod):
             return _hw(4.5, 0.0, "익월 450% (실속가득H치매간병보험 450%)")
         if 'h치매' in prod:
@@ -3628,9 +3637,10 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             # 우리WON드림종신III: 11월 ABL 시책지 미수록(더드림종신만 기재) → 0원
             return no_life_incentive(comp_name, product_name)
         elif any(k in prod for k in ['더드림', '드림종신']):
-            if '7년' in term:
+            _dream_y = parse_term_to_years(term)
+            if _dream_y == 7:
                 return {"next_month": 3.0, "split": 1.5, "total": 4.5, "basis": "익월 300% + 13차월 150% (우리WON더드림종신 7년납 450%)", "cont_bonus": 0.0, "cont_desc": ""}
-            elif any(t in term for t in ['5년', '10년']):
+            elif _dream_y in (5, 10):
                 return {"next_month": 2.0, "split": 0.0, "total": 2.0, "basis": "익월 200% (우리WON더드림종신 5/10년납 200%)", "cont_bonus": 0.0, "cont_desc": ""}
             else:
                 return {"next_month": 1.0, "split": 0.0, "total": 1.0, "basis": "익월 100% (우리WON더드림종신 15년납 이상 100%)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3836,7 +3846,9 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 3.0, "split": 2.0, "total": 5.0, "basis": "익월 300% + 13회차 200% (iM Active Care 치매간병 10·15년 500%)", "cont_bonus": 0.0, "cont_desc": ""}
         # ── 연금: 마이솔루션AI S(변액) · 트래블(변액) ──
         if '마이솔루션' in prod:
-            if term.replace(' ', '').startswith('12') or '12년이상' in term:
+            _m = re.search(r'(\d+)\s*년', term or '')
+            _y = int(_m.group(1)) if _m else 0
+            if _y >= 12:
                 return {"next_month": 1.5, "split": 0.0, "total": 1.5, "basis": "익월 150% (마이솔루션AI S 12년↑, 보험료 20만↑)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 0.5, "split": 0.0, "total": 0.5, "basis": "익월 50% (마이솔루션AI S 10년↑, 보험료 20만↑)", "cont_bonus": 0.0, "cont_desc": ""}
         if '트래블' in prod:
@@ -7091,6 +7103,259 @@ def admin_reload(key: str = ""):
         return {"error": "unauthorized"}
     load_auth_db()
     return {"ok": True, "msg": "Auth DB reloaded from GitHub"}
+
+
+# ==========================================
+# 0-2. 본부장 전용 웹 대시보드 (/dashboard) — v3.9.19
+# ==========================================
+# 보안 원칙:
+#  - ADMIN_KEY는 Render 환경변수에만 둔다. HTML/코드/응답 본문에 절대 싣지 않는다.
+#  - 미인증 GET /dashboard는 잠금 로그인 화면만 반환한다. dashboard.html(시책·코드 포함)은
+#    유효한 HMAC-SHA256 세션 쿠키가 있을 때만 FileResponse로 내려준다.
+#  - ADMIN_KEY 미설정 시 모든 인증은 fail-closed(503)로 차단한다.
+DASHBOARD_SESSION_COOKIE = "skyblue_dashboard_session"
+DASHBOARD_SESSION_TTL = 12 * 3600  # 12시간
+
+
+def _dashboard_secret() -> bytes:
+    return hmac.new((ADMIN_KEY or "").encode("utf-8"), b"skyblue-dashboard-session-v1", hashlib.sha256).digest()
+
+
+def _issue_dashboard_token(now: Optional[int] = None) -> str:
+    exp = int(now if now is not None else _now_ts()) + DASHBOARD_SESSION_TTL
+    payload = f"v1.{exp}"
+    sig = hmac.new(_dashboard_secret(), payload.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
+
+
+def _verify_dashboard_token(token: Optional[str]) -> bool:
+    if not ADMIN_KEY or not token:
+        return False
+    try:
+        parts = str(token).split(".")
+        if len(parts) != 3 or parts[0] != "v1":
+            return False
+        exp = int(parts[1])
+        if exp < int(_now_ts()):
+            return False
+        payload = f"{parts[0]}.{parts[1]}"
+        good = hmac.new(_dashboard_secret(), payload.encode("ascii"), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(parts[2], good)
+    except Exception:
+        return False
+
+
+def _dashboard_session_ok(request: Request) -> bool:
+    return _verify_dashboard_token(request.cookies.get(DASHBOARD_SESSION_COOKIE))
+
+
+def _dashboard_headers() -> Dict[str, str]:
+    return {
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "Pragma": "no-cache",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+    }
+
+
+def _set_dashboard_cookie(resp):
+    resp.set_cookie(
+        key=DASHBOARD_SESSION_COOKIE,
+        value=_issue_dashboard_token(),
+        max_age=DASHBOARD_SESSION_TTL,
+        httponly=True,
+        secure=True,
+        samesite="lax",
+        path="/",
+    )
+    return resp
+
+
+def _clear_dashboard_cookie(resp):
+    resp.delete_cookie(
+        key=DASHBOARD_SESSION_COOKIE,
+        path="/",
+        httponly=True,
+        secure=True,
+        samesite="lax",
+    )
+    return resp
+
+
+def _dashboard_login_page(error: Optional[str] = None, not_configured: bool = False) -> str:
+    """잠금 화면 — 대시보드 본문·시책 데이터·스크립트를 전혀 포함하지 않는다."""
+    import html as _html
+    msg = ""
+    if not_configured:
+        msg = ('<div class="alert">Render 환경변수 <code>ADMIN_KEY</code> 설정이 필요합니다. '
+               '환경변수 설정 후 재배포해 주세요.</div>')
+    elif error:
+        msg = f'<div class="alert">{_html.escape(error)}</div>'
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>🔐 본부장 전용 대시보드 — 잠금</title>
+<style>
+*{{box-sizing:border-box}} body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0e1c36 0%,#16325c 100%);color:#eaf1fb;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;padding:20px}}
+.card{{width:100%;max-width:420px;background:#fff;color:#14213d;border-radius:20px;padding:30px 28px 26px;box-shadow:0 24px 70px rgba(0,0,0,.35)}}
+.eyebrow{{font-size:11px;letter-spacing:.12em;color:#7c8aa5;font-weight:700;text-transform:uppercase}}
+h1{{margin:8px 0 8px;font-size:23px;letter-spacing:-.02em}} p.sub{{margin:0 0 18px;font-size:13.5px;color:#4c5a75;line-height:1.6}}
+label{{display:block;font-size:12px;font-weight:700;color:#4c5a75;margin-bottom:6px}}
+input[type=password]{{width:100%;padding:13px 14px;border:1.5px solid #dbe3ef;border-radius:11px;font-size:16px;outline:none;background:#f8fafd;color:#14213d}}
+input[type=password]:focus{{border-color:#3e63a6;box-shadow:0 0 0 3px #e7edf9}}
+button{{width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:11px;background:#2b5a9f;color:#fff;font-size:15px;font-weight:800;cursor:pointer}}
+button:hover{{background:#204a86}}
+.alert{{background:#fdecec;border:1px solid #f5c2c0;color:#9b2c28;font-size:13px;line-height:1.55;padding:10px 12px;border-radius:10px;margin-bottom:14px}}
+code{{background:#f1f5fb;padding:1px 5px;border-radius:5px;font-size:12px}}
+.foot{{margin-top:18px;padding-top:14px;border-top:1px solid #e9eef6;font-size:11.5px;color:#7c8aa5;line-height:1.55}}
+</style></head>
+<body><main class="card">
+  <div class="eyebrow">SKYBLUE ASSET · ANYANG VISION</div>
+  <h1>🔐 본부장 전용 대시보드</h1>
+  <p class="sub">이 화면은 본부장 인증 후에만 열립니다. 인증 전에는 대시보드 본문·자료·시책 데이터가 전송되지 않습니다.</p>
+  {msg}
+  <form method="post" action="/dashboard/auth" autocomplete="off">
+    <label for="key">관리자 키 (ADMIN_KEY)</label>
+    <input id="key" name="key" type="password" required autofocus placeholder="관리자 키를 입력하세요">
+    <button type="submit">인증하고 대시보드 열기</button>
+  </form>
+  <div class="foot">세션은 12시간 유효하며 HttpOnly·Secure·SameSite=Lax 쿠키로 발급됩니다. 보안을 위해 사용 후 <b>로그아웃</b>해 주세요.</div>
+</main></body></html>"""
+
+
+def _dashboard_status_payload() -> Dict[str, Any]:
+    """현재 서버 버전과 12월 시책 적용 기준 — 대시보드 관리 패널 표시용."""
+    sisang = ""
+    meta: Dict[str, Any] = {}
+    try:
+        import dashboard_ref
+        ref = dashboard_ref.build_dashboard_ref(app.version)
+        sisang = ref.get("sisangBasis", "") or ""
+        meta = ref.get("meta", {}) or {}
+    except Exception as e:
+        meta = {"error": str(e)}
+    return {
+        "serverVersion": app.version,
+        "sisangBasis": sisang,
+        "basisMonth": meta.get("basisMonth", "2026-12"),
+        "generatedAt": meta.get("generatedAt", ""),
+        "ruleCount": meta.get("ruleCount", 0),
+        "lifeProductCount": meta.get("lifeProductCount", len(LIFE_PRODUCTS)),
+    }
+
+
+def _dashboard_admin_payload() -> Dict[str, Any]:
+    """관리자 API(get_admin_users)를 서버 측에서 호출해 대시보드용으로 정리한다."""
+    users = get_admin_users(key=ADMIN_KEY)
+    if not isinstance(users, dict) or users.get("error"):
+        return {"ok": False, "error": "unauthorized"}
+    admins = list(users.get("admins", []) or [])
+    raw_parts = get_sorted_participants()
+    participants = []
+    for p in raw_parts:
+        q = dict(p or {})
+        q["is_admin"] = q.get("id") in admins
+        q["is_authorized"] = is_authorized(q.get("id", ""))
+        participants.append(q)
+    blocked = []
+    for b in (users.get("blocked", {}) or {}).values():
+        if isinstance(b, dict):
+            blocked.append(dict(b))
+    auth = _dashboard_status_payload()
+    auth.update({
+        "ok": True,
+        "users": users,
+        "participants": participants,
+        "admins": admins,
+        "blocked": blocked,
+        "counts": {
+            "participants": len(participants),
+            "admins": len(admins),
+            "blocked": len(blocked),
+            "authorized": len(users.get("authorized_users", {}) or {}),
+        },
+        "inviteCode": users.get("invite_code", get_invite_code()),
+    })
+    return auth
+
+
+@app.get("/dashboard")
+def dashboard_page(request: Request):
+    if not ADMIN_KEY:
+        return HTMLResponse(_dashboard_login_page(not_configured=True), status_code=200, headers=_dashboard_headers())
+    # 관리자가 링크로 바로 열 때: ?key=... 가 유효하면 세션 쿠키를 발급하고 URL에서 키를 제거한다.
+    qkey = request.query_params.get("key")
+    if qkey is not None and _is_admin_key(qkey):
+        resp = RedirectResponse(url="/dashboard", status_code=303)
+        _set_dashboard_cookie(resp)
+        for k, v in _dashboard_headers().items():
+            resp.headers[k] = v
+        return resp
+    if not _dashboard_session_ok(request):
+        return HTMLResponse(_dashboard_login_page(), status_code=200, headers=_dashboard_headers())
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+    if not os.path.isfile(path):
+        return HTMLResponse(
+            "<!DOCTYPE html><html lang='ko'><meta charset='utf-8'><body style='font-family:sans-serif;padding:40px'>"
+            "<h2>대시보드 파일을 찾을 수 없습니다</h2><p>서버에 dashboard.html 배포가 필요합니다.</p></body></html>",
+            status_code=503, headers=_dashboard_headers())
+    return FileResponse(path, media_type="text/html; charset=utf-8", headers=_dashboard_headers())
+
+
+@app.post("/dashboard/auth")
+async def dashboard_auth(request: Request):
+    if not ADMIN_KEY:
+        return HTMLResponse(_dashboard_login_page(not_configured=True), status_code=503, headers=_dashboard_headers())
+    key = ""
+    try:
+        body = await request.body()
+        ctype = (request.headers.get("content-type") or "").lower()
+        if "application/json" in ctype:
+            data = json.loads(body.decode("utf-8") or "{}")
+            key = str(data.get("key", "") if isinstance(data, dict) else "")
+        else:
+            form = urllib.parse.parse_qs(body.decode("utf-8", "ignore"))
+            key = (form.get("key") or [""])[0]
+    except Exception:
+        key = ""
+    if not _is_admin_key(key):
+        return HTMLResponse(_dashboard_login_page("관리자 키가 일치하지 않습니다."), status_code=401, headers=_dashboard_headers())
+    resp = RedirectResponse(url="/dashboard", status_code=303)
+    _set_dashboard_cookie(resp)
+    for k, v in _dashboard_headers().items():
+        resp.headers[k] = v
+    return resp
+
+
+@app.post("/dashboard/logout")
+def dashboard_logout():
+    resp = RedirectResponse(url="/dashboard", status_code=303)
+    _clear_dashboard_cookie(resp)
+    for k, v in _dashboard_headers().items():
+        resp.headers[k] = v
+    return resp
+
+
+@app.get("/dashboard/api/admin/users")
+def dashboard_api_admin_users(request: Request):
+    if not _dashboard_session_ok(request):
+        return JSONResponse({"error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    payload = _dashboard_admin_payload()
+    return JSONResponse(payload, headers=_dashboard_headers())
+
+
+@app.post("/dashboard/api/admin/reload")
+def dashboard_api_admin_reload(request: Request):
+    if not _dashboard_session_ok(request):
+        return JSONResponse({"error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    res = admin_reload(key=ADMIN_KEY)
+    if not res.get("ok"):
+        return JSONResponse({"error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    payload = _dashboard_admin_payload()
+    payload["reload"] = res
+    return JSONResponse(payload, headers=_dashboard_headers())
 
 @app.get("/admin/participants")
 def get_admin_participants(key: str = ""):
