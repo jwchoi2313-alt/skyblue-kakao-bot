@@ -5,7 +5,7 @@ import urllib.error
 """
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
-- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.21: 26.12.21 구글 드라이브 Work AI 엑셀 자동 연동 — `POST /api/dashboard-excel`(관리자 세션/X-Admin-Key/Bearer 인증 필수)로 받은 최신 계약 엑셀을 메모리+/tmp에만 보관(GitHub 커밋 금지)하고, `GET /api/dashboard-excel/status`·`GET /api/dashboard-excel`로 `/dashboard`가 로그인 상태에서 파일 업로드 없이 자동으로 불러와 1·2p/3·4p/전체 요약을 즉시 계산. v3.9.20: 26.12.21 소득면담 대시보드 — 전체 계약 엑셀 한 장(2025년~현재)만 올려도 계약일자로 1·2페이지(상단)는 기준월(당월)·3·4페이지(하단 2차년도)는 전체 기간 누적 계약을 자동 분류. ①·③ 두 형식의 열 별칭(팀장명/설계사명·계약일자/계약일/청약일자·월보험료/보험료·SKY환산/환산·납입기간/납기·보험상태/계약상태·납입개월/납입회차·증권번호/계약번호 등) 유연 인식, 상단 기준월 입력(기본 오늘 날짜의 달) 추가, ③만 올려도 상단 자동 연동, ① 전체 계약 엑셀은 3·4p에 전체 기간 전달. 1페이지 계약현황 익월시상 열을 원수사익월·SKY익월(SKY 종신전략 익월분 건별 배분 포함)로 분리하고 월보험료 열 폭을 줄여 인쇄 12열 1줄 유지. 챗봇 계산 로직·시책 데이터 변경 없음. 버전 3.9.20. v3.9.19: 26.12.21 본부장 전용 /dashboard(로그인 잠금·전체 팀장 요약·자료발행·관리 패널) 구축 및 12월 생보 시책지 재판독 반영 — 한화 케어백 간병플러스 익월 450/300/400%, IM 마이솔루션AI변액연금S 12년↑150%. 1217i 대비 시책지 원본으로 ABL 드림종신III(0)·흥국 종신(제외)·KDB 10년납 미만 50%·신한 10년 이하 50%·농협 구분별 요율 유지 확인. 버전 3.9.19. v3.9.18: 26.12.21 소득면담 대시보드 12월 실시간 연동 — `GET /api/dashboard-ref` 신설. 생보 조견표 878행에 12월 시책 로직(get_life_incentive)을 직접 평가한 원수사 시상 규칙 373개 + 12월 SKY 영업지원안(종신전략 SKY_DEC_JONGSHIN·건강전략·DB 더블업 건강종신) + 손보 12월 최신 주차(3주차 12.14~20, 시책지 미업로드사 0원)를 대시보드 __REF_DATA__ 스키마로 반환(CORS 허용, sisangBasis에 서버 버전 포함). 기존 카카오 스킬(/skill/calculate)·계산 로직은 변경 없음. 버전 3.9.18. v3.9.17: 26.12.18 답변 직후 '이어서 보기' 동적 힌트 — 방금 계산한 상품·금액·납기·형·주차 맥락에서 같은 회사 같은 납기 TOP3·납기별 비교(20년납↑=20년납 기준)·타사 같은 종/형 TOP3·시상 구간 경계·계산 근거 보기(산출근거 보기 핸들러 신설)를 매번 새로 생성. 퀵버튼은 힌트를 눌러 기존 계산 경로로 이어지고(생보·손보), 보험 계산식·시책 데이터는 변경 없음. 손보 '일반' 인보험 계산 분기 추가. 버전 3.9.17. v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
+- 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.22: 26.12.21 `POST /api/dashboard-excel/sync-drive` 신설 — Render 환경변수 `WORK_AI_DRIVE_BRIDGE_URL`(구글 드라이브 Work AI 실시간 브릿지)에서 최신 계약 엑셀을 즉시 내려받아 재계산(`ADMIN_KEY` 인증 필수, 미인증 401, 실패 시 원인 코드와 함께 502), 서버 재시작 후 `GET /api/dashboard-excel/status`·`GET /api/dashboard-excel` 첫 접속 시 빈 저장소를 브릿지로 1회 자동 복구, `/dashboard` 상단 우측 `🔄 최신내용으로 새로고침` 버튼. v3.9.21: 26.12.21 구글 드라이브 Work AI 엑셀 자동 연동 — `POST /api/dashboard-excel`(관리자 세션/X-Admin-Key/Bearer 인증 필수)로 받은 최신 계약 엑셀을 메모리+/tmp에만 보관(GitHub 커밋 금지)하고, `GET /api/dashboard-excel/status`·`GET /api/dashboard-excel`로 `/dashboard`가 로그인 상태에서 파일 업로드 없이 자동으로 불러와 1·2p/3·4p/전체 요약을 즉시 계산. v3.9.20: 26.12.21 소득면담 대시보드 — 전체 계약 엑셀 한 장(2025년~현재)만 올려도 계약일자로 1·2페이지(상단)는 기준월(당월)·3·4페이지(하단 2차년도)는 전체 기간 누적 계약을 자동 분류. ①·③ 두 형식의 열 별칭(팀장명/설계사명·계약일자/계약일/청약일자·월보험료/보험료·SKY환산/환산·납입기간/납기·보험상태/계약상태·납입개월/납입회차·증권번호/계약번호 등) 유연 인식, 상단 기준월 입력(기본 오늘 날짜의 달) 추가, ③만 올려도 상단 자동 연동, ① 전체 계약 엑셀은 3·4p에 전체 기간 전달. 1페이지 계약현황 익월시상 열을 원수사익월·SKY익월(SKY 종신전략 익월분 건별 배분 포함)로 분리하고 월보험료 열 폭을 줄여 인쇄 12열 1줄 유지. 챗봇 계산 로직·시책 데이터 변경 없음. 버전 3.9.20. v3.9.19: 26.12.21 본부장 전용 /dashboard(로그인 잠금·전체 팀장 요약·자료발행·관리 패널) 구축 및 12월 생보 시책지 재판독 반영 — 한화 케어백 간병플러스 익월 450/300/400%, IM 마이솔루션AI변액연금S 12년↑150%. 1217i 대비 시책지 원본으로 ABL 드림종신III(0)·흥국 종신(제외)·KDB 10년납 미만 50%·신한 10년 이하 50%·농협 구분별 요율 유지 확인. 버전 3.9.19. v3.9.18: 26.12.21 소득면담 대시보드 12월 실시간 연동 — `GET /api/dashboard-ref` 신설. 생보 조견표 878행에 12월 시책 로직(get_life_incentive)을 직접 평가한 원수사 시상 규칙 373개 + 12월 SKY 영업지원안(종신전략 SKY_DEC_JONGSHIN·건강전략·DB 더블업 건강종신) + 손보 12월 최신 주차(3주차 12.14~20, 시책지 미업로드사 0원)를 대시보드 __REF_DATA__ 스키마로 반환(CORS 허용, sisangBasis에 서버 버전 포함). 기존 카카오 스킬(/skill/calculate)·계산 로직은 변경 없음. 버전 3.9.18. v3.9.17: 26.12.18 답변 직후 '이어서 보기' 동적 힌트 — 방금 계산한 상품·금액·납기·형·주차 맥락에서 같은 회사 같은 납기 TOP3·납기별 비교(20년납↑=20년납 기준)·타사 같은 종/형 TOP3·시상 구간 경계·계산 근거 보기(산출근거 보기 핸들러 신설)를 매번 새로 생성. 퀵버튼은 힌트를 눌러 기존 계산 경로로 이어지고(생보·손보), 보험 계산식·시책 데이터는 변경 없음. 손보 '일반' 인보험 계산 분기 추가. 버전 3.9.17. v3.9.16: 26.12.16 17:40 드라이브 ☆시책/손해보험/3주차 현대해상 12월 3주차 전단지(12.14~20)·롯데손보 12월 3주차 전단지(12.14~20)·흥국화재 12월 3주차 전단지(12.14~20) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 익월260%·자체운영 2차년도170%(월납P 10만↑), 13회차 유지 인보험 가동 100%+주력보종(퍼펙트·간편·굿앤굿스타·굿앤굿1540·운전자) 200%(14~20일) → 주력 830%(익월360+13회차470)·일반 630%(익월360+13회차270), 10만원 미만 100%. 하이클래스(10~12월 연속, 최대 100%)는 연속·선택 조건 별도(cont_desc). 1주차의 11~12월 브릿지 연속가동은 3주차 전단지에서 종료. 롯데손보: 익월기본 100%·SKY 정률 익월260%·2차년도170%(12월 1~31일, 월납P 10만↑), 13회차 유지 전략상품 기본 최대400%(10만↑10만~50만↑200만)+운전자 시상 최대200%(5만↑5만~20만↑40만)(14~20일) → 주력 1,130%(익월360+13회차770)·일반 530%, 10만원 미만 100%. 12월 3~4주 연속가동(현금 120만)·월브릿지(10~12월 연속 최대 1,080만)는 연속 조건 별도(cont_desc). 2주차의 얼리버드·연속가동 바우처·월빗트지는 종료. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%+전략담보 추가 100%(14~20일, 10만↑~50만↑) → 주력 300%·일반 200%, 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속, 최대 300%)은 연속 조건 별도(cont_desc). 2주차의 11~12월 브릿지 연속가동은 종료. 3주차는 7개 사(메리츠·KB손보·DB손보·한화손보·현대해상·롯데손보·흥국화재) 반영, 나머지 2개 사(농협손보·하나손보)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.16. v3.9.15: 26.12.15 10:32 드라이브 ☆시책/손해보험/3주차 DB손보 12월 3주차 전단지(12.14~20)·한화손보 12월 3주차 시상안(12.14~20) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(14~20일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 200%(2주차 400%에서 하향)+주력상품 합산 100% → 주력 450%(익월150+13회차300)·일반 300%(익월100+13회차200), 10만원 미만 익월 150%. 2주차의 11~12월 연속가동·메리츠 인보험 연속가동·DB 주력상품 연속가동·한화 연계시상은 3주차 자료에서 종료. 한화 멤버십(10~12월 연속)만 cont_desc로 병기. 3주차는 메리츠·KB손보·DB손보·한화손보 4개 사 반영, 나머지 5개 사(현대해상·하나·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.15. v3.9.14: 26.12.15 09:23 드라이브 ☆시책/손해보험/3주차 KB손보 12월 3주차 전단지(12.14~20) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(14~20일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 2주차의 11~12월 연속가동(최대 300%)·주력보종 연속가동(200%)은 3주차 전단지에서 종료. 3주차는 메리츠·KB손보 2개 사 반영, 나머지 7개 사(한화·현대해상·하나·DB·농협·흥국화재·롯데)는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.14. v3.9.13: 26.12.14 19:51 드라이브 ☆시책/손해보험/3주차 메리츠화재 12월 3주차 전단지(12.14~20) 반영 — 12월 정규(익월) 100%(펫퍼민트 제외)·인보험 100%·재물&단체 100%·펫퍼민트 300%, SKY 자체시상 260%·2차년도 170%(12월 1~31일, 월납P 10만↑)는 그대로, 13회차는 인보험 100%+주요상품(통합·간편·어린이·운전자) 100%+2차년도 170% → 주력 730%·일반 630%, 메리츠플럼 플러스(MC PLUS+) 100%[13회차]·10~12월 연속 최대 300%는 연속 조건 별도, 인보험 연속가동(2주차 12.13)은 종료. 나머지 손보 8개 사는 3주차 시책지 대기중 · 시상 0원. 버전 3.9.13. v3.9.12: 26.12.14 흥국생명 12월 3~4주차 전단지(12.14~27) 반영 — 익월 건강보험 400%·13회차 전략6종 특별시상(최대 200%)은 그대로, 13회차 가동을 1~2주차(12.1~13)에서 3~4주차(12.14~27)로 교체(10만↑30만/20만↑60만/30만↑90만/50만↑200만/70만↑280만/100만↑500만, 최대 500%). 11~12월 연속가동은 3~4주차 전단지에서 종료되어 미적용(요청 시 미적용 안내)으로 정리하고, 남은 연속시상인 핑크멤버스(전월 10만↑·당월 10만↑, 최대 500%)만 합산. 표준형 50% 인정·종신·저축성 지급제외 유지. 버전 3.9.12. v3.9.11: 26.12.02 조견표·12월 생보 17개 사 시책지·SKY 본사 시상·손보 1·2주차 전단지 전수 재검수 — 상품명·납기 매칭 오류(‘15년납’을 ‘5년납’으로 집기, ‘미보증형’→‘보증형’, 상품명 가로채기, 납기 선택지 오염) 수정, 시책 요율·각주 오적용 30여 건 정정, 손보 10만원 미만 구간 보강. 상세는 DECEMBER_TRANSITION_NOTES.md v3.9.11. v3.9.10: 12월 2주차 손보 4개 사(메리츠·DB손보·롯데손보·흥국화재) 전단지(12.07~12.13) 추가 반영 — 메리츠 주력 730%·일반 630%(익월360 + 13회차370: 인보험100+주요상품100+2차년도170), DB손보 주력 830%·일반 730%(익월360 + 주간가동100+주력상품100+플래티넘FC100+2차년도170), 롯데손보 주력 1,730%·일반 530%(익월360 + 전략상품기분 최대500+운전자 최대300+얼리버드400+2차년도170), 흥국화재 주력 700%·일반 500%(익월100 + 인보험시상400+전략담보200). 4개 사 모두 10만원 미만은 기본 요율만(below_100k). 연속·기간 합산 시상은 cont_desc로 병기. 2주차는 한화·KB 포함 6개 사 완비, 현대해상·농협손보·하나손보 3개 사는 시책지 대기중·0원. v3.9.9: KB손보 12월 2주차 전단지(12.07~12.13) 반영 — 인보험 기본 100%·펫보험 300%, 익월 360%(기본100+SKY 월간평가260), 13회차 370%(인보험 가동100+주력보종100+자체운영 170) = 주력 730%·일반 630%, 10만원 미만은 기본 100%만. 12월 2주차 적용기간을 12.07~12.13(KB 전단지 7~13일)으로 넓히고, 회사별 적용기간(period) 표기를 도입해 한화손보는 12.07~12.11을 그대로 유지. v3.9.7: 12월 2주차 한화손보 전단지(12.07~12.11) 반영 — 익월 150%(기본100+전략50)·13회차 400%(인보험 주차시상300+주력상품 합산100), 연계시상 최대 500%·멤버십 100%는 기간·연속 조건 별도. 12월 주차 판정을 전단지에 인쇄된 적용 기간 기준으로 바꿔 12/7부터 2주차로 계산. 나머지 손보 8개 사는 12월 2주차 시책지 대기중·0원. v3.9.6: 26.12.02 S환산 조견표 전수 반영 — 교보 가치더함종신·하나 하나플러스건강종신·iM 당당한인생플러스종신 신규 등록, 하나 3상품(원!투!종신·CEO경영인정기·더넥스트케어) 조견표 제외 반영. 전 회사 12월 기준 — SKY·DB·교보·농협·메트·푸본현대·한화·신한라이프·동양·하나·미래에셋·KB라이프·iM라이프·IBK연금·ABL생명·흥국·라이나·KDB 12월 시책지 반영, 미업로드 생보 2개 사(삼성·처브)는 12월 시책지 대기중 시상 0원 / 손보는 12월 1주차 9개 사(한화 포함 완비) 반영, 2~4주차는 대기중 시상 0원)
 - 단건 시상 및 전월/당월 연속·연계·브릿지 시상 선택/합산 기능 탑재
 - v3.9.8 보안 패치: 관리자 키를 환경변수(ADMIN_KEY)로 분리, 코드에 박혀 있던 GitHub 토큰 제거, auth_db.json의 GitHub 커밋 차단, 시책지 이미지를 raw.githubusercontent.com 대신 서버 자체 /flyer-img/로 서빙(저장소 비공개 전환 대응)
 - 시상 세부 산출근거(익월 N% + 13회차 N%) 명시
@@ -32,7 +32,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.21")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.22")
 
 app.add_middleware(
     CORSMiddleware,
@@ -50,6 +50,7 @@ import base64
 import datetime
 import urllib.error
 import threading
+import time
 
 # v3.9.8 보안: 코드에 박혀 있던 GitHub 토큰(공개 저장소 노출로 이미 폐기·401)을 제거했다.
 # 이제 토큰은 Render 환경변수 GITHUB_TOKEN으로만 주입하며, 없으면 GitHub 동기화를 건너뛴다.
@@ -7370,6 +7371,11 @@ DASHBOARD_EXCEL_META_PATH = "/tmp/work_ai_dashboard_meta.json"
 DASHBOARD_EXCEL_MAX_BYTES = 25 * 1024 * 1024  # 25MB
 DASHBOARD_EXCEL_CACHE: Dict[str, Any] = {"data": None, "meta": {}}
 _DASHBOARD_EXCEL_LOCK = threading.Lock()
+# v3.9.22: 구글 드라이브 Work AI 실시간 브릿지 — URL·관리자 키 모두 환경변수에서만 읽는다(하드코딩 금지).
+WORK_AI_DRIVE_BRIDGE_TIMEOUT = 30  # 초
+_DASHBOARD_SYNC_FAIL_COOLDOWN = 20.0  # 자동 복구 실패 직후 같은 요청 폭주 방지(초)
+_dashboard_excel_sync_lock = threading.Lock()
+_dashboard_excel_last_sync_fail = 0.0
 
 
 def _is_admin_authed(request: Request) -> bool:
@@ -7419,8 +7425,135 @@ def _dashboard_excel_load_from_disk() -> None:
         pass
 
 
+def _work_ai_drive_bridge_url() -> str:
+    """Render 환경변수 WORK_AI_DRIVE_BRIDGE_URL (구글 Apps Script 실행 URL). 콜드스타트 고려해 매 호출 시 읽는다."""
+    return (os.environ.get("WORK_AI_DRIVE_BRIDGE_URL", "") or "").strip()
+
+
+def _save_dashboard_excel(data: bytes, meta: Dict[str, Any]) -> Dict[str, Any]:
+    """계약 엑셀 바이트 + 메타를 /tmp(인스턴스 로컬)와 메모리에 저장한다."""
+    with _DASHBOARD_EXCEL_LOCK:
+        with open(DASHBOARD_EXCEL_PATH + ".tmp", "wb") as f:
+            f.write(data)
+        os.replace(DASHBOARD_EXCEL_PATH + ".tmp", DASHBOARD_EXCEL_PATH)
+        with open(DASHBOARD_EXCEL_META_PATH + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False)
+        os.replace(DASHBOARD_EXCEL_META_PATH + ".tmp", DASHBOARD_EXCEL_META_PATH)
+        DASHBOARD_EXCEL_CACHE["data"] = data
+        DASHBOARD_EXCEL_CACHE["meta"] = dict(meta)
+    return dict(meta)
+
+
+def _dashboard_drive_sync() -> Tuple[bool, Dict[str, Any]]:
+    """드라이브 실시간 브릿지에서 최신 계약 엑셀을 내려받아 저장한다 (v3.9.22).
+
+    GET WORK_AI_DRIVE_BRIDGE_URL?key=<ADMIN_KEY> (리다이렉트 따라가기, timeout 30s)
+    → JSON {ok, fileId, fileName, modifiedTime, size, base64} → base64 디코딩 → _save_dashboard_excel.
+    성공 시 (True, {ok:true, hasFile, fileName, fileId, modifiedTime, syncedAt, size}),
+    실패 시 (False, {ok:false, error:<원인 코드>}).
+    """
+    global _dashboard_excel_last_sync_fail
+
+    def _fail(code: str, **extra: Any) -> Tuple[bool, Dict[str, Any]]:
+        global _dashboard_excel_last_sync_fail
+        _dashboard_excel_last_sync_fail = time.time()
+        payload: Dict[str, Any] = {"ok": False, "error": code}
+        payload.update(extra)
+        return False, payload
+
+    bridge = _work_ai_drive_bridge_url()
+    if not bridge:
+        return _fail("bridge_not_configured")
+    if not ADMIN_KEY:
+        return _fail("admin_key_not_configured")
+    sep = "&" if "?" in bridge else "?"
+    url = bridge + sep + "key=" + urllib.parse.quote(ADMIN_KEY, safe="")
+    try:
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json",
+            "User-Agent": "skyblue-dashboard-sync/1.0",
+        })
+        with urllib.request.urlopen(req, timeout=WORK_AI_DRIVE_BRIDGE_TIMEOUT) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        return _fail("bridge_http_%d" % e.code)
+    except Exception as e:
+        ename = type(e).__name__.lower()
+        if "timeout" in ename or "timed out" in str(e).lower():
+            return _fail("bridge_timeout")
+        return _fail("bridge_unreachable", detail=str(e)[:200])
+    try:
+        j = json.loads(raw.decode("utf-8"))
+    except Exception:
+        return _fail("bridge_bad_json")
+    if not isinstance(j, dict):
+        return _fail("bridge_bad_json")
+    if j.get("ok") is not True:
+        detail = str(j.get("error") or j.get("message") or "")[:200]
+        return _fail("bridge_rejected", detail=detail)
+    b64 = j.get("base64")
+    if not isinstance(b64, str) or not b64.strip():
+        return _fail("bridge_empty")
+    try:
+        data = base64.b64decode(b64, validate=False)
+    except Exception:
+        return _fail("bridge_bad_base64")
+    if not data:
+        return _fail("bridge_empty")
+    if len(data) > DASHBOARD_EXCEL_MAX_BYTES:
+        return _fail("too_large", size=len(data))
+    # xlsx(ZIP) / xls(OLE) 매직 확인 — 엑셀이 아닌 응답은 저장하지 않는다
+    if not (data.startswith(b"PK\x03\x04") or data.startswith(b"\xd0\xcf\x11\xe0")):
+        return _fail("not_xlsx")
+    meta = {
+        "fileName": str(j.get("fileName") or "").strip() or "생.손보계약사항_관리자.xlsx",
+        "fileId": j.get("fileId") or None,
+        "modifiedTime": j.get("modifiedTime") or None,
+        "syncedAt": _dashboard_excel_kst_now(),
+        "size": len(data),
+    }
+    try:
+        _save_dashboard_excel(data, meta)
+    except Exception as e:
+        return _fail("save_failed", detail=str(e)[:200])
+    _dashboard_excel_last_sync_fail = 0.0
+    payload = {"ok": True, "hasFile": True}
+    payload.update(meta)
+    return True, payload
+
+
+def _dashboard_sync_in_cooldown() -> bool:
+    return bool(_dashboard_excel_last_sync_fail) and (
+        (time.time() - _dashboard_excel_last_sync_fail) < _DASHBOARD_SYNC_FAIL_COOLDOWN
+    )
+
+
+def _dashboard_excel_auto_sync_if_empty() -> Optional[Dict[str, Any]]:
+    """메모리·/tmp에 계약 엑셀이 없고 브릿지가 설정돼 있으면 한 번 자동으로 채운다 (Render 재시작 자동 복구)."""
+    _dashboard_excel_load_from_disk()
+    if DASHBOARD_EXCEL_CACHE.get("data"):
+        return None
+    if not _work_ai_drive_bridge_url():
+        return None
+    if _dashboard_sync_in_cooldown():
+        return {"ok": False, "error": "bridge_cooldown"}
+    if not _dashboard_excel_sync_lock.acquire(timeout=WORK_AI_DRIVE_BRIDGE_TIMEOUT + 5):
+        return {"ok": False, "error": "bridge_busy"}
+    try:
+        _dashboard_excel_load_from_disk()
+        if DASHBOARD_EXCEL_CACHE.get("data"):
+            return None
+        if _dashboard_sync_in_cooldown():
+            return {"ok": False, "error": "bridge_cooldown"}
+        ok, payload = _dashboard_drive_sync()
+        return payload
+    finally:
+        _dashboard_excel_sync_lock.release()
+
+
 def _dashboard_excel_status_payload() -> Dict[str, Any]:
     _dashboard_excel_load_from_disk()
+    _dashboard_excel_auto_sync_if_empty()
     data = DASHBOARD_EXCEL_CACHE.get("data")
     meta = dict(DASHBOARD_EXCEL_CACHE.get("meta") or {})
     return {
@@ -7519,20 +7652,21 @@ async def api_dashboard_excel_upload(request: Request):
         "size": len(data),
     }
     try:
-        with _DASHBOARD_EXCEL_LOCK:
-            with open(DASHBOARD_EXCEL_PATH + ".tmp", "wb") as f:
-                f.write(data)
-            os.replace(DASHBOARD_EXCEL_PATH + ".tmp", DASHBOARD_EXCEL_PATH)
-            with open(DASHBOARD_EXCEL_META_PATH + ".tmp", "w", encoding="utf-8") as f:
-                json.dump(meta, f, ensure_ascii=False)
-            os.replace(DASHBOARD_EXCEL_META_PATH + ".tmp", DASHBOARD_EXCEL_META_PATH)
-            DASHBOARD_EXCEL_CACHE["data"] = data
-            DASHBOARD_EXCEL_CACHE["meta"] = meta
+        _save_dashboard_excel(data, meta)
     except Exception as e:
         return JSONResponse({"ok": False, "error": "save_failed", "detail": str(e)[:200]}, status_code=500, headers=_dashboard_headers())
     payload = {"ok": True, "hasFile": True}
     payload.update(meta)
     return JSONResponse(payload, headers=_dashboard_headers())
+
+
+@app.post("/api/dashboard-excel/sync-drive")
+def api_dashboard_excel_sync_drive(request: Request):
+    """구글 드라이브 Work AI 폴더의 최신 계약 엑셀을 실시간 브릿지에서 당겨와 즉시 저장한다 (v3.9.22)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    ok, payload = _dashboard_drive_sync()
+    return JSONResponse(payload, status_code=(200 if ok else 502), headers=_dashboard_headers())
 
 
 @app.get("/api/dashboard-excel/status")
@@ -7547,6 +7681,7 @@ def api_dashboard_excel_download(request: Request):
     if not _is_admin_authed(request):
         return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
     _dashboard_excel_load_from_disk()
+    _dashboard_excel_auto_sync_if_empty()
     data = DASHBOARD_EXCEL_CACHE.get("data")
     if not data:
         return JSONResponse({"ok": False, "error": "no_file", "hasFile": False}, status_code=404, headers=_dashboard_headers())
