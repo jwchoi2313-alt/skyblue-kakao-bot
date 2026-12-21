@@ -166,6 +166,45 @@ def _name_free_basis(basis, product):
     return b[:40]
 
 
+def _premium_tiers(code, product, term, gubun, m, y):
+    """12월 시책표에 월납보험료 구간이 '% 로 명시된' 상품의 구간별 요율(대시보드 tier 배열).
+
+    금액형 구간시상(고능률·건강구간·KB·신한 등)은 20만원 기준 요율을 그대로 쓰고,
+    여기서는 한화(통합 13회 프로모션·시그니처H암·H종신 5년납)와 틍국(3~4주차 가동)의
+    월납 구간만 서버 로직을 직접 재평가해 반영한다.
+    반환: (기본 m, 기본 y, tiers) — tiers가 None이면 구간 없음.
+    """
+    if code not in ('한화', '흥국'):
+        return m, y, None
+    p = product.replace(' ', '')
+    if code == '한화':
+        check = None
+        if ('통합' in p) and y >= 700:
+            check = ('100000', 100000)          # 통합보험 13회 구간프로모션 — 10만 미만 0% / 10만↑
+        elif ('시그니처' in p) and ('암' in p):
+            check = ('100000', 100000)          # 시그니처H암 — 10만 미만 익월 300%만 / 10만↑ 500+800
+        elif ('h종신' in p.lower()) and ('5년' in term):
+            check = ('1500000', 1500000)        # H종신 5년납 — 150만↑ 익월 450%
+        if check:
+            m0, y0, _ = _base_rates(code, product, term, gubun, 50000)
+            mt, yt, _ = _base_rates(code, product, term, gubun, check[1])
+            if (m0, y0) != (mt, yt):
+                return m0, y0, [{'min': check[1], 'm': mt, 'y': yt}]
+        return m, y, None
+    # 틍국 3~4주차 가동 — 10만 미만 0% / 10만↑·50만↑·100만↑ 구간
+    if y > 0:
+        m0, y0, _ = _base_rates(code, product, term, gubun, 50000)
+        tiers, prev = [], (m0, y0)
+        for thr in (100000, 500000, 1000000):
+            mt, yt, _ = _base_rates(code, product, term, gubun, thr)
+            if (mt, yt) != prev:
+                tiers.append({'min': thr, 'm': mt, 'y': yt})
+                prev = (mt, yt)
+        if tiers:
+            return m0, y0, tiers
+    return m, y, None
+
+
 def _build_rules(base):
     old_rules, old_napgi = base['rules'], base['napgi']
 
@@ -190,18 +229,20 @@ def _build_rules(base):
         for d in grp:
             ty = _term_year(d.get('term'))
             m, y, basis = _base_rates(code, product, d.get('term') or '', d.get('gubun') or '', BASE_PREM)
+            bm, by, tiers = _premium_tiers(code, product, d.get('term') or '', d.get('gubun') or '', m, y)
             styles = _gubun_styles(d.get('gubun')) or ['일반']
             entries.append({
                 'code': code, 'product': product, 'style': tuple(styles), 'main_style': styles[-1] if len(styles) == 1 else '일반',
-                'ty': ty, 'm': m, 'y': y, 'basis': basis,
+                'ty': ty, 'm': m, 'y': y, 'basis': basis, 'bm': bm, 'by': by, 'tiers': tiers,
             })
 
     # 같은 (회사, 상품, 스타일조합, 요율, 근거) 행을 하나의 규칙으로 묶는다
     merged = collections.OrderedDict()
     for e in entries:
-        key = (e['code'], e['product'], e['style'], e['m'], e['y'], _name_free_basis(e['basis'], e['product']))
+        key = (e['code'], e['product'], e['style'], e['m'], e['y'], _name_free_basis(e['basis'], e['product']), e['bm'], e['by'], json.dumps(e['tiers'], sort_keys=True))
         merged.setdefault(key, {'code': e['code'], 'product': e['product'], 'style': e['style'],
-                                'm': e['m'], 'y': e['y'], 'basis': e['basis'], 'tys': set()})
+                                'm': e['m'], 'y': e['y'], 'basis': e['basis'], 'tys': set(),
+                                'bm': e['bm'], 'by': e['by'], 'tiers': e['tiers']})
         if e['ty'] is None:
             merged[key]['tys'].update(range(1, MAX_TERM_YEAR + 1))
         elif 1 <= e['ty'] <= MAX_TERM_YEAR:
@@ -216,16 +257,18 @@ def _build_rules(base):
         node = by_term_rep.setdefault((e['code'], e['product'], e['ty']), {})
         rank = 0 if e['style'] == ('일반',) else (1 if len(e['style']) == 1 else 2)
         if rank < node.get('rank', 9):
-            node.update({'rank': rank, 'm': e['m'], 'y': e['y'], 'basis': e['basis']})
+            node.update({'rank': rank, 'm': e['m'], 'y': e['y'], 'basis': e['basis'],
+                         'bm': e['bm'], 'by': e['by'], 'tiers': e['tiers']})
     for (code, product, ty), v in by_term_rep.items():
-        key = (code, product, ('일반',), v['m'], v['y'], _name_free_basis(v['basis'], product))
+        key = (code, product, ('일반',), v['m'], v['y'], _name_free_basis(v['basis'], product), v['bm'], v['by'], json.dumps(v['tiers'], sort_keys=True))
         merged.setdefault(key, {'code': code, 'product': product, 'style': ('일반',),
-                                'm': v['m'], 'y': v['y'], 'basis': v['basis'], 'tys': set()})
+                                'm': v['m'], 'y': v['y'], 'basis': v['basis'], 'tys': set(),
+                                'bm': v['bm'], 'by': v['by'], 'tiers': v['tiers']})
         merged[key]['tys'].add(ty)
 
     # 상품별 스타일 존재 여부 파악
     style_by_product = {}
-    for (code, product, style, m, y, _b) in merged:
+    for (code, product, style, m, y, _b, _bm, _by, _t) in merged:
         style_by_product.setdefault((code, product), set()).add(style)
 
     by_company = collections.defaultdict(list)
@@ -234,7 +277,8 @@ def _build_rules(base):
         for t in v['tys']:
             nap[t] = 1
         by_company[v['code']].append({'code': v['code'], 'product': v['product'], 'style': v['style'],
-                                      'm': v['m'], 'y': v['y'], 'basis': v['basis'], 'nap': nap})
+                                      'm': v['bm'], 'y': v['by'], 'tiers': v['tiers'],
+                                      'basis': v['basis'], 'nap': nap})
 
     # 키워드 붙이기 — 상품명에서 뽑은 키워드 + 예전 대시보드(11월) 규칙의 현장 키워드
     #   (예전 키워드 중 다른 상품을 잘못 잡는 것은 버린다)
@@ -284,7 +328,7 @@ def _build_rules(base):
                 inc = STYLE_WORDS[special[-1]]
             # [0]순번 [1]회사 [2]기본값 [3..10]키워드 [11]납기표기 [12]익월% [13]13회% [14]구간 [15·16]구간요율
             # [17]플래그 [18]근거 [19·20]법인요율 [21]포함단어 [22]제외단어
-            row = [len(rules), code, 0] + kw + [col11, r['m'], r['y'], None, None, None, 0,
+            row = [len(rules), code, 0] + kw + [col11, r['m'], r['y'], r.get('tiers'), None, None, 0,
                                                 (r['basis'] or '')[:180], None, None, inc, excl]
             rules.append(row)
             napgi.append(r['nap'])
