@@ -2,6 +2,24 @@
 
 # 12월 기준 전환 운영 메모 (v3.9.19, 2026-12-21)
 
+## v3.9.28 (2026-12-22) — /dashboard '전체발행' 인쇄 오류 수정 (빈 페이지 → 미리보기 + 인쇄)
+증상: 본부장 대시보드에서 사원을 선택해 [한번에 전체발행]을 눌러도 인쇄 미리보기가 뜨지 않고 인쇄도 되지 않음.
+원인: 인쇄 전용 컨테이너 `#bulkPrint` 가 v3.9.19 본부장 대시보드 개편 때 `#teamWorkspace` 안으로 들어갔는데, 인쇄 CSS `html.pm-bulk .shell > :not(#bulkPrint){display:none !important}` 는 `.shell` 의 직계 자식 중 `#bulkPrint` 가 아닌 것을 모두 숨긴다 → 직계 자식인 `#teamWorkspace` 가 `display:none` 이 되며 그 안의 `#bulkPrint` 까지 함께 숨겨져 **인쇄 미리보기가 빈 1쪽(글자 0자)** 으로 나옴. 게다가 `setTimeout(window.print, 100)` 자동 호출이라 화면에 아무것도 보이지 않았음.
+수정 (dashboard.html):
+- `#bulkPrint` 를 `#teamWorkspace` 밖 → `.shell` 직계 자식으로 이동(teamWorkspace 닫는 태그 바로 뒤, directorOverview 앞).
+- `setTimeout(window.print, 100)` 자동 인쇄 제거 → 같은 페이지 안 **전체발행 미리보기**(`html.preview-bulk`)를 띄운다: 상단 바 `🖨️ 전체발행 미리보기 N명 · 총 2N쪽 (1인 1장 양면 — 앞면 1쪽 · 뒷면 3쪽)` + `[🖨️ 인쇄하기]` + `[닫기]`, 사람별로 앞면(1쪽)·뒷면(3쪽)을 나란히 A4 용지 폭(1047px)으로 보여줌(화면 전용 zoom `.62`, 좁은 화면 자동 축소).
+- `[🖨️ 인쇄하기]` 클릭(사용자 제스처) 안에서 `window.print()` 동기 호출 → `beforeprint` → `prepare()` 가 `html.sy-print.pm-summary.pm-bulk` 적용 → 브라우저 인쇄 창(미리보기)이 바로 열림. 인쇄 창이 닫히면(`afterprint`) 미리보기·`#bulkPrint` 내용 자동 정리(닫기 버튼도 동일).
+- 본부장 `전체 요약`·`관리` 탭에서 상단 전체발행(`#bulkBtn`)을 눌러도 `팀장별 소득면담` 탭으로 자동 전환 후 진행.
+- `bulkPublish` 모달 안내문구를 미리보기 흐름에 맞게 수정(`선택한 사람 미리보기`).
+- 버전: `main.py` `version="3.9.28"` · v3.9.28 이력, `dashboard_ref.py` `SERVER_VERSION='3.9.28'`, 내장 `__REF_DATA__` v3.9.28 재생성, `downloads/소득면담_대시보드_12월_실시간연동.html` 바이트 동일 동기화.
+- 생성 스크립트: `apply_v3928_dashboard.py`.
+### 검증 (로컬)
+- `test_v3928_dashboard_bulk_print.py` → **PASS 41 / FAIL 0** (실데이터 `downloads/work_ai_contracts_v5.xlsx` 1,381건·34명):
+  - 3명 선택 → 미리보기 3명·6쪽(자동 인쇄 0회) → [🖨️ 인쇄하기] 클릭 → `window.print()` 1회 → `beforeprint` `html.sy-print.pm-summary.pm-bulk` → `@media print` PDF **6쪽**(빈 쪽 0, 사람별 앞면 1쪽 계약현황·뒷면 3쪽 2차년도 소득관리·이름 일치).
+  - 34명 전체 → 미리보기 **34명·68쪽** (빌드 약 2초) → PDF **68쪽**(빈 쪽 0).
+  - 전체요약 탭 → 팀 탭 자동 전환 + 미리보기, [닫기]/`afterprint` 정리, 단일 팀장 요약 인쇄 2쪽 유지(회귀 없음), 콘솔 에러 0.
+- 회귀: test_v3919 49/0 · v3920 78/0 · v3921 69/0 · v3922 86/0 · v3924 45/0 · v3925 72/0 · v3926 34/0 · v3927 112/0.
+
 ## v3.9.27 (2026-12-22) — DB손보·한화손보 12월 4주차(12.21~27) 전단지 반영
 드라이브 `☆시책/손해보험/4주차`에 새로 올라온 `DB손보 4주차.png` → `flyers/DB손보_12월_4주차.png` (`downloads/db_w4_261222.png`, MD5 `ff58b021d2a9b7288befe6eb81138e9f`) · `한화손보 4주차.jpg` → `flyers/한화손보_12월_4주차.jpg` (`downloads/hanwha_w4_261222.jpg`, MD5 `a5dffb70b4725ecc97f1f8bf8ac4dc28`).
 12월 4주차는 KB손보·DB손보·한화손보 3개 사 반영, 나머지 6개 사(메리츠·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 `4주차 시책지 대기중 · 시상 0원`.
