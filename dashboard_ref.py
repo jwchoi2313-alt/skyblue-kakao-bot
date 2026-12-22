@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.28.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.29.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.28'
+SERVER_VERSION = '3.9.29'
 
 
 def _norm(s):
@@ -67,6 +67,24 @@ def _term_year(term):
         return None
     m = re.search(r'(\d+)', s)
     return int(m.group(1)) if m else None
+
+
+def _term_year_set(term):
+    """난이도 표기에서 적용 연차 집합 — '20년↑'·'10년납이상'·'20년납 이상'은 그 연차 이상 전부 (v3.9.29).
+
+    조견표의 '20년↑'·'10년납이상' 행이 정확히 그 연차(20·10)에서만 잡혀 30년납 계약이
+    '확인 필요'로 빠지던 문제(흥국 오튼튼 30년납·신한 슈퍼원 30년납 등)를 고친다.
+    '이상'·'↑' 표기만 확장하고 나머지는 기존 _term_year 와 같은 단일 연차다.
+    """
+    s = str(term or '')
+    if ('세미만' in s) or ('세이상' in s) or ('세 이상' in s) or ('세 미만' in s):
+        return None
+    if ('이상' in s) or ('↑' in s):
+        nums = [int(x) for x in re.findall(r'(\d+)', s)]
+        if nums:
+            return set(range(min(nums), MAX_TERM_YEAR + 1))
+    ty = _term_year(term)
+    return {ty} if ty is not None else None
 
 
 def _split_top_level(text):
@@ -254,12 +272,13 @@ def _build_rules(base):
     for (code, product), grp in groups.items():
         for d in grp:
             ty = _term_year(d.get('term'))
+            tys = _term_year_set(d.get('term'))
             m, y, basis = _base_rates(code, product, d.get('term') or '', d.get('gubun') or '', BASE_PREM)
             bm, by, tiers = _premium_tiers(code, product, d.get('term') or '', d.get('gubun') or '', m, y)
             styles = _gubun_styles(d.get('gubun')) or ['일반']
             entries.append({
                 'code': code, 'product': product, 'style': tuple(styles), 'main_style': styles[-1] if len(styles) == 1 else '일반',
-                'ty': ty, 'm': m, 'y': y, 'basis': basis, 'bm': bm, 'by': by, 'tiers': tiers,
+                'ty': ty, 'tys': tys, 'm': m, 'y': y, 'basis': basis, 'bm': bm, 'by': by, 'tiers': tiers,
             })
 
     # 같은 (회사, 상품, 스타일조합, 요율, 근거) 행을 하나의 규칙으로 묶는다
@@ -269,22 +288,25 @@ def _build_rules(base):
         merged.setdefault(key, {'code': e['code'], 'product': e['product'], 'style': e['style'],
                                 'm': e['m'], 'y': e['y'], 'basis': e['basis'], 'tys': set(),
                                 'bm': e['bm'], 'by': e['by'], 'tiers': e['tiers']})
-        if e['ty'] is None:
+        if e.get('tys') is None:
             merged[key]['tys'].update(range(1, MAX_TERM_YEAR + 1))
-        elif 1 <= e['ty'] <= MAX_TERM_YEAR:
-            merged[key]['tys'].add(e['ty'])
+        else:
+            merged[key]['tys'].update(y for y in e['tys'] if 1 <= y <= MAX_TERM_YEAR)
 
     # 스타일 단어(간편·표준·갱신·기본·보증)가 상품명에 없어도 계산되도록,
     # 납기별 대표 요율(일반 스타일 우선)의 '일반 규칙'을 스타일 규칙과 별도로 하나씩 둔다.
     by_term_rep = {}
     for e in entries:
-        if e['ty'] is None or not (1 <= e['ty'] <= MAX_TERM_YEAR):
+        if e.get('tys') is None:
             continue
-        node = by_term_rep.setdefault((e['code'], e['product'], e['ty']), {})
-        rank = 0 if e['style'] == ('일반',) else (1 if len(e['style']) == 1 else 2)
-        if rank < node.get('rank', 9):
-            node.update({'rank': rank, 'm': e['m'], 'y': e['y'], 'basis': e['basis'],
-                         'bm': e['bm'], 'by': e['by'], 'tiers': e['tiers']})
+        for _ty in e['tys']:
+            if not (1 <= _ty <= MAX_TERM_YEAR):
+                continue
+            node = by_term_rep.setdefault((e['code'], e['product'], _ty), {})
+            rank = 0 if e['style'] == ('일반',) else (1 if len(e['style']) == 1 else 2)
+            if rank < node.get('rank', 9):
+                node.update({'rank': rank, 'm': e['m'], 'y': e['y'], 'basis': e['basis'],
+                             'bm': e['bm'], 'by': e['by'], 'tiers': e['tiers']})
     for (code, product, ty), v in by_term_rep.items():
         key = (code, product, ('일반',), v['m'], v['y'], _name_free_basis(v['basis'], product), v['bm'], v['by'], json.dumps(v['tiers'], sort_keys=True))
         merged.setdefault(key, {'code': code, 'product': product, 'style': ('일반',),
@@ -315,6 +337,8 @@ def _build_rules(base):
             prod_rules[r['product']].append(r)
         for product, mine in prod_rules.items():
             kws = _gen_keywords(product)
+            if code == 'KB' and ('딱좋은 요즘' in product) and ('딱좋은요즘' not in [_norm(x) for x in kws]):
+                kws = kws + ['딱좋은요즘건강', '요즘건강보험']
             for k in old_keywords(code, product):
                 if _norm(k) in [_norm(x) for x in kws] or len(_norm(k)) < 2:
                     continue

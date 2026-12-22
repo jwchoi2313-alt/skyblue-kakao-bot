@@ -6,6 +6,7 @@ import urllib.error
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.25: 26.12.21 드라이브 ☆시책/손해보험/4주차 KB손보 12월 4주차 전단지(12.21~27) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(21~27일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 4주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/21~27 인보험 가동·주력보종 규칙 추가, 내장 __REF_DATA__ v3.9.25 재생성(nonlifeRate 4주차 기준 · 나머지 8개 사 0원). 버전 3.9.25. v3.9.24: 26.12.21 /dashboard '이번 달 소득관리 포인트' ④ 미거래 원수사 추천 예시 — 12월 본부 주력상품(종신 30만 원 / 건강·보장성 10만 원 1건 기준)을 각 회사 실제 REF 상품 룰(정확한 S환산율·익월 수수료%[선지급/분급]·원수사 익월시상·SKY 익월시상)과 15차월 SY 시책(2차년도 시책 엔진)에 직접 연결 · 종신주력·건강주력 교차 우선순위 상위 3개 · REF.decMain 신설(dashboard_ref.py) · 선지급/분급 전환 시 익월 재계산
+- v3.9.29: 26.12.22 12월 시책 7건 시책지 원본 재검증 반영 + /dashboard 보완 — ①흥국생명 익월 건강보험 400%·②신한라이프 건강보험 익월 250% + 7만↑ 구간시상·③라이나 익월 건강 300%(종신 7년 350%·10년 300%), 3종 5만↑ 구간가동·연속가동(11~12월 연속 또는 12월 단독 10만↑ 10만/15만↑20만/30만↑60만/45만↑90만)·브레인케어만 13회 100% 추가·④동일 운전자보험 다건 ×N건 합산 표기 + 메리츠 인보험 익월 기본 100%(4주차 전단지)·⑤KB라이프 익월 300% + 5만↑ 구간시상·⑥손보 소득관리 포인트 재편(주간 미달·이번 주 계약 없음 → 추가계약 안내 제외, SKY 월간 5개사 10만↑ 안내)·⑦SKY 생보지원 지급차월 분리(DB 더블업 250/350% = 15회차 sy_split, DB건강·흥국건강 = 익월 SKY) + 메리츠·롯데손보 12월 4주차 전단지(12.21~27) 반영. /dashboard: 1p 좌하단 예상 소득 요약 박스 전원 노출(레이아웃 재배치), 전월 실적 상품명 괄호 제거 축약, 1p 우측 상단 생보유지율(2~25회)·생보수금율(2~13회)·손보수금율(2~13회) 박스 + 전월 대비(%p) 스냅숏(localStorage + /api/dashboard-prev-retention). 버전 3.9.29.
 - v3.9.28: 26.12.22 /dashboard 전체발행 인쇄 오류 수정 — [전체발행] 미리보기가 빈 페이지로 나와 인쇄가 되지 않던 문제. 원인: 인쇄 전용 #bulkPrint 가 v3.9.19 때 #teamWorkspace 안으로 들어가 html.pm-bulk .shell > :not(#bulkPrint){display:none} 규칙에 함께 숨겨짐 → #bulkPrint 를 .shell 직계 자식으로 이동. setTimeout(window.print,100) 자동 호출을 없애고 같은 페이지 안 전체발행 미리보기(A4 페이지 모양 · 1인 1장 양면: 앞면 1쪽·뒷면 3쪽) + [🖨️ 인쇄하기] 버튼을 띄워 클릭(사용자 제스처) 안에서 window.print() 를 동기 호출하도록 변경(인쇄 창이 닫히면 미리보기 자동 정리). 본부장 전체요약·관리 탭에서 눌러도 팀장별 소득면담 탭으로 자동 전환. 내장 __REF_DATA__ v3.9.28 재생성. 버전 3.9.28.
 - v3.9.27: 26.12.22 드라이브 ☆시책/손해보험/4주차 DB손보 12월 4주차 전단지(12.21~27)·한화손보 12월 4주차 시상안(12/21~27) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(익월), SKY 월간평가 익월260%·2차년도170%(월납P 10만↑), 13회차 유지 주간가동 100%+주력상품 100%(21~27일, 5만↑~50만↑)+플래티넘FC 특별 100%(12.1~31, 10만↑~150만↑) → 주력 830%(익월360+13회차470)·일반 730%(익월360+13회차370), 10만원 미만 100%. 한화손보: 익월 150%(기본100+전략상품50), 13회차 유지 (2차년도) 인보험 주차시상 100%(3주차 200%에서 하향)+주력상품 합산 100% → 주력 350%(익월150+13회차200)·일반 200%(익월100+13회차100), 10만원 미만 익월 150%. 한화 멤버십(10~12월 연속)은 cont_desc로 병기. 12월 4주차는 KB손보·DB손보·한화손보 3개 사 반영, 나머지 6개 사(메리츠·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ DB손보·한화손보 12/21~27 규칙 추가, 내장 __REF_DATA__ v3.9.27 재생성(nonlifeRate 4주차 기준 — KB·DB·한화 100, 나머지 6개 사 0원). 버전 3.9.27.
 - v3.9.26: 26.12.21 /dashboard 비서 피드백 1P·2P 요약본 레이아웃 개편 — 1P: 제목 아래 3줄 인쇄 숨김 · 생보·손보 실적 분해 건수 옆 (비중 X% · 월납보험료 기준) 추가 · 전월 실적 상품명 추가·글자 확대(최대 13px) / 2P: 상단 카드 마감·진행중·13회 입금 삭제 → 2차년도 시상 예상 합계(15차월 지급분만) + 익월 분급(이번 달 계약 익월 수수료, 선지급/분급 반영) + 향후 12개월 + <12월 본부 주력전략 회사> 우측 박스 · 이번 달 소득관리 포인트 1·2·3순위 박스 재편(1순위=당월 실적 有(확보 +α), 2순위=전월 실적 有·당월 無(연속 관리), 3순위=당월 실적 無·추가 가입시 유리한 곳=미거래 주력전략 회사 추천 예시) · 4순위 문구 제거 · 인쇄 summary 2쪽/all 4쪽 넘침 0
@@ -19,6 +20,7 @@ import urllib.error
 
 import os
 import re
+import tempfile
 import json
 import base64
 import datetime
@@ -37,7 +39,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.28")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.29")
 
 app.add_middleware(
     CORSMiddleware,
@@ -885,14 +887,14 @@ ALL_COMPANIES = {
         "category": "손해보험",
         "aliases": ["메리츠화재", "메리츠"],
         "default_prod": "인보험",
-        "flyer": "메리츠_12월_3주차.png",
+        "flyer": "메리츠_12월_4주차.jpg",
         "recommendations": ["인보험 20만원", "인보험 10만원"]
     },
     "롯데손보": {
         "category": "손해보험",
         "aliases": ["롯데손해보험", "롯데손보", "롯데"],
         "default_prod": "주력보종",
-        "flyer": "롯데손보_12월_3주차.jpg",
+        "flyer": "롯데손보_12월_4주차.png",
         "recommendations": ["주력보종 20만원", "주력보종 10만원"]
     },
     "흥국화재": {
@@ -2836,10 +2838,12 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                     basis_parts.append("SKY 건강종신 250%(15회)")
 
             tot_next = base_next
-            tot_split = base_split + high_split_rate + sky_split_rate
-            tot_rate = tot_next + tot_split
+            # v3.9.29: SKY 건강종신 추가지원(더블업)은 '13회 입금 후 15회차' 지급분 → 13회차(split)와 분리해 sy_split 으로
+            tot_split = base_split + high_split_rate
+            sy_split = sky_split_rate
+            tot_rate = tot_next + tot_split + sy_split
             basis = " + ".join(basis_parts)
-            return {"next_month": tot_next, "split": tot_split, "total": tot_rate, "basis": basis, "cont_bonus": 0.0, "cont_desc": ""}
+            return {"next_month": tot_next, "split": tot_split, "sy_split": sy_split, "total": tot_rate, "basis": basis, "cont_bonus": 0.0, "cont_desc": ""}
 
         # 2) 올케어 암종신
         elif '올케어' in prod:
@@ -3111,39 +3115,52 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         # '건강'만으로 넓게 잡으면 시책지에 없는 골라담는(간편)건강보험까지 2,500%가 붙는다 (v3.9.11 정정)
         if '새로담는' in prod or '브레인' in prod:
             next_m = 3.0
-            base_split = 1.0
+            # v3.9.29 시책지 재검증: 13회차 100% 추가는 브레인케어건강보험만 / 기본형은 13회차 추가시상 제외
+            is_basic_lina = ('기본형' in (gubun or '')) or ('기본형' in prod)
+            base_split = 0.0 if is_basic_lina else (1.0 if '브레인' in prod else 0.0)
             split_amount = 0
-            if premium >= 300000: split_amount = 5400000
+            if is_basic_lina:
+                split_amount = 0
+            elif premium >= 300000: split_amount = 5400000
             elif premium >= 200000: split_amount = 3400000
             elif premium >= 100000: split_amount = 1600000
             elif premium >= 50000: split_amount = 500000
-                
+
             split_rate_from_amount = (split_amount / premium) if premium > 0 else 0.0
-            core_rate = 4.0 if premium >= 100000 else 0.0
-            
+            core_rate = (4.0 if premium >= 100000 else 0.0) if not is_basic_lina else 0.0
+            # 연속가동 '12월 단독' 구간(시책지 or 열) — 10만↑10만 / 15만↑20만 / 30만↑60만 / 45만↑90만
             cont_amount = 0
-            if premium >= 300000: cont_amount = 900000
-            elif premium >= 200000: cont_amount = 600000
-            elif premium >= 100000: cont_amount = 200000
-            elif premium >= 50000: cont_amount = 100000
+            if not is_basic_lina:
+                if premium >= 450000: cont_amount = 900000
+                elif premium >= 300000: cont_amount = 600000
+                elif premium >= 150000: cont_amount = 200000
+                elif premium >= 100000: cont_amount = 100000
             cont_rate = (cont_amount / premium) if premium > 0 else 0.0
-            
+
             applied_cont = cont_rate if (continuous_mode != "none" and continuous_mode != "") else 0.0
             tot_split_rate = base_split + split_rate_from_amount + core_rate + applied_cont
             tot_rate = next_m + tot_split_rate
-            
-            basis = f"익월 300%({int(premium*next_m):,}원) + 13회차 {int((base_split+split_rate_from_amount+core_rate)*100)}%(기본100+구간{split_amount//10000}만+핵심담보{int(core_rate*100)}%)"
+
+            _bp = []
+            if base_split > 0: _bp.append('브레인케어 100%추가')
+            _bp.append(f'구간가동 {split_amount//10000}만')
+            if core_rate > 0: _bp.append(f'핵심담보 {int(core_rate*100)}%')
+            basis = f"익월 300%({int(premium*next_m):,}원) + 13회차 {int((base_split+split_rate_from_amount+core_rate)*100)}%({'+'.join(_bp)})"
+            if is_basic_lina:
+                basis += ' · 기본형은 13회차 추가시상 제외'
             if applied_cont > 0:
-                basis += f" [11~12월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 합산]"
-                
+                basis += f" [연속가동(11~12월 연속 또는 12월 단독) +{cont_amount//10000}만 원({int(cont_rate*100)}%) 합산]"
+
             return {
                 "next_month": next_m,
                 "split": tot_split_rate,
                 "total": tot_rate,
                 "basis": basis,
                 "cont_bonus": cont_rate,
-                "cont_desc": f"11~12월 연속가동 +{cont_amount//10000}만 원({int(cont_rate*100)}%) 추가 합산 가능"
+                "cont_desc": (f"연속가동(11~12월 연속 또는 12월 단독 10만↑) +{cont_amount//10000}만 원"
+                              f"({int(cont_rate*100)}%) 추가 합산 가능 — 12월 단독 10만↑10만·15만↑20만·30만↑60만·45만↑90만")
             }
+
         elif '치아' in prod or '치매' in prod or '암' in prod:
             next_m = 3.0
             split_amount = 0
@@ -3980,6 +3997,7 @@ def calculate_life(
     inc_info = get_life_incentive(comp_clean, product_name, term, premium, incentive_type, continuous_mode, contract_type=contract_type, gubun=gubun)
     next_month_inc_rate = inc_info.get("next_month", 0.0)
     split_inc_rate = inc_info.get("split", 0.0)
+    sy_inc_rate = inc_info.get("sy_split", 0.0)   # v3.9.29: 15회차 지급분(DB 더블업 SKY 건강종신 등)
     basis_desc = inc_info.get("basis", "")
     cont_bonus_rate = inc_info.get("cont_bonus", 0.0)
     cont_desc = inc_info.get("cont_desc", "")
@@ -3989,11 +4007,12 @@ def calculate_life(
     
     next_month_inc = round(premium * next_month_inc_rate)
     split_inc = round(premium * split_inc_rate)
-    total_inc = next_month_inc + split_inc
-    total_inc_rate = round((next_month_inc_rate + split_inc_rate) * 100, 1)
+    sy_inc = round(premium * sy_inc_rate)
+    total_inc = next_month_inc + split_inc + sy_inc
+    total_inc_rate = round((next_month_inc_rate + split_inc_rate + sy_inc_rate) * 100, 1)
     
     total_next_month = next_month_comm + next_month_inc
-    total_split = installment_comm + split_inc
+    total_split = installment_comm + split_inc + sy_inc
     grand_total = total_comm + total_inc
     
     display_comp = company
@@ -4019,6 +4038,8 @@ def calculate_life(
         "next_month_inc_rate": round(next_month_inc_rate * 100, 1),
         "split_inc": split_inc,
         "split_inc_rate": round(split_inc_rate * 100, 1),
+        "sy_inc": sy_inc,
+        "sy_inc_rate": round(sy_inc_rate * 100, 1),
         "total_inc": total_inc,
         "total_inc_rate": total_inc_rate,
         "total_next_month": total_next_month,
@@ -4251,8 +4272,8 @@ FLYER_MAP = {
     "KB손해보험": "KB손보_12월_4주차.jpg",
     "한화손보": "한화손보_12월_4주차.jpg",
     "한화손해보험": "한화손보_12월_4주차.jpg",
-    "메리츠": "메리츠_12월_3주차.png",
-    "메리츠화재": "메리츠_12월_3주차.png",
+    "메리츠": "메리츠_12월_4주차.jpg",
+    "메리츠화재": "메리츠_12월_4주차.jpg",
     "동양생명": "동양생명_12월.jpg",
     "동양": "동양생명_12월.jpg",
     "교보생명": "교보생명_12월.jpg",
@@ -4272,8 +4293,8 @@ FLYER_MAP = {
     "하나생명": "하나생명_12월.jpg",
     "IBK연금": "IBK연금_12월.jpg",
     "IM라이프": "IM라이프_12월.jpg",
-    "롯데손보": "롯데손보_12월_3주차.jpg",
-    "롯데": "롯데손보_12월_3주차.jpg",
+    "롯데손보": "롯데손보_12월_4주차.png",
+    "롯데": "롯데손보_12월_4주차.png",
     "하나손보": "하나손보_12월_1주차.jpg",
     "하나손해보험": "하나손보_12월_1주차.jpg",
     "농협손보": "농협손보_12월_1주차.jpg",
@@ -5046,6 +5067,12 @@ def build_item_card_dict(calc_result: Dict[str, Any], tag: str = "") -> Dict[str
         {"title": "⚡ 익월 총수령 (수수료+시상)", "description": f"{tot_next:,}원"},
         {"title": "⏳ 분할/13회 총수령", "description": f"{tot_split:,}원"}
     ]
+    # v3.9.29: 15회차 지급분(DB 더블업 SKY 건강종신 등)은 13회차/분할 앞에 별도 줄로 표시
+    if (calc_result.get("sy_inc") or 0) > 0:
+        item_list.insert(len(item_list) - 3, {
+            "title": f"  • 15회차 SKY ({calc_result.get('sy_inc_rate', 0):.0f}%)",
+            "description": f"{calc_result.get('sy_inc', 0):,}원"
+        })
 
     title_prefix = f"[{tag}] " if tag else ""
 
@@ -7285,6 +7312,100 @@ def _dashboard_admin_payload() -> Dict[str, Any]:
         "inviteCode": users.get("invite_code", get_invite_code()),
     })
     return auth
+
+
+# ── v3.9.29: 팀장 유지·수금 지표 월별 스냅숏 (대시보드 1p 우측 상단 박스 전월 대비) ──
+#   {YYYY-MM: {팀장명: [생보유지율 2~25회, 생보수금율 2~13회, 손보수금율 2~13회]}}
+#   고객 개인정보 없음 · 런타임(/tmp)에만 저장하고 Git에는 절대 커밋하지 않는다.
+DASHBOARD_RETENTION_PATH = os.path.join(tempfile.gettempdir(), "skyblue_dashboard_retention.json")
+DASHBOARD_RETENTION_CACHE: Dict[str, Any] = {"loaded": False, "snapshots": {}}
+
+
+def _dashboard_retention_load() -> None:
+    if DASHBOARD_RETENTION_CACHE.get("loaded"):
+        return
+    DASHBOARD_RETENTION_CACHE["loaded"] = True
+    try:
+        if os.path.isfile(DASHBOARD_RETENTION_PATH):
+            with open(DASHBOARD_RETENTION_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("snapshots"), dict):
+                DASHBOARD_RETENTION_CACHE["snapshots"] = data["snapshots"]
+    except Exception:
+        pass
+
+
+def _dashboard_retention_save() -> None:
+    try:
+        tmp = DASHBOARD_RETENTION_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"snapshots": DASHBOARD_RETENTION_CACHE["snapshots"]}, f, ensure_ascii=False)
+        os.replace(tmp, DASHBOARD_RETENTION_PATH)
+    except Exception:
+        pass
+
+
+def _clean_retention_by_team(raw: Any) -> Dict[str, List[Optional[float]]]:
+    out: Dict[str, List[Optional[float]]] = {}
+    if not isinstance(raw, dict):
+        return out
+    for team, vals in raw.items():
+        name = str(team or "").strip()[:40]
+        if not name or not isinstance(vals, (list, tuple)):
+            continue
+        row: List[Optional[float]] = []
+        for v in list(vals)[:3]:
+            try:
+                row.append(None if v is None or v == "" else round(float(v), 2))
+            except Exception:
+                row.append(None)
+        while len(row) < 3:
+            row.append(None)
+        out[name] = row
+    return out
+
+
+@app.post("/api/dashboard-prev-retention")
+async def api_dashboard_retention_post(request: Request):
+    """{ym, byTeam} 유지·수금 지표 스냅숏 저장 (관리자 인증 · 런타임 저장)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    try:
+        body = await request.body()
+        payload = json.loads(body.decode("utf-8") or "{}")
+    except Exception:
+        return JSONResponse({"ok": False, "error": "bad_json"}, status_code=400, headers=_dashboard_headers())
+    payload = payload if isinstance(payload, dict) else {}
+    ym = str(payload.get("ym") or "").strip()
+    if not re.match(r"^\d{4}-\d{2}$", ym):
+        return JSONResponse({"ok": False, "error": "bad_ym"}, status_code=400, headers=_dashboard_headers())
+    by_team = _clean_retention_by_team(payload.get("byTeam") or payload.get("rows"))
+    if not by_team:
+        return JSONResponse({"ok": False, "error": "empty_byTeam"}, status_code=400, headers=_dashboard_headers())
+    _dashboard_retention_load()
+    snaps = DASHBOARD_RETENTION_CACHE["snapshots"]
+    snaps[ym] = by_team
+    for old in sorted(snaps.keys())[:-24]:
+        snaps.pop(old, None)
+    _dashboard_retention_save()
+    return JSONResponse({"ok": True, "ym": ym, "teams": len(by_team), "months": sorted(snaps.keys())}, headers=_dashboard_headers())
+
+
+@app.get("/api/dashboard-prev-retention")
+def api_dashboard_retention_get(request: Request):
+    """?ym=YYYY-MM (생략 시 최신) 스냅숏 반환 — 대시보드 1p 전월 대비(%p) 계산용."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    _dashboard_retention_load()
+    snaps = DASHBOARD_RETENTION_CACHE["snapshots"]
+    ym = (request.query_params.get("ym") or "").strip()
+    if not ym:
+        ym = max(snaps.keys()) if snaps else ""
+    by_team = snaps.get(ym) if ym else None
+    return JSONResponse({
+        "ok": True, "hasData": bool(by_team), "ym": ym, "byTeam": by_team or {},
+        "months": sorted(snaps.keys()),
+    }, headers=_dashboard_headers())
 
 
 @app.get("/dashboard")
