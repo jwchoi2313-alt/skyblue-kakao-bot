@@ -2,6 +2,16 @@
 
 # 12월 기준 전환 운영 메모 (v3.9.19, 2026-12-21)
 
+## v3.9.33 (2026-12-22) — /dashboard 1p '이번 달 익월 예상 소득' 상·하단 강조색 통일
+최정우 님 지시: "1페이지에 우측상단에 이번달 익월 예상소득과 1페이지 좌측하단에 이번달익월 예상소득은 배경컬러를 맞춰서 강조해줘. 글자색상도 다른 것과 다르게 구분되게 해주고."
+수정 (`dashboard.html`):
+- 1p 우측 상단 KPI 카드(4번째 .stat.good) → `income-hl` 클래스 추가(`.stat.good.income-hl`).
+- 1p 좌측 하단 '예상 소득 요약'(#pg1Sum) 합계 카드 → buildPg1Sum `cell(k,v,hl)` 에서 `ps-c hl income-hl`.
+- 두 곳 공용 테마: 배경 `#dbeafe` · 테두리 `#3b82f6`(2px) · 라벨/숫자/단위 글자 `#1d4ed8`(대비 5.49:1) · 라벨 `font-weight:800`.
+- `@media print` · `html.sy-print` 에서 동일 색 + `-webkit-print-color-adjust:exact; print-color-adjust:exact`.
+- 버전: `main.py` `version="3.9.33"` · v3.9.33 이력, `dashboard_ref.py` `SERVER_VERSION='3.9.33'`, 내장 `__REF_DATA__` v3.9.33 재생성(rules 379 유지), `downloads/소득면담_대시보드_12월_실시간연동.html` 바이트 동일.
+- 생성 스크립트: `apply_v3933_dashboard.py`.
+
 ## v3.9.32 (2026-12-22) — /dashboard '이번 달 소득관리 포인트' 노랑 형광펜 하이라이트
 최정우 님 지시: "이번달 소득관리 포인트에서 얼마 더 하면 이라는문구는 노랑색 하이라이트를 줘서 눈에 확 띄게 해줘. 조금만 더하면 되는거에 동기부여가 되어야해."
 수정 (`dashboard.html`):
