@@ -6585,6 +6585,8 @@ def build_basis_detail_response(prev_ctx: Dict[str, Any]) -> Dict[str, Any]:
                  f"분급 {cr.get('installment_comm_rate', 0):.0f}% {cr.get('installment_comm', 0):,}원 = {cr.get('total_comm', 0):,}원")
     lines.append(f"• 시상: 익월시상 {cr.get('next_month_inc_rate', 0):.0f}% {cr.get('next_month_inc', 0):,}원 + "
                  f"13회차/분할 {cr.get('split_inc_rate', 0):.0f}% {cr.get('split_inc', 0):,}원 = {cr.get('total_inc', 0):,}원({cr.get('total_inc_rate', 0):g}%)")
+    if (cr.get("sy_inc") or 0) > 0:
+        lines.append(f"• 15회차 SKY(13회 입금 후): {cr.get('sy_inc_rate', 0):.0f}% {cr.get('sy_inc', 0):,}원")
     lines.append(f"• 시상 산출: {cr.get('basis_desc', '')}")
     if cr.get("cont_desc"):
         lines.append(f"• 연속 시상 조건: {cr.get('cont_desc')}")
@@ -6665,6 +6667,13 @@ def build_kakao_response(calc_result: Dict[str, Any]) -> Dict[str, Any]:
         {"title": "⏳ 분할/13회 총수령", "description": f"{tot_split:,}원"}
     ]
     
+    # v3.9.29: 15회차 지급분(DB 더블업 SKY 건강종신 등)은 13회차/분할 앞에 별도 줄로 표시
+    if (calc_result.get("sy_inc") or 0) > 0:
+        item_list.insert(len(item_list) - 3, {
+            "title": f"  • 15회차 SKY ({calc_result.get('sy_inc_rate', 0):.0f}%)",
+            "description": f"{calc_result.get('sy_inc', 0):,}원"
+        })
+
     quick_replies = [
         {"messageText": "사용법", "action": "message", "label": "💡 사용법 (회사 상품 금액)"}
     ]
