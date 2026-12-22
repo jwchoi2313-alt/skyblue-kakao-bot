@@ -2,6 +2,21 @@
 
 # 12월 기준 전환 운영 메모 (v3.9.19, 2026-12-21)
 
+## v3.9.32 (2026-12-22) — /dashboard '이번 달 소득관리 포인트' 노랑 형광펜 하이라이트
+최정우 님 지시: "이번달 소득관리 포인트에서 얼마 더 하면 이라는문구는 노랑색 하이라이트를 줘서 눈에 확 띄게 해줘. 조금만 더하면 되는거에 동기부여가 되어야해."
+수정 (`dashboard.html`):
+- CSS `.sy-need-hl` — 배경 `#fde047` · 글자 `#713f12`(대비 6.58:1) · `font-weight:800` · `padding:0 3px` · `border-radius:3px` · `box-decoration-break:clone`. `@media print` 및 `html.sy-print` 에서 `-webkit-print-color-adjust:exact; print-color-adjust:exact` 고정(화면·인쇄 미리보기·PDF 모두 노랑 유지).
+- 1·2순위 소득관리 포인트 줄: `needTxt + ' 더 하면'` 문구를 `<span class="sy-need-hl">` 로 감쌈. 2순위(전월 실적 有 · 당월 실적 無) 문구도 `… 이상 시` → `… 더 하면` 으로 통일.
+- SKY 종신전략 추가지원(건당): `건당 N만↑ 신규 체결 시` 하이라이트. 3순위 추천 예시: `월 N만 원 체결 시` 하이라이트.
+- 대표 문구: `1.4만 더 하면` · `10만 더 하면` · `건당 120만↑ 신규 체결 시` · `월 30만 원 체결 시` (34명 263개, `익월 +` 줄 누락 0).
+- 버전: `main.py` `version="3.9.32"` · v3.9.32 이력, `dashboard_ref.py` `SERVER_VERSION='3.9.32'`, 내장 `__REF_DATA__` v3.9.32 재생성(rules 379 유지), `downloads/소득면담_대시보드_12월_실시간연동.html` 바이트 동일.
+- 생성 스크립트: `apply_v3932_dashboard.py`.
+### 검증 (로컬)
+- `test_v3932_dashboard_need_highlight.py` → **PASS 49 / FAIL 0** (34명 전원 하이라이트 263개 · p1 25명/p2 21명/p3 34명 · 건당 14건 · computed 배경 rgb(253,224,71)·글자 rgb(113,63,18)·800·0 3px·3px · PDF 인쇄 미리보기 2쪽 · 2쪽 노랑 배경 12개·#713f12 93스팬 · 34명 인쇄 잘림 0).
+- `test_v3931_dec_hyundai_week4.py` → PASS 106 / FAIL 0 (버전 핀 3.9.32 갱신).
+- `test_v3930_dashboard_retention_autoload.py` → ALL PASS (Playwright · 빈 localStorage 드라이브 자동로드 · 34명 유지·수금율 · 1p 13px·계약일자·유지율 박스).
+- `test_v3929_dec_7fixes.py` → ALL PASS (버전 핀 3.9.32 갱신) · `run_full_simulation.py` → 213/213 성공 · 루프 0 · 폴백 0.
+
 ## v3.9.31 (2026-12-22) — 현대해상 12월 4주차(12.21~27) 전단지 반영
 드라이브 `☆시책/손해보험/4주차`에 새로 올라온 `현대해상 4주차.png` → `flyers/현대해상_12월_4주차.png` (`downloads/hyundai_w4_261222.png`, 125,992B, MD5 `9c6f738e1c8c572ddbed0fab08f96b92`, Drive ID `11w1Z-VmNSFtu-lLpw0UEbtDrbgldhrKX`, 업로드 2026-12-22 10:46 KST).
 12월 4주차는 6개 사(KB손보·DB손보·한화손보·메리츠화재·롯데손보·현대해상) 반영, 나머지 3개 사(흥국화재·농협손보·하나손보)는 `4주차 시책지 대기중 · 시상 0원`.
