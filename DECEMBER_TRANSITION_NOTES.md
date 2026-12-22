@@ -2,6 +2,20 @@
 
 # 12월 기준 전환 운영 메모 (v3.9.19, 2026-12-21)
 
+## v3.9.30 (2026-12-22) — /dashboard 유지·수금율 자동로드 누락 수정 + 1페이지 계약현황 표 개편
+증상: `/dashboard` 라이브 화면에서 "유지율 숫자 표시안돼. 확인해서 넣어. 생손보계약사항 이름옆에 다 있어!" (최정우 님) → 첫 방문(빈 localStorage)에서 우측 상단 생보유지율·생보수금율·손보수금율 3박스가 모두 `—`.
+원인: `dashboard.html` 에서 `saveRetentionSnapshot(rows.retention)` 이 수동 업로드(`setupDropzone('dz-all')`)에만 있고 **구글 드라이브 자동 로드(`driveApplyWorkbook`)에는 누락**, `renderRetention()` 도 localStorage 스냅숏(`retentionSnapshots.v1`)만 읽어 `state.allRows.retention` 폴백이 없었다 → 드라이브 자동 로드(첫 접속)에서는 항상 `—`.
+수정 (dashboard.html):
+- `driveApplyWorkbook()`: `rows.retention` 있으면 `state.retentionYm = state.targetYm; saveRetentionSnapshot(rows.retention);` 호출(로컬스토리지 스냅숏 + 서버 POST) + `tryActivate()` 직후 `renderRetention()` 재호출 → 자동 로드·`🔄 최신내용으로 새로고침(sync-drive)` 직후 즉시 갱신.
+- `renderRetention()`: `var cur = (snaps[ym] || {})[team] || ((mem && state.retentionYm === ym) ? mem[team] : null) || null;` — 스냅숏이 없어도 현재 메모리 `state.allRows.retention` 을 폴백으로 직접 읽는다(`state.retentionYm` 으로 기준월 범위 한정).
+- 디자인(최정우 님, 11:14 KST): ① 1p 노란색 계약현황 표에 **계약일자 열** 추가(보험사 다음 = 상품명 왼쪽, `12/21`·합산 ×N건은 `12/04~19` 기간 표기) → 13열, 열 너비를 내용에 맞게 재배분(보험사 6.8·계약일자 6.2·상품명 18.5·구분 3.6·계약자 8.2·납기 2.8·월보험료 7.4·SKY환산 7.0·익월수수료 8.2·익월% 6.8·원수사익월 7.0·SKY익월 7.6·익월합계 9.9%)하고 셀 좌우 패딩 .4em→.22em, 세로 패딩 .3em→.16em·line-height 1.25→1.14. 미리보기(`html.sy-print`)에 열 너비 규칙이 없어 월보험료 열이 `prem-col width:1%` 에 눌려 11px 로 찌그러지던 것도 함께 수정. ② 위아래 여백 축소(controlbar 한 줄 — 라벨 인라인·화면 전용 `#monthRange`·`#ownMode` 인쇄 숨김, statrail·panel-head·panel-body·split·pg1Bottom 패딩 축소) → 표 글자 최대 10.5px→**13px**(fit 하한 8px), 34명 전원 13px·zoom 없음·넘침 0. ③ 유지·수금율 3박스(`.ret-card`) **옅은 빨간 음영 `#fef2f2`**(테두리 `#fecaca`) + 숫자 **빨간색 `#dc2626`**, 인쇄 `print-color-adjust: exact`(미리보기 `.v` 12.5px).
+- 버전: `main.py` `version="3.9.30"` · v3.9.30 이력, `dashboard_ref.py` `SERVER_VERSION='3.9.30'`, 내장 `__REF_DATA__` v3.9.30 재생성, `downloads/소득면담_대시보드_12월_실시간연동.html` 바이트 동일.
+- 생성 스크립트: `apply_v3930.py`(유지·수금 자동로드 + 버전), `apply_v3930_design.py`(1p 디자인).
+### 검증 (로컬)
+- `test_v3930_dashboard_retention_autoload.py` → **ALL PASS**: 스텁 서버 + Playwright **빈 localStorage** → `2313` 로그인 → 드라이브 자동 로드(수동 업로드 없음) → 34명 중 33명(99칸) 워크북 값과 일치, `—` 는 원본 공란인 한지은 3칸뿐 · 강숙경 `100.00%/100.00%/100.00%`(― 0.00%p) · 강태숙 `92.17% ▼ -7.83%p / 76.37% / 92.64%` · 김나영 `100.00%/84.54%/76.03%` · 2026-12 스냅숏 POST(33팀) · 2026-11 전월 GET · `🔄 최신내용으로 새로고침` 직후 강숙경 98.76/97.65/96.54 즉시 갱신(▼ -1.24%p)·스냅숏 갱신 · 계약일자 열(13열)·`12/04~19` 기간 표기.
+- 1p 레이아웃: 34명 전원 글자 13px · 셀 넘침 0 · `예상 소득 요약` 34/34 · 1p 높이 ≤675px · zoom 0 · 34명 전체발행 미리보기 PDF **68쪽**(빈 쪽 0, 1쪽 전원 `예상 소득 요약`·`계약일자` 포함) · `all` 범위 강태숙 4쪽 유지.
+- 회귀: `test_v3929_dec_7fixes` ALL PASS · v3928 41/0 · v3926 34/0 · v3924 45/0 · v3920 78/0 · v3921 67/2(2건은 v3.9.29 시책 반영으로 달라진 예상소득 스냅숏 기대값) · v3922 81/5 · v3925 61/11 · v3927 100/12 (v3922·v3925·v3927 실패는 v3.9.29 때부터 남아 있던 구버전 기대값: 버전 핀·rules 380→379·메리츠/롯데 4주차 반영).
+
 ## v3.9.28 (2026-12-22) — /dashboard '전체발행' 인쇄 오류 수정 (빈 페이지 → 미리보기 + 인쇄)
 증상: 본부장 대시보드에서 사원을 선택해 [한번에 전체발행]을 눌러도 인쇄 미리보기가 뜨지 않고 인쇄도 되지 않음.
 원인: 인쇄 전용 컨테이너 `#bulkPrint` 가 v3.9.19 본부장 대시보드 개편 때 `#teamWorkspace` 안으로 들어갔는데, 인쇄 CSS `html.pm-bulk .shell > :not(#bulkPrint){display:none !important}` 는 `.shell` 의 직계 자식 중 `#bulkPrint` 가 아닌 것을 모두 숨긴다 → 직계 자식인 `#teamWorkspace` 가 `display:none` 이 되며 그 안의 `#bulkPrint` 까지 함께 숨겨져 **인쇄 미리보기가 빈 1쪽(글자 0자)** 으로 나옴. 게다가 `setTimeout(window.print, 100)` 자동 호출이라 화면에 아무것도 보이지 않았음.
