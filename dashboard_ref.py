@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.41.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.42.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -10,7 +10,7 @@ master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원�
 대시보드 HTML(Engine.buildEngine)은 빌드 산출물이므로 스키마를 그대로 유지한다:
   rules, napgi, mapping, nonlifeRate, skyGrade, skyProd, maint, maintTable,
   skyGradeKeys, skyAdvance, sisangBasis, skyOverflow, skyPay, skyHealth, skyCase,
-  decMain (v3.9.24: 4순위 미거래 추천 예시 — 12월 본부 주력상품 매핑 + S환산 조견표 s_factor)
+  decMain (v3.9.42: 앞 3개 = 3순위 고정 추천 3종 · 나머지 = 본부전략회사 목록 + S환산 조견표 s_factor)
 """
 import collections
 import json
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.41'
+SERVER_VERSION = '3.9.42'
 
 
 def _norm(s):
@@ -459,23 +459,27 @@ def _build_nonlife(base):
 #   S환산율(sf)은 생보 조견표(LIFE_PRODUCTS)의 s_factor 를 그대로 조회한다.
 #   순서 = 종신·보장성 교차 우선순위 — 대시보드가 이 순서로 미거래 회사를 최대 3개 고른다.
 DEC_MAIN_SPECS = [
-    # ── 종신 주력 (기준: 30만 원 1건) ──
+    # ── v3.9.42: 3순위 고정 추천 3종 (정우 님 지정 — 순서·상품·납기·금액 고정) ──
+    #   ① DB생명 백년친구 더블업 암치료보장보험 10년납 · 월 30만 원
+    #   ② 한화생명 밸류플러스보장보험 2.0 5년납(일반가입) · 월 50만 원
+    #   ③ KB라이프 딱좋은 0540 건강보험 20년납 · 월 20만 원
+    {'co': 'DB생명', 'ls': '생보', 'grp': '종신', 'label': '더블업 암보장 10년납', 'prem': 300000, 'term': 10,
+     'refProd': '백년친구 더블업 암치료보장보험 1종', 'syCat': '종신', 's': ('DB', '더블업 암치료보장', '1/2종', '10년납')},
+    {'co': '한화생명', 'ls': '생보', 'grp': '종신', 'label': '밸류플러스 2.0 5년납', 'prem': 500000, 'term': 5,
+     'refProd': '밸류플러스보장보험2.0', 'syCat': '종신', 's': ('한화', '밸류플러스보장보험2.0', '일반가입', '5년납')},
+    {'co': 'KB라이프', 'ls': '생보', 'grp': '건강', 'label': '딱좋은 0540 20년납', 'prem': 200000, 'term': 20,
+     'refProd': '딱좋은 0540 건강보험 (해약환급금 미지급형)', 'syCat': '건강보험',
+     's': ('KB', '딱좋은 0540 건강보험', '해약환급금 미지급형', '20년납')},
+    # ── 본부전략회사 (v3.9.42: 4순위 → 본부전략회사, 보장성 현대해상 제외 · KB손보 건강리모델링 추가) ──
     {'co': '푸본현대', 'ls': '생보', 'grp': '종신', 'label': 'MAX원픽 7년납', 'prem': 300000, 'term': 7,
      'refProd': 'MAX종신보험원픽', 'syCat': '종신', 's': ('푸본현대', 'MAX 종신보험 원픽', '일반가입', '7년납')},
     {'co': '흥국생명', 'ls': '생보', 'grp': '건강', 'label': '오튼튼 5.10.5 20년납', 'prem': 100000, 'term': 20,
      'refProd': '오튼튼5.10.5건강보험', 'syCat': '건강보험', 's': ('흥국', '오튼튼5.10.5건강보험', '해약환급금 미지급형', '20년↑')},
-    {'co': '한화생명', 'ls': '생보', 'grp': '종신', 'label': '건강더한종신 7년납', 'prem': 300000, 'term': 7,
-     'refProd': '건강더한종신보험', 'syCat': '종신', 's': ('한화', '건강더한종신', '일반가입', '7년납')},
     {'co': '미래에셋', 'ls': '생보', 'grp': '건강', 'label': 'M-케어 건강보험 20년납', 'prem': 100000, 'term': 20,
      'refProd': 'M-케어 건강보험 (특약유형W가입용) 일반/간편고지', 'syCat': '건강보험',
      's': ('미래', 'M-케어 건강보험 (특약유형W가입용) 일반/간편고지', '기본형', '20년납이상')},
     {'co': '신한라이프', 'ls': '생보', 'grp': '종신', 'label': '모아Plus 5년납', 'prem': 300000, 'term': 5,
      'refProd': '신한모아더드림Plus종신보험', 'syCat': '종신', 's': ('신한', '모아더드림Plus종신', '', '5년납')},
-    {'co': 'KB라이프', 'ls': '생보', 'grp': '건강', 'label': '딱좋은 0540 20년납', 'prem': 100000, 'term': 20,
-     'refProd': '딱좋은 0540 건강보험 (해약환급금 미지급형)', 'syCat': '건강보험',
-     's': ('KB', '딱좋은 0540 건강보험', '해약환급금 미지급형', '20년납')},
-    {'co': 'DB생명', 'ls': '생보', 'grp': '종신', 'label': '더블업 암보장 10년납', 'prem': 300000, 'term': 10,
-     'refProd': '백년친구 더블업 암치료보장보험 1종', 'syCat': '종신', 's': ('DB', '더블업 암치료보장', '1/2종', '10년납')},
     {'co': '라이나생명', 'ls': '생보', 'grp': '종신', 'label': 'THE채우는종신 10년납', 'prem': 300000, 'term': 10,
      'refProd': 'THE채우는 종신', 'syCat': '종신', 's': ('라이나', 'THE채우는 종신', '해약환급금 일부지급형', '10년납')},
     {'co': 'DB생명', 'ls': '생보', 'grp': '건강', 'label': '당신곁에 치매간병 20년납', 'prem': 100000, 'term': 20,
@@ -483,8 +487,8 @@ DEC_MAIN_SPECS = [
      's': ('DB', '당신곁에 치매간병', '해약환급금 미지급형', '20년납')},
     {'co': '한화손보', 'ls': '손보', 'grp': '건강', 'label': '한화 치매간병보험', 'prem': 100000, 'term': 20,
      'refProd': '한화치매간병보험무배당', 'syCat': '인보험', 's': None},
-    {'co': '현대해상', 'ls': '손보', 'grp': '건강', 'label': '간병인 (간편한 3.10.10)', 'prem': 100000, 'term': 20,
-     'refProd': '간편한3.10.10간병인보험', 'syCat': '인보험', 's': None},
+    {'co': 'KB손보', 'ls': '손보', 'grp': '건강', 'label': '건강리모델링', 'prem': 100000, 'term': 20,
+     'refProd': '건강리모델링보험', 'syCat': '인보험', 's': None},
 ]
 NONLIFE_CONVERSION = 0.92      # 손보 SKY환산율 (main.NONLIFE_RULES conversion_rate 과 동일)
 
@@ -564,7 +568,7 @@ def build_dashboard_ref(version=None):
         'skyPay': base.get('skyPay', {'next': 0.5, 'm13': 0.5}),
         'skyHealth': sky_health,
         'skyCase': sky_case,
-        'decMain': _build_dec_main(),   # v3.9.24: 4순위 미거래 추천 예시 매핑(S환산율 포함)
+        'decMain': _build_dec_main(),   # v3.9.42: 앞 3개 = 3순위 고정 추천 3종, 나머지 = 본부전략회사 목록(S환산율 포함)
         # 대시보드 배지 표시용 메타(엔진은 쓰지 않음)
         'meta': {
             'version': version,
