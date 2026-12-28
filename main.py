@@ -6,7 +6,7 @@ import urllib.error
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.25: 26.12.21 드라이브 ☆시책/손해보험/4주차 KB손보 12월 4주차 전단지(12.21~27) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(21~27일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 4주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/21~27 인보험 가동·주력보종 규칙 추가, 내장 __REF_DATA__ v3.9.25 재생성(nonlifeRate 4주차 기준 · 나머지 8개 사 0원). 버전 3.9.25. v3.9.24: 26.12.21 /dashboard '이번 달 소득관리 포인트' ④ 미거래 원수사 추천 예시 — 12월 본부 주력상품(종신 30만 원 / 건강·보장성 10만 원 1건 기준)을 각 회사 실제 REF 상품 룰(정확한 S환산율·익월 수수료%[선지급/분급]·원수사 익월시상·SKY 익월시상)과 15차월 SY 시책(2차년도 시책 엔진)에 직접 연결 · 종신주력·건강주력 교차 우선순위 상위 3개 · REF.decMain 신설(dashboard_ref.py) · 선지급/분급 전환 시 익월 재계산
-- v3.9.50: 26.12.28 /dashboard 카톡보내기 모바일 카드(1080×1790) 상단 KPI 카드 우측 빈칸에 '이번 달 신계약 요약' 추가 — 좌 '이번달 확보소득 (익월 예상)' 옆에 세로 연회색 구분선과 함께 보험사+대표 상품명으로 비슷한 계약끼리 묶어 'N건 · XX.X만' 표시(계약일자 제외) · 본인계약은 작은 '본인' 배지 · 최대 4줄(넘치면 월납 큰 순 상위 3개 + '그 외 M건 (XX만)') · 0건이면 '이번 달 신계약 없음' · KPI 2칸·TOP3·한 줄 코멘트·미리보기 모달·v3.9.49 게시판 3종·계산 엔진·__SY_RULES__·인쇄 레이아웃 무변경. 추가(비서 의견): TOP 3 각 카드 우측에 (익월+15차월) 합산 총 추가금액을 크게(48px) + 아래 작은 줄 '익월 XX만 · 15차월 YY만'(15차월 0원이면 익월 금액 그대로) · 배지 알약은 보험사명 옆으로 이동 · 설명줄은 필요한 행동만 · 하단 한 줄 코멘트 배너 검정 → 스카이블루 그라데이션(#0369A1→#0284C7) + 흰 글씨 + #FEF08A 타이틀 배지. 버전 3.9.50.\n- v3.9.49: 26.12.28 /dashboard 우측 게시판 스위처(소득면담리포트 | 본부계약관리 | 수수료·시책 계산기) + 본인가족계약 관리판 ver2 통합(공유 엑셀 자동 반영) + 당일 계약 엑셀 업로드 시 기존 전체 계약 엑셀에 증권번호 기준 중복 제거 병합 → 소득면담리포트·본부계약관리 동시 갱신 + Work AI 드라이브 폴더 자동 저장(브릿지 doPost) · `POST /api/dashboard-excel/upload-daily`·`POST /api/dashboard-excel/upload-full` 신설(ADMIN_KEY/세션 인증) · `GET /api/calc/catalog`·`POST /api/calc/run` 신설 — 챗봇과 같은 `calculate_life`/`calculate_nonlife`/`get_life_incentive` 함수를 그대로 호출해 생보·손보 선택 → 회사 → 상품 → 구분 → 납기 → 월납 보험료 입력 즉시 수수료·시책 산출(익월/분급 수수료, 익월·13회차·15회차 시책, 총 수령 예상, basis, cont_desc, 환산액). 계산 엔진·시책 데이터·기존 소득면담리포트 계산 로직 무변경. 버전 3.9.49.
+- v3.9.51: 26.12.28 /dashboard — ① 호칭 규칙(총괄이사=김진미·박지연, 지점장=안의경·이혜정·박현주, 그 외 팀장)을 공통 헬퍼 `window.getTeamTitle(name)`로 통일해 소득면담리포트 헤더·팀장 선택·자료발행·인쇄 1~4쪽·전체발행·전체 요약·카톡 모바일 카드·본부계약관리(FP별·일일 보고 캔버스)에 일괄 적용 ② 우측 상단 게시판 스위처를 화면 고정(position:fixed top-right)·다크 네이비 배경·큰 글씨(15px·패딩 확대)로 강조, 활성 탭 스카이블루, 인쇄 시 숨김 유지, 상단 겹침 방지 여백 ③ 본부계약관리 — 본인가족계약 261228.xlsx 257건(본인 89·가족 168)을 `standalone_chatbot/family_overrides_seed.json`(git tracked) 시드 + `GET/POST /api/family-overrides`(ADMIN_KEY/세션 보호, 런타임 /tmp 저장)로 초기 반영, 이름 추론보다 명시 체크 우선 ④ 3단계 업로드→체크→일일 보고 플로우(① 일일 계약 엑셀 업로드 ② 신규 계약 일반/본인/가족 3단 세그먼트 체크 모달 자동 표시 ③ 체크 저장 → 일일 보고 A4 캔버스 즉시 생성) + FP별·계약 변동·본인·가족 체크 탭 언제든 수정 ⑤ Work AI 드라이브 자동복구 방어 — fileName에 본인가족·가족계약·본인·가족이 들어간 파일은 전체 계약 엑셀을 절대 덮어쓰지 않고 무시+경고(`family_file_ignored`), 브릿지 호출에 `exclude=family` 추가, 전체 업로드 API도 본인가족 파일명 차단 ⑥ 카톡 모바일 카드 — TOP3 섹션 헤더 우측 'N개 다 하면 +…만 원' 합산 배지(카드 금액과 같은 0.1만 단위로 합산, 2개 이하면 'N개', 0개면 생략) · 푸터 '상세 내역과 궁금하신 내용은 본부장에게 문의해 주세요 · {날짜} 기준 예상치' · KPI 2칸 계산 로직 유지. 버전 3.9.51.\n- v3.9.50: 26.12.28 /dashboard 카톡보내기 모바일 카드(1080×1790) 상단 KPI 카드 우측 빈칸에 '이번 달 신계약 요약' 추가 — 좌 '이번달 확보소득 (익월 예상)' 옆에 세로 연회색 구분선과 함께 보험사+대표 상품명으로 비슷한 계약끼리 묶어 'N건 · XX.X만' 표시(계약일자 제외) · 본인계약은 작은 '본인' 배지 · 최대 4줄(넘치면 월납 큰 순 상위 3개 + '그 외 M건 (XX만)') · 0건이면 '이번 달 신계약 없음' · KPI 2칸·TOP3·한 줄 코멘트·미리보기 모달·v3.9.49 게시판 3종·계산 엔진·__SY_RULES__·인쇄 레이아웃 무변경. 추가(비서 의견): TOP 3 각 카드 우측에 (익월+15차월) 합산 총 추가금액을 크게(48px) + 아래 작은 줄 '익월 XX만 · 15차월 YY만'(15차월 0원이면 익월 금액 그대로) · 배지 알약은 보험사명 옆으로 이동 · 설명줄은 필요한 행동만 · 하단 한 줄 코멘트 배너 검정 → 스카이블루 그라데이션(#0369A1→#0284C7) + 흰 글씨 + #FEF08A 타이틀 배지. 버전 3.9.50.\n- v3.9.49: 26.12.28 /dashboard 우측 게시판 스위처(소득면담리포트 | 본부계약관리 | 수수료·시책 계산기) + 본인가족계약 관리판 ver2 통합(공유 엑셀 자동 반영) + 당일 계약 엑셀 업로드 시 기존 전체 계약 엑셀에 증권번호 기준 중복 제거 병합 → 소득면담리포트·본부계약관리 동시 갱신 + Work AI 드라이브 폴더 자동 저장(브릿지 doPost) · `POST /api/dashboard-excel/upload-daily`·`POST /api/dashboard-excel/upload-full` 신설(ADMIN_KEY/세션 인증) · `GET /api/calc/catalog`·`POST /api/calc/run` 신설 — 챗봇과 같은 `calculate_life`/`calculate_nonlife`/`get_life_incentive` 함수를 그대로 호출해 생보·손보 선택 → 회사 → 상품 → 구분 → 납기 → 월납 보험료 입력 즉시 수수료·시책 산출(익월/분급 수수료, 익월·13회차·15회차 시책, 총 수령 예상, basis, cont_desc, 환산액). 계산 엔진·시책 데이터·기존 소득면담리포트 계산 로직 무변경. 버전 3.9.49.
 - v3.9.48: 26.12.28 /dashboard 카톡보내기 TOP 3 카드 보조줄(p.sub) 근거 한 줄 상세화 — rep.coach 줄 이름을 축약하지 않고 그대로 표시('고능률 구간 진입' → '고능률 구간 (리턴종신·올케어·더블업 · 올케어·더블업3종 150% 인정)', '월간 10만 원 돌파' → 'SKY 월간평가 2차년도 정률 170% (월납 10만↑)', t2 '전월 실적 보유 · 하이클래스 (10~12월 연속)') · 이름에 조건이 없는 규칙(전략상품 특별시상·M-케어 구간·통합건강 구간가동 등)은 __SY_RULES__ 의 같은 규칙 kw/ex 키워드를 읽어 괄호로 덧붙임(예: '전략상품 특별시상 (오튼튼·치매담은 등)', '통합건강 구간가동 (새로담는·브레인케어 · 기본형 제외)') · 보조줄 최소 폰트 18px(한 줄 고정 · 24px 시작 · 넘치면 말줄임) · 계산 엔진·__SY_RULES__·REF 데이터·카톡 박스/모달·인쇄 레이아웃 무변경. 버전 3.9.48.\n- v3.9.47: 26.12.28 /dashboard 카톡보내기 — 모바일 카톡카드(1080×1790) KPI 하단 2칸을 '이번달 적립 (분급+시책)' / '익월·2차년 총확보'로 변경(당월 계약만: 분급수수료 rep.maint.grandTotal + 2차년 시책 rep.sy.items[it.ym=당월] · 이전 달 누적분 제외 · 익월 예상 m.e20 + 이번달 적립 = 익월·2차년 총확보 항등식 · 보조줄 '분급 X만 · 시책 X만' / '익월 X만 · 2차년 X만'). 노란 카톡보내기 박스 확장(#publishKakaoBox: 💬 카톡보내기 + 미리보기 + 바로복사) · 미리보기 모달(비율 유지 축소 표시 · 하단 복사하기 → 복사 후 자동 닫힘 · 닫기/배경/ESC 닫기) · 바로복사는 기존과 동일(ClipboardItem 1클릭 복사 · 미지원/거부 시 PNG 자동 저장). 계산 엔진·__SY_RULES__·REF 데이터·인쇄 레이아웃 무변경. 버전 3.9.47.\n- v3.9.46: 26.12.28 라이나생명 12월 단독구간 자동합산 — 새로담는·브레인케어(기본형 제외)의 12월 단독 구간(10만↑10만 / 15만↑20만 / 30만↑60만 / 45만↑90만)을 11월 실적(continuous_mode)과 무관하게 기본 합계에 항상 포함(5만 65만 · 10만 240만 · 15만 285만 · 20만 500만 · 30만 810만 · 45만 945만 · 브레인케어는 +13회차 100% 유지). cont_bonus 0.0으로 중복 합산 제거, basis에 12월 단독 +N만 표기, cont_desc에 11월 5만↑ 시 연속가동(+10만 등) or 조건 안내. 다른 보험사·대시보드 구조 무변경. 버전 3.9.46.\n- v3.9.45: 26.12.28 /dashboard '카톡보내기' 모바일 세로형(1080×1790)으로 교체 — 승인 초안(kakao_mobile_draft) 그대로: 헤더(팀장명·기준월·노란 D-N일 배지) + 초대형 익월 예상 확보소득 KPI(15차월 예정·총 확보 2칸) + '남은 N일, 여기만 챙기면 돼요' TOP 3 카드(1위 노랑 강조 · 0~2개면 2순위 연계/본부 추천으로 채움) + 다크 '한 줄 코멘트' 배너 + 풋터. Canvas 2D · ClipboardItem 1클릭 복사 · 미지원 시 PNG 자동 저장 유지. 계산 엔진·인쇄 레이아웃 무변경. 버전 3.9.45.\n- v3.9.44: 26.12.28 /dashboard '카톡보내기' 버튼(일괄발행 옆 · 카카오 옐로우 #FEE500) + A4 가로 비율(1684×1190) 1장 카톡용 PNG — 좌 50% 이번달 현황(익월 예상 합계·15차월 예정·총 확보소득·당월 실적·신계약 묶음), 우 50% 소득관리 포인트(1·2·3순위, 여유 시 본부전략회사), 하단 전폭 남은 기간 핵심 코멘트(D-N일). Canvas 2D 직접 렌더 · ClipboardItem 1클릭 복사 · 미지원/거부 시 {팀장명}_{N}월_소득요약.png 자동 저장 · 고객 개인정보 미포함. 계산 엔진·__SY_RULES__·OWN·cKeys()·v3.9.40~43 레이아웃 무변경. 버전 3.9.44.\n- v3.9.43: 26.12.24 /dashboard 본인계약 '본인' 배지 — 당월 신계약 현황·전월 실적 참고 표에서 본인계약(own)이면 상품명 옆에 작은 본인 배지(.own-badge, 연한 주황 테두리 7.2pt) 표시. 시상 인정 토글(recognized) 상태와 무관하게 계속 표시. 전월 표의 보험사 열 '본인' 표기는 상품명 옆으로 이동. 계산 엔진·합계·__SY_RULES__·OWN·cKeys()·월필터·2쪽 고정 로직 무변경. 버전 3.9.43.\n- v3.9.42: 26.12.24 /dashboard 2쪽 소득관리 포인트 — 3순위를 정우 님 지정 고정 3종으로 변경(① DB생명 백년친구 더블업 암치료보장 10년납 월 30만 · ② 한화생명 밸류플러스 2.0 5년납 월 50만 · ③ KB라이프 딱좋은 0540 건강보험 20년납 월 20만, 당월·전월 실적 있어도 그대로 고정 표시). 4순위 → 본부전략회사(뱃지·문구), 보장성 목록 현대해상 제외 → KB손보 건강리모델링 추가. fitSplitPage 2쪽: 밀집으로도 넘쳐 축소(scale<1)가 필요하면 .strat(본부전략회사) 먼저 display:none 후 재측정 — 들어가면 1·2·3순위만 출력(여유 있는 팀장은 그대로 표시). REF decMain 재생성(고정 3종 + 본부전략회사). __SY_RULES__·OWN·cKeys()·월필터·1쪽 그룹핑·하단 고정 로직 무변경. 버전 3.9.42.\n- v3.9.41: 26.12.24 /dashboard 1페이지 당월 신계약 현황 표 — 같은 주차(1주 1~6·2주 7~13·3주 14~20·4주 21~27·5주 28~31)·보험사·상품명·보종·납기·본인계약/시상인정 여부가 같은 신계약을 1줄로 묶음 표시. 계약일자(같은 날 12.17 / 다른 날 12.17 외)+작게 3주차, 상품명 옆 건수 뱃지, 부제 SKY환산 합계, 금액 열 그룹 합산(합계 행 총 건수·금액 불변). 표시용 묶음만 적용 — 계산 엔진·__SY_RULES__·OWN·cKeys()·API·ADMIN_KEY 무변경. 추가 레이아웃: 2쪽 2차년도 시상 예상 합계(KPI 3칸+월별 시상예정 그래프)를 쪽 맨 아래 고정(margin-top:auto+점선 구분) · PC 보드 오른쪽 열 하단 고정. 전월 실적 참고 그룹핑 · 1쪽 12개월 추이 하단 고정 · 2쪽 하단 .bot 보호(가용 높이 넘치면 상단 .pg-top만 밀집/축소) · 포인트 박스 LPT 균형 배치. 버전 3.9.41.\n- v3.9.40: 26.12.24 /dashboard 에 승인된 A4 세로형 v2 디자인(SKY Blue ASSET) 반영 — 화면은 가로 와이드 2단(1쪽 실적 | 2쪽 소득관리 포인트·2차년도 KPI·월별 시상예정 그래프) + 하단 상세(예상 수수료·시상, 손보 전략사, 유지수수료, 지급월별 시상 합계·3단 상세). 1쪽은 히어로 + 유지율 3종 + 당월 신계약 현황 + 전월 실적 참고 + 최근 12개월 업적 추이(26.01~26.12 · SKY환산 월간 합계 · 청록(틸) 막대, 이달 강조 — 생·손보 실적 분해 제거). 인쇄·PDF 는 A4 세로형 v2 그대로 2장(요약: 1쪽 실적 / 2쪽 포인트·그래프)·전체 4장(요약 2 + 상세 2), 전체발행 1인 2장(34명 68쪽). 로고·하늘색(#0ea5e9/#0284c7)·큰 숫자·노랑 형광펜(mark #fef08a) 디자인 통일, 기존 엔진·__SY_RULES__(2,256)·OWN·cKeys()·v3.9.39 월필터·API·ADMIN_KEY 잠금 무변경. 버전 3.9.40.
 - v3.9.39: 26.12.24 /dashboard 2차년도 시상예정 월 필터 — 기준일(발행일)의 다음 달부터만 표시·합산 (발행 당월·지난 월 지급분 제외). 2026-12-24 기준 27.01~28.02, 34명 합계 404,423,164 → 398,005,864원 (26.11 350,000 + 26.12 6,067,300 = 6,417,300원 제외). 버전 3.9.39.\n- v3.9.38: 26.12.23 /dashboard ③ 누적 중복 제거를 증권번호 기준으로 수정(증권번호가 다르면 복합키가 같아도 중복 제거 안 함 — 이혜정 KB손보 2026-10-28 운전자상해 2건 중 1건 삭제, -646,303원) + 25.09·25.10 성숙분 실지급 불일치를 전단지 원본·실지급 내역으로 교정(메리츠 25.09/25.10 인보험·통합간편·주요담보, KB 25.10 주력보종·담보, 현대해상 25.10 SKY 정률 200%). 버전 3.9.38.\n- v3.9.37: 26.12.22 /dashboard 인쇄 3쪽 하단 잘림 수정 — 요약(1·3쪽)·전체발행(뒷면 3쪽) 인쇄에서 2차년도 시상 예정 그래프 하단 월 표시·범례가 잘리던 문제. 원인: v3.9.34에서 @page 여백 3mm 5mm·PAGE_H 760px로 넓힌 뒤에도 요약 패널 max-height 182mm·전체발행 시트 height 187mm(구 값)이 남아 688px/707px에서 overflow:hidden으로 컷. 두 제한을 203mm로 조정. 버전 3.9.37.
 - v3.9.36: 26.12.22 시책지 본인계약 인정 반영 — 농협생명 26.03 NH올원더플기억안심치매보험 · 26.04 기억안심·핑크케어NH건강보험 · 26.06 NH올원더풀간병안심요양보험·건강플러스NH통합보험 설계사 본인계약 최초 1건 인정(__SY_RULES__.OWN 5항목 추가, 전단지 원본 문구 확인). 34명 2차년도 예정 399,799,347→400,054,971원(김영숙 2026-03-19 본인계약 13회 800% +255,624원). 버전 3.9.36.
@@ -49,7 +49,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.50")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.51")
 
 app.add_middleware(
     CORSMiddleware,
@@ -7529,6 +7529,16 @@ WORK_AI_DRIVE_BRIDGE_TIMEOUT = 30  # 초
 _DASHBOARD_SYNC_FAIL_COOLDOWN = 20.0  # 자동 복구 실패 직후 같은 요청 폭주 방지(초)
 _dashboard_excel_sync_lock = threading.Lock()
 _dashboard_excel_last_sync_fail = 0.0
+# v3.9.51: Work AI 폴더에 함께 올라오는 '본인가족계약' 파일을 전체 계약 엑셀로 덮어쓰지 않는다.
+#   (2026-12-28 본인가족 파일이 1분 늦게 올라와 doGet 자동복구가 257건을 전체 계약으로 집어 온 문제)
+_DASHBOARD_FAMILY_FILE_MARKERS = ("본인가족", "가족계약", "본인·가족", "본인_가족", "본인-가족")
+_DASHBOARD_FAMILY_REJECT: Dict[str, Any] = {"info": None}
+
+
+def _is_family_contract_file_name(name: Any) -> bool:
+    """파일명에 본인가족·가족계약·본인·가족이 들어가면 전체 계약 엑셀이 아니다 (v3.9.51)."""
+    s = re.sub(r"\s+", "", str(name or ""))
+    return any(m in s for m in _DASHBOARD_FAMILY_FILE_MARKERS)
 
 
 def _is_admin_authed(request: Request) -> bool:
@@ -7620,7 +7630,8 @@ def _dashboard_drive_sync() -> Tuple[bool, Dict[str, Any]]:
     if not ADMIN_KEY:
         return _fail("admin_key_not_configured")
     sep = "&" if "?" in bridge else "?"
-    url = bridge + sep + "key=" + urllib.parse.quote(ADMIN_KEY, safe="")
+    # v3.9.51: 브릿지 doGet 이 exclude=family 를 지원하면 본인가족 파일을 처음부터 제외해 준다(구버전은 무시).
+    url = bridge + sep + urllib.parse.urlencode({"key": ADMIN_KEY, "exclude": "family"})
     try:
         req = urllib.request.Request(url, headers={
             "Accept": "application/json",
@@ -7644,6 +7655,14 @@ def _dashboard_drive_sync() -> Tuple[bool, Dict[str, Any]]:
     if j.get("ok") is not True:
         detail = str(j.get("error") or j.get("message") or "")[:200]
         return _fail("bridge_rejected", detail=detail)
+    # v3.9.51 방어: 본인가족계약 파일이면 절대 저장하지 않고 기존 전체 계약을 유지한다(무시 + 경고).
+    incoming_name = str(j.get("fileName") or "").strip()
+    if _is_family_contract_file_name(incoming_name):
+        kept = str((DASHBOARD_EXCEL_CACHE.get("meta") or {}).get("fileName") or "")
+        _DASHBOARD_FAMILY_REJECT["info"] = {
+            "fileName": incoming_name, "at": _dashboard_excel_kst_now(), "kept": kept,
+        }
+        return _fail("family_file_ignored", fileName=incoming_name, kept=kept)
     b64 = j.get("base64")
     if not isinstance(b64, str) or not b64.strip():
         return _fail("bridge_empty")
@@ -7670,6 +7689,7 @@ def _dashboard_drive_sync() -> Tuple[bool, Dict[str, Any]]:
     except Exception as e:
         return _fail("save_failed", detail=str(e)[:200])
     _dashboard_excel_last_sync_fail = 0.0
+    _DASHBOARD_FAMILY_REJECT["info"] = None
     payload = {"ok": True, "hasFile": True}
     payload.update(meta)
     return True, payload
@@ -7719,6 +7739,7 @@ def _dashboard_excel_status_payload() -> Dict[str, Any]:
         "size": meta.get("size") or (len(data) if data else None),
         "history": meta.get("history") or [],
         "lastDailyUploadAt": meta.get("lastDailyUploadAt"),
+        "familyRejected": _DASHBOARD_FAMILY_REJECT.get("info"),
     }
 
 
@@ -7796,6 +7817,11 @@ async def api_dashboard_excel_upload(request: Request):
         v = fields.get(key) or qp.get(key) or request.headers.get("x-" + re.sub(r"([A-Z])", lambda m: "-" + m.group(1).lower(), key)) or ""
         return str(v).strip()
     fileName = _pick_meta("fileName") or fname or "생.손보계약사항_관리자 (3).xlsx"
+    # v3.9.51: 본인가족계약 파일은 전체 계약 엑셀 자리에 저장하지 않는다.
+    if _is_family_contract_file_name(fileName):
+        return JSONResponse({"ok": False, "error": "family_file_rejected", "fileName": fileName,
+                             "message": "본인가족계약 파일은 전체 계약 엑셀로 저장할 수 없습니다. Work AI 폴더의 전체 계약 엑셀을 올려 주세요."},
+                            status_code=400, headers=_dashboard_headers())
     fileId = _pick_meta("fileId")
     modifiedTime = _pick_meta("modifiedTime")
     syncedAt = _dashboard_excel_kst_now()
@@ -7847,6 +7873,127 @@ def api_dashboard_excel_download(request: Request):
     headers["Content-Disposition"] = "attachment; filename=\"work_ai_contracts.xlsx\"; filename*=UTF-8''" + quoted
     headers["Content-Length"] = str(len(data))
     return Response(content=data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", headers=headers)
+
+
+# ── v3.9.51: 본인가족 체크(family overrides) — 257건 초기 시드 + 관리자 조회·저장 API ──
+#   시드: standalone_chatbot/family_overrides_seed.json (git tracked · 보험사|증권번호 → '본인'/'가족')
+#   런타임 변경: /tmp/skyblue_family_overrides.json (인스턴스 로컬). 시드 위에 런타임이 덮어쓴다.
+#   명시 체크값('일반'/'본인'/'가족')이 있으면 본부계약관리는 이름 추론보다 이 값을 최우선으로 쓴다.
+FAMILY_OVERRIDES_SEED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "family_overrides_seed.json")
+FAMILY_OVERRIDES_PATH = os.path.join(tempfile.gettempdir(), "skyblue_family_overrides.json")
+FAMILY_OVERRIDE_VALUES = ("일반", "본인", "가족")
+_FAMILY_OVERRIDES_CACHE: Dict[str, Any] = {"loaded": False, "seed": {}, "runtime": {}, "overrides": {}, "updatedAt": None}
+
+
+def _family_overrides_load() -> None:
+    if _FAMILY_OVERRIDES_CACHE.get("loaded"):
+        return
+    seed: Dict[str, str] = {}
+    try:
+        with open(FAMILY_OVERRIDES_SEED_PATH, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        src = raw.get("overrides") if isinstance(raw, dict) else None
+        if isinstance(src, dict):
+            for k, v in src.items():
+                key = str(k or "").strip()
+                if key and v in FAMILY_OVERRIDE_VALUES:
+                    seed[key] = v
+    except Exception:
+        seed = {}
+    runtime: Dict[str, str] = {}
+    updated_at = None
+    try:
+        if os.path.isfile(FAMILY_OVERRIDES_PATH):
+            with open(FAMILY_OVERRIDES_PATH, "r", encoding="utf-8") as f:
+                j = json.load(f) or {}
+            ov = j.get("overrides") if isinstance(j, dict) else None
+            if isinstance(ov, dict):
+                for k, v in ov.items():
+                    key = str(k or "").strip()
+                    if key and v in FAMILY_OVERRIDE_VALUES:
+                        runtime[key] = v
+            if isinstance(j, dict) and j.get("updatedAt"):
+                updated_at = j.get("updatedAt")
+    except Exception:
+        runtime = {}
+    merged = dict(seed)
+    merged.update(runtime)
+    _FAMILY_OVERRIDES_CACHE.update({"loaded": True, "seed": seed, "runtime": runtime, "overrides": merged, "updatedAt": updated_at})
+
+
+def _family_overrides_save_runtime() -> None:
+    try:
+        tmp = FAMILY_OVERRIDES_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"overrides": _FAMILY_OVERRIDES_CACHE["runtime"], "updatedAt": _FAMILY_OVERRIDES_CACHE.get("updatedAt")}, f, ensure_ascii=False)
+        os.replace(tmp, FAMILY_OVERRIDES_PATH)
+    except Exception:
+        pass
+
+
+def _family_overrides_counts(overrides: Dict[str, str]) -> Dict[str, int]:
+    c = {v: 0 for v in FAMILY_OVERRIDE_VALUES}
+    for v in overrides.values():
+        if v in c:
+            c[v] += 1
+    return c
+
+
+@app.get("/api/family-overrides")
+def api_family_overrides_get(request: Request):
+    """본인·가족 체크 맵(시드 + 런타임) 조회 — 관리자 세션/ADMIN_KEY 보호 (v3.9.51)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    _family_overrides_load()
+    ov = dict(_FAMILY_OVERRIDES_CACHE["overrides"])
+    return JSONResponse({
+        "ok": True, "count": len(ov), "counts": _family_overrides_counts(ov),
+        "overrides": ov,
+        "seedCount": len(_FAMILY_OVERRIDES_CACHE["seed"]),
+        "runtimeCount": len(_FAMILY_OVERRIDES_CACHE["runtime"]),
+        "updatedAt": _FAMILY_OVERRIDES_CACHE.get("updatedAt"),
+        "version": app.version,
+    }, headers=_dashboard_headers())
+
+
+@app.post("/api/family-overrides")
+async def api_family_overrides_post(request: Request):
+    """본인·가족 체크 저장 — {overrides:{key:'일반'|'본인'|'가족'}} 또는 {key, value} (v3.9.51)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    try:
+        body = await request.body()
+        payload = json.loads(body.decode("utf-8") or "{}")
+    except Exception:
+        return JSONResponse({"ok": False, "error": "bad_json"}, status_code=400, headers=_dashboard_headers())
+    if not isinstance(payload, dict):
+        return JSONResponse({"ok": False, "error": "bad_json"}, status_code=400, headers=_dashboard_headers())
+    patch: Dict[str, str] = {}
+    raw = payload.get("overrides")
+    if isinstance(raw, dict):
+        for k, v in raw.items():
+            key = str(k or "").strip()
+            val = str(v or "").strip()
+            if key and len(key) <= 240 and val in FAMILY_OVERRIDE_VALUES:
+                patch[key] = val
+    if "key" in payload:
+        key = str(payload.get("key") or "").strip()
+        val = str(payload.get("value") or payload.get("g") or "").strip()
+        if key and len(key) <= 240 and val in FAMILY_OVERRIDE_VALUES:
+            patch[key] = val
+    if not patch:
+        return JSONResponse({"ok": False, "error": "empty_overrides"}, status_code=400, headers=_dashboard_headers())
+    _family_overrides_load()
+    rt = _FAMILY_OVERRIDES_CACHE["runtime"]
+    rt.update(patch)
+    _FAMILY_OVERRIDES_CACHE["overrides"].update(patch)
+    _FAMILY_OVERRIDES_CACHE["updatedAt"] = _dashboard_excel_kst_now()
+    _family_overrides_save_runtime()
+    ov = dict(_FAMILY_OVERRIDES_CACHE["overrides"])
+    return JSONResponse({
+        "ok": True, "saved": len(patch), "count": len(ov), "counts": _family_overrides_counts(ov),
+        "overrides": ov, "updatedAt": _FAMILY_OVERRIDES_CACHE.get("updatedAt"),
+    }, headers=_dashboard_headers())
 
 
 # ── v3.9.49: 당일 계약 엑셀 병합 업로드 · Work AI 드라이브 자동 저장 · 수수료·시책 계산기 API ──
@@ -8189,6 +8336,8 @@ async def api_dashboard_excel_upload_daily(request: Request):
     now = _dashboard_excel_kst_now()
     prev_meta = dict(DASHBOARD_EXCEL_CACHE.get("meta") or {})
     base_name = str(prev_meta.get("fileName") or "생.손보계약사항_관리자.xlsx").strip() or "생.손보계약사항_관리자.xlsx"
+    if _is_family_contract_file_name(base_name):
+        base_name = "생.손보계약사항_관리자.xlsx"
     drive_ok, drive_res = _work_ai_drive_upload(merged_bytes, base_name)
     entry = {
         "at": now, "kind": "daily", "fileName": uploaded_name,
@@ -8237,6 +8386,11 @@ async def api_dashboard_excel_upload_full(request: Request):
     if not (data.startswith(b"PK\x03\x04") or data.startswith(b"\xd0\xcf\x11\xe0")):
         return JSONResponse({"ok": False, "error": "not_xlsx"}, status_code=400, headers=_dashboard_headers())
     fileName = (fields.get("fileName") or qp.get("fileName") or fname or "생.손보계약사항_관리자.xlsx").strip()
+    # v3.9.51: 전체 계약 교체 자리에도 본인가족계약 파일은 받지 않는다.
+    if _is_family_contract_file_name(fileName):
+        return JSONResponse({"ok": False, "error": "family_file_rejected", "fileName": fileName,
+                             "message": "본인가족계약 파일은 전체 계약 엑셀로 교체할 수 없습니다. Work AI 폴더의 전체 계약 엑셀을 올려 주세요."},
+                            status_code=400, headers=_dashboard_headers())
     now = _dashboard_excel_kst_now()
     try:
         rows_info = _dashboard_parse_excel_for_merge(data)
