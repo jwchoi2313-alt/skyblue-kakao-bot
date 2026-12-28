@@ -6,6 +6,7 @@ import urllib.error
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.25: 26.12.21 드라이브 ☆시책/손해보험/4주차 KB손보 12월 4주차 전단지(12.21~27) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(21~27일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 4주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/21~27 인보험 가동·주력보종 규칙 추가, 내장 __REF_DATA__ v3.9.25 재생성(nonlifeRate 4주차 기준 · 나머지 8개 사 0원). 버전 3.9.25. v3.9.24: 26.12.21 /dashboard '이번 달 소득관리 포인트' ④ 미거래 원수사 추천 예시 — 12월 본부 주력상품(종신 30만 원 / 건강·보장성 10만 원 1건 기준)을 각 회사 실제 REF 상품 룰(정확한 S환산율·익월 수수료%[선지급/분급]·원수사 익월시상·SKY 익월시상)과 15차월 SY 시책(2차년도 시책 엔진)에 직접 연결 · 종신주력·건강주력 교차 우선순위 상위 3개 · REF.decMain 신설(dashboard_ref.py) · 선지급/분급 전환 시 익월 재계산
+- v3.9.49: 26.12.28 /dashboard 우측 게시판 스위처(소득면담리포트 | 본부계약관리 | 수수료·시책 계산기) + 본인가족계약 관리판 ver2 통합(공유 엑셀 자동 반영) + 당일 계약 엑셀 업로드 시 기존 전체 계약 엑셀에 증권번호 기준 중복 제거 병합 → 소득면담리포트·본부계약관리 동시 갱신 + Work AI 드라이브 폴더 자동 저장(브릿지 doPost) · `POST /api/dashboard-excel/upload-daily`·`POST /api/dashboard-excel/upload-full` 신설(ADMIN_KEY/세션 인증) · `GET /api/calc/catalog`·`POST /api/calc/run` 신설 — 챗봇과 같은 `calculate_life`/`calculate_nonlife`/`get_life_incentive` 함수를 그대로 호출해 생보·손보 선택 → 회사 → 상품 → 구분 → 납기 → 월납 보험료 입력 즉시 수수료·시책 산출(익월/분급 수수료, 익월·13회차·15회차 시책, 총 수령 예상, basis, cont_desc, 환산액). 계산 엔진·시책 데이터·기존 소득면담리포트 계산 로직 무변경. 버전 3.9.49.
 - v3.9.48: 26.12.28 /dashboard 카톡보내기 TOP 3 카드 보조줄(p.sub) 근거 한 줄 상세화 — rep.coach 줄 이름을 축약하지 않고 그대로 표시('고능률 구간 진입' → '고능률 구간 (리턴종신·올케어·더블업 · 올케어·더블업3종 150% 인정)', '월간 10만 원 돌파' → 'SKY 월간평가 2차년도 정률 170% (월납 10만↑)', t2 '전월 실적 보유 · 하이클래스 (10~12월 연속)') · 이름에 조건이 없는 규칙(전략상품 특별시상·M-케어 구간·통합건강 구간가동 등)은 __SY_RULES__ 의 같은 규칙 kw/ex 키워드를 읽어 괄호로 덧붙임(예: '전략상품 특별시상 (오튼튼·치매담은 등)', '통합건강 구간가동 (새로담는·브레인케어 · 기본형 제외)') · 보조줄 최소 폰트 18px(한 줄 고정 · 24px 시작 · 넘치면 말줄임) · 계산 엔진·__SY_RULES__·REF 데이터·카톡 박스/모달·인쇄 레이아웃 무변경. 버전 3.9.48.\n- v3.9.47: 26.12.28 /dashboard 카톡보내기 — 모바일 카톡카드(1080×1790) KPI 하단 2칸을 '이번달 적립 (분급+시책)' / '익월·2차년 총확보'로 변경(당월 계약만: 분급수수료 rep.maint.grandTotal + 2차년 시책 rep.sy.items[it.ym=당월] · 이전 달 누적분 제외 · 익월 예상 m.e20 + 이번달 적립 = 익월·2차년 총확보 항등식 · 보조줄 '분급 X만 · 시책 X만' / '익월 X만 · 2차년 X만'). 노란 카톡보내기 박스 확장(#publishKakaoBox: 💬 카톡보내기 + 미리보기 + 바로복사) · 미리보기 모달(비율 유지 축소 표시 · 하단 복사하기 → 복사 후 자동 닫힘 · 닫기/배경/ESC 닫기) · 바로복사는 기존과 동일(ClipboardItem 1클릭 복사 · 미지원/거부 시 PNG 자동 저장). 계산 엔진·__SY_RULES__·REF 데이터·인쇄 레이아웃 무변경. 버전 3.9.47.\n- v3.9.46: 26.12.28 라이나생명 12월 단독구간 자동합산 — 새로담는·브레인케어(기본형 제외)의 12월 단독 구간(10만↑10만 / 15만↑20만 / 30만↑60만 / 45만↑90만)을 11월 실적(continuous_mode)과 무관하게 기본 합계에 항상 포함(5만 65만 · 10만 240만 · 15만 285만 · 20만 500만 · 30만 810만 · 45만 945만 · 브레인케어는 +13회차 100% 유지). cont_bonus 0.0으로 중복 합산 제거, basis에 12월 단독 +N만 표기, cont_desc에 11월 5만↑ 시 연속가동(+10만 등) or 조건 안내. 다른 보험사·대시보드 구조 무변경. 버전 3.9.46.\n- v3.9.45: 26.12.28 /dashboard '카톡보내기' 모바일 세로형(1080×1790)으로 교체 — 승인 초안(kakao_mobile_draft) 그대로: 헤더(팀장명·기준월·노란 D-N일 배지) + 초대형 익월 예상 확보소득 KPI(15차월 예정·총 확보 2칸) + '남은 N일, 여기만 챙기면 돼요' TOP 3 카드(1위 노랑 강조 · 0~2개면 2순위 연계/본부 추천으로 채움) + 다크 '한 줄 코멘트' 배너 + 풋터. Canvas 2D · ClipboardItem 1클릭 복사 · 미지원 시 PNG 자동 저장 유지. 계산 엔진·인쇄 레이아웃 무변경. 버전 3.9.45.\n- v3.9.44: 26.12.28 /dashboard '카톡보내기' 버튼(일괄발행 옆 · 카카오 옐로우 #FEE500) + A4 가로 비율(1684×1190) 1장 카톡용 PNG — 좌 50% 이번달 현황(익월 예상 합계·15차월 예정·총 확보소득·당월 실적·신계약 묶음), 우 50% 소득관리 포인트(1·2·3순위, 여유 시 본부전략회사), 하단 전폭 남은 기간 핵심 코멘트(D-N일). Canvas 2D 직접 렌더 · ClipboardItem 1클릭 복사 · 미지원/거부 시 {팀장명}_{N}월_소득요약.png 자동 저장 · 고객 개인정보 미포함. 계산 엔진·__SY_RULES__·OWN·cKeys()·v3.9.40~43 레이아웃 무변경. 버전 3.9.44.\n- v3.9.43: 26.12.24 /dashboard 본인계약 '본인' 배지 — 당월 신계약 현황·전월 실적 참고 표에서 본인계약(own)이면 상품명 옆에 작은 본인 배지(.own-badge, 연한 주황 테두리 7.2pt) 표시. 시상 인정 토글(recognized) 상태와 무관하게 계속 표시. 전월 표의 보험사 열 '본인' 표기는 상품명 옆으로 이동. 계산 엔진·합계·__SY_RULES__·OWN·cKeys()·월필터·2쪽 고정 로직 무변경. 버전 3.9.43.\n- v3.9.42: 26.12.24 /dashboard 2쪽 소득관리 포인트 — 3순위를 정우 님 지정 고정 3종으로 변경(① DB생명 백년친구 더블업 암치료보장 10년납 월 30만 · ② 한화생명 밸류플러스 2.0 5년납 월 50만 · ③ KB라이프 딱좋은 0540 건강보험 20년납 월 20만, 당월·전월 실적 있어도 그대로 고정 표시). 4순위 → 본부전략회사(뱃지·문구), 보장성 목록 현대해상 제외 → KB손보 건강리모델링 추가. fitSplitPage 2쪽: 밀집으로도 넘쳐 축소(scale<1)가 필요하면 .strat(본부전략회사) 먼저 display:none 후 재측정 — 들어가면 1·2·3순위만 출력(여유 있는 팀장은 그대로 표시). REF decMain 재생성(고정 3종 + 본부전략회사). __SY_RULES__·OWN·cKeys()·월필터·1쪽 그룹핑·하단 고정 로직 무변경. 버전 3.9.42.\n- v3.9.41: 26.12.24 /dashboard 1페이지 당월 신계약 현황 표 — 같은 주차(1주 1~6·2주 7~13·3주 14~20·4주 21~27·5주 28~31)·보험사·상품명·보종·납기·본인계약/시상인정 여부가 같은 신계약을 1줄로 묶음 표시. 계약일자(같은 날 12.17 / 다른 날 12.17 외)+작게 3주차, 상품명 옆 건수 뱃지, 부제 SKY환산 합계, 금액 열 그룹 합산(합계 행 총 건수·금액 불변). 표시용 묶음만 적용 — 계산 엔진·__SY_RULES__·OWN·cKeys()·API·ADMIN_KEY 무변경. 추가 레이아웃: 2쪽 2차년도 시상 예상 합계(KPI 3칸+월별 시상예정 그래프)를 쪽 맨 아래 고정(margin-top:auto+점선 구분) · PC 보드 오른쪽 열 하단 고정. 전월 실적 참고 그룹핑 · 1쪽 12개월 추이 하단 고정 · 2쪽 하단 .bot 보호(가용 높이 넘치면 상단 .pg-top만 밀집/축소) · 포인트 박스 LPT 균형 배치. 버전 3.9.41.\n- v3.9.40: 26.12.24 /dashboard 에 승인된 A4 세로형 v2 디자인(SKY Blue ASSET) 반영 — 화면은 가로 와이드 2단(1쪽 실적 | 2쪽 소득관리 포인트·2차년도 KPI·월별 시상예정 그래프) + 하단 상세(예상 수수료·시상, 손보 전략사, 유지수수료, 지급월별 시상 합계·3단 상세). 1쪽은 히어로 + 유지율 3종 + 당월 신계약 현황 + 전월 실적 참고 + 최근 12개월 업적 추이(26.01~26.12 · SKY환산 월간 합계 · 청록(틸) 막대, 이달 강조 — 생·손보 실적 분해 제거). 인쇄·PDF 는 A4 세로형 v2 그대로 2장(요약: 1쪽 실적 / 2쪽 포인트·그래프)·전체 4장(요약 2 + 상세 2), 전체발행 1인 2장(34명 68쪽). 로고·하늘색(#0ea5e9/#0284c7)·큰 숫자·노랑 형광펜(mark #fef08a) 디자인 통일, 기존 엔진·__SY_RULES__(2,256)·OWN·cKeys()·v3.9.39 월필터·API·ADMIN_KEY 잠금 무변경. 버전 3.9.40.
 - v3.9.39: 26.12.24 /dashboard 2차년도 시상예정 월 필터 — 기준일(발행일)의 다음 달부터만 표시·합산 (발행 당월·지난 월 지급분 제외). 2026-12-24 기준 27.01~28.02, 34명 합계 404,423,164 → 398,005,864원 (26.11 350,000 + 26.12 6,067,300 = 6,417,300원 제외). 버전 3.9.39.\n- v3.9.38: 26.12.23 /dashboard ③ 누적 중복 제거를 증권번호 기준으로 수정(증권번호가 다르면 복합키가 같아도 중복 제거 안 함 — 이혜정 KB손보 2026-10-28 운전자상해 2건 중 1건 삭제, -646,303원) + 25.09·25.10 성숙분 실지급 불일치를 전단지 원본·실지급 내역으로 교정(메리츠 25.09/25.10 인보험·통합간편·주요담보, KB 25.10 주력보종·담보, 현대해상 25.10 SKY 정률 200%). 버전 3.9.38.\n- v3.9.37: 26.12.22 /dashboard 인쇄 3쪽 하단 잘림 수정 — 요약(1·3쪽)·전체발행(뒷면 3쪽) 인쇄에서 2차년도 시상 예정 그래프 하단 월 표시·범례가 잘리던 문제. 원인: v3.9.34에서 @page 여백 3mm 5mm·PAGE_H 760px로 넓힌 뒤에도 요약 패널 max-height 182mm·전체발행 시트 height 187mm(구 값)이 남아 688px/707px에서 overflow:hidden으로 컷. 두 제한을 203mm로 조정. 버전 3.9.37.
 - v3.9.36: 26.12.22 시책지 본인계약 인정 반영 — 농협생명 26.03 NH올원더플기억안심치매보험 · 26.04 기억안심·핑크케어NH건강보험 · 26.06 NH올원더풀간병안심요양보험·건강플러스NH통합보험 설계사 본인계약 최초 1건 인정(__SY_RULES__.OWN 5항목 추가, 전단지 원본 문구 확인). 34명 2차년도 예정 399,799,347→400,054,971원(김영숙 2026-03-19 본인계약 13회 800% +255,624원). 버전 3.9.36.
@@ -48,7 +49,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.48")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.49")
 
 app.add_middleware(
     CORSMiddleware,
@@ -7716,6 +7717,8 @@ def _dashboard_excel_status_payload() -> Dict[str, Any]:
         "modifiedTime": meta.get("modifiedTime"),
         "syncedAt": meta.get("syncedAt"),
         "size": meta.get("size") or (len(data) if data else None),
+        "history": meta.get("history") or [],
+        "lastDailyUploadAt": meta.get("lastDailyUploadAt"),
     }
 
 
@@ -7844,6 +7847,665 @@ def api_dashboard_excel_download(request: Request):
     headers["Content-Disposition"] = "attachment; filename=\"work_ai_contracts.xlsx\"; filename*=UTF-8''" + quoted
     headers["Content-Length"] = str(len(data))
     return Response(content=data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", headers=headers)
+
+
+# ── v3.9.49: 당일 계약 엑셀 병합 업로드 · Work AI 드라이브 자동 저장 · 수수료·시책 계산기 API ──
+WORK_AI_DRIVE_FOLDER_ID = "1lGanAjlhDMWH7DqWQf1Hw0oYi5NKdMDW"
+
+# 계약 엑셀 열 별칭(대시보드 COL_ALIASES 와 동일 규칙) — 병합용 서버 파서는 이 별칭으로 헤더를 찾는다
+_MERGE_ALIASES: Dict[str, List[str]] = {
+    "team": ["팀장명", "설계사명", "팀장", "담당팀장", "담당설계사"],
+    "company": ["보험사명", "보험사", "원수사", "원수사명", "보험회사", "회사명"],
+    "product": ["상품명", "상품", "상품이름", "종목명", "계약상품명"],
+    "life": ["생/손", "생손", "생·손", "생손구분", "생보손보"],
+    "category": ["보종", "보험종목", "보종명", "종목"],
+    "contractor": ["계약자", "계약자명", "계약자성명"],
+    "insured": ["피보험자", "피보험자명", "피보험자성명"],
+    "beneficiary": ["수익자", "수익자명", "수익자성명"],
+    "premium": ["월보험료", "보험료", "월납보험료", "월보험료(원)"],
+    "sky": ["SKY환산", "SKY 환산", "환산", "SKY환산금액", "SKY환산액", "스카이환산"],
+    "term": ["납입기간", "납기", "납기년수", "납입년수", "납입기간(년)"],
+    "payType": ["지급구분", "지급유형", "지급방법"],
+    "policy": ["증권번호", "계약번호", "증권번호(계약번호)", "보험증권번호"],
+    "date": ["계약일자", "계약일", "청약일자", "청약일", "신계약일", "접수일", "계약일시", "가입일자", "가입일", "일자"],
+    "paidN": ["납입개월", "납입회차", "납입회수", "납입차수", "회차"],
+    "status": ["보험상태", "계약상태", "상태", "유지상태"],
+    "pay": ["납입방법", "납입주기", "납입방식", "납방법"],
+    "note": ["비고", "메모", "참고"],
+}
+_MERGE_REQUIRED = ["team", "company", "premium", "contractor", "date", "policy"]
+
+
+def _merge_norm_key(v: Any) -> str:
+    return re.sub(r"[\s/·•_\-()\[\]\n]", "", str(v or "")).lower()
+
+
+def _merge_canon_map(header_keys: List[str]) -> Dict[str, int]:
+    out: Dict[str, int] = {}
+    for field, aliases in _MERGE_ALIASES.items():
+        for a in aliases:
+            ak = _merge_norm_key(a)
+            if ak in header_keys:
+                out[field] = header_keys.index(ak)
+                break
+    return out
+
+
+def _merge_date_str(v: Any) -> str:
+    if v is None:
+        return ""
+    if hasattr(v, "strftime"):
+        try:
+            return v.strftime("%Y-%m-%d")
+        except Exception:
+            pass
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        try:
+            import datetime as _dt
+            return (_dt.date(1899, 12, 30) + _dt.timedelta(days=float(v))).isoformat()
+        except Exception:
+            return str(v)
+    s = str(v).strip().replace(".", "-").replace("/", "-")
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return s
+
+
+def _merge_num(v: Any) -> float:
+    if v is None:
+        return 0.0
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    try:
+        return float(re.sub(r"[^0-9.\-]", "", str(v)) or 0)
+    except Exception:
+        return 0.0
+
+
+def _dashboard_parse_excel_for_merge(data: bytes) -> Dict[str, Any]:
+    """계약 엑셀(xlsx)에서 헤더·데이터 행을 읽는다 (v3.9.49 병합용 · 서버 openpyxl)."""
+    import io
+    from openpyxl import load_workbook
+
+    wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    try:
+        for ws in wb.worksheets:
+            it = ws.iter_rows(values_only=True)
+            header: Optional[List[str]] = None
+            header_keys: List[str] = []
+            cmap: Dict[str, int] = {}
+            for i, r in enumerate(it):
+                vals = list(r)
+                keys = [_merge_norm_key(x) for x in vals]
+                cm = _merge_canon_map(keys)
+                if all(f in cm for f in _MERGE_REQUIRED):
+                    header = [("" if x is None else str(x).replace("\n", " ").strip()) for x in vals]
+                    header_keys = keys
+                    cmap = cm
+                    break
+                if i > 15:
+                    break
+            if header is None:
+                continue
+            rows: List[List[Any]] = []
+            skipped = 0
+            for r in it:
+                vals = list(r)
+                if not any(v is not None and str(v).strip() != "" for v in vals):
+                    continue
+                co = str(vals[cmap["company"]] or "").strip() if cmap["company"] < len(vals) else ""
+                first = str(vals[0] or "").strip() if vals else ""
+                team = str(vals[cmap["team"]] or "").strip() if cmap["team"] < len(vals) else ""
+                if not co:
+                    skipped += 1
+                    continue
+                if any(x in (first + team) for x in ("합계", "총계", "소계")):
+                    skipped += 1
+                    continue
+                rows.append(vals)
+            if rows:
+                return {"sheetName": (ws.title or "보험계약사항")[:31], "header": header, "headerKeys": header_keys,
+                        "canon": cmap, "rows": rows, "skipped": skipped}
+    finally:
+        try:
+            wb.close()
+        except Exception:
+            pass
+    raise ValueError("required_columns_not_found")
+
+
+def _dashboard_merge_daily(full_bytes: bytes, daily_bytes: bytes) -> Tuple[bytes, Dict[str, Any]]:
+    """기존 전체 계약 엑셀에 당일 계약 엑셀을 중복 제거 후 병합한다 (v3.9.49).
+
+    중복 판정: 증권번호(보험사명+증권번호) 우선 · 증권번호가 없으면 계약일자+팀장명+보험사명+상품명+월보험료.
+    같은 계약이면 당일 파일의 최신 내용으로 갱신하고 새 계약이면 추가한다.
+    """
+    import io
+    from openpyxl import Workbook
+
+    full = _dashboard_parse_excel_for_merge(full_bytes)
+    daily = _dashboard_parse_excel_for_merge(daily_bytes)
+    fkeys = list(full["headerKeys"])
+    fcmap = full["canon"]
+    dcmap = daily["canon"]
+    # 전체 파일 헤더에 없는 당일 파일의 표준 열은 헤더를 추가해 보존한다
+    for field, idx in dcmap.items():
+        dk = daily["headerKeys"][idx]
+        if field not in fcmap and dk and dk not in fkeys:
+            fkeys.append(dk)
+            full["header"].append(daily["header"][idx] if idx < len(daily["header"]) else field)
+            fcmap[field] = len(fkeys) - 1
+
+    def _row_rec(vals: List[Any], keys: List[str], cmap: Dict[str, int]) -> Dict[str, Any]:
+        rec: Dict[str, Any] = {}
+        for i, k in enumerate(keys):
+            if k:
+                rec[k] = vals[i] if i < len(vals) else None
+        return rec
+
+    def _canonical(rec: Dict[str, Any], cmap: Dict[str, int], keys: List[str]) -> Dict[str, Any]:
+        out: Dict[str, Any] = {}
+        for field, idx in cmap.items():
+            out[field] = rec.get(keys[idx]) if idx < len(keys) else None
+        return out
+
+    def _key(c: Dict[str, Any]) -> str:
+        pol = str(c.get("policy") or "").strip()
+        co = str(c.get("company") or "").strip()
+        if pol:
+            return "p|" + co + "|" + pol
+        return "k|" + "|".join([
+            _merge_date_str(c.get("date")), str(c.get("team") or "").strip(), co,
+            str(c.get("product") or "").strip(), str(int(round(_merge_num(c.get("premium"))))),
+        ])
+
+    merged: Dict[str, Dict[str, Any]] = {}
+    order: List[str] = []
+    for vals in full["rows"]:
+        rec = _row_rec(vals, full["headerKeys"], full["canon"])
+        k = _key(_canonical(rec, full["canon"], full["headerKeys"]))
+        if k not in merged:
+            order.append(k)
+        merged[k] = rec
+
+    added = updated = 0
+    for vals in daily["rows"]:
+        drec = _row_rec(vals, daily["headerKeys"], daily["canon"])
+        dcanon = _canonical(drec, daily["canon"], daily["headerKeys"])
+        k = _key(dcanon)
+        # 당일 행 → 전체 파일 헤더 키 도메인으로 변환
+        conv: Dict[str, Any] = {}
+        for field, didx in dcmap.items():
+            if field in fcmap:
+                conv[fkeys[fcmap[field]]] = vals[didx] if didx < len(vals) else None
+        for i, dk in enumerate(daily["headerKeys"]):
+            if dk and dk in fkeys and i < len(vals):
+                conv[dk] = vals[i]
+        if k in merged:
+            base = merged[k]
+            for kk, vv in conv.items():
+                if vv is not None and str(vv).strip() != "":
+                    base[kk] = vv
+            updated += 1
+        else:
+            merged[k] = conv
+            order.append(k)
+            added += 1
+
+    wb = Workbook(write_only=True)
+    ws = wb.create_sheet(title=full["sheetName"] or "보험계약사항")
+    ws.append(full["header"])
+    for k in order:
+        rec = merged[k]
+        ws.append([rec.get(fk) for fk in fkeys])
+    buf = io.BytesIO()
+    wb.save(buf)
+    try:
+        wb.close()
+    except Exception:
+        pass
+    stats = {
+        "received": len(daily["rows"]),
+        "added": added,
+        "updated": updated,
+        "duplicates": updated,
+        "totalRows": len(order),
+        "sheetName": full["sheetName"],
+    }
+    return buf.getvalue(), stats
+
+
+def _work_ai_drive_upload(data: bytes, file_name: str) -> Tuple[bool, Dict[str, Any]]:
+    """병합된 계약 엑셀을 Work AI 드라이브 폴더에 자동 저장한다 (v3.9.49 · 브릿지 doPost).
+
+    POST WORK_AI_DRIVE_BRIDGE_URL?key=<ADMIN_KEY>  JSON {key, action:'upload', fileName, mimeType, base64, folderId}
+    브릿지가 아직 doPost 미지원(HTML/404/405)이면 (False, {error:'bridge_bad_json' 등})을 돌려준다.
+    """
+    bridge = _work_ai_drive_bridge_url()
+    if not bridge:
+        return False, {"ok": False, "error": "bridge_not_configured"}
+    if not ADMIN_KEY:
+        return False, {"ok": False, "error": "admin_key_not_configured"}
+    payload = {
+        "key": ADMIN_KEY,
+        "action": "upload",
+        "fileName": file_name,
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "base64": base64.b64encode(data).decode("ascii"),
+        "folderId": WORK_AI_DRIVE_FOLDER_ID,
+    }
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    sep = "&" if "?" in bridge else "?"
+    url = bridge + sep + "key=" + urllib.parse.quote(ADMIN_KEY, safe="")
+    try:
+        req = urllib.request.Request(url, data=body, method="POST", headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "Accept": "application/json",
+            "User-Agent": "skyblue-dashboard-upload/1.0",
+        })
+        with urllib.request.urlopen(req, timeout=WORK_AI_DRIVE_BRIDGE_TIMEOUT) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        return False, {"ok": False, "error": "bridge_http_%d" % e.code}
+    except Exception as e:
+        ename = type(e).__name__.lower()
+        if "timeout" in ename or "timed out" in str(e).lower():
+            return False, {"ok": False, "error": "bridge_timeout"}
+        return False, {"ok": False, "error": "bridge_unreachable", "detail": str(e)[:200]}
+    txt = raw.decode("utf-8", "ignore")
+    try:
+        j = json.loads(txt)
+    except Exception:
+        return False, {"ok": False, "error": "bridge_bad_json",
+                       "detail": ("html" if "<html" in txt.lower() else "not_json")}
+    if not isinstance(j, dict):
+        return False, {"ok": False, "error": "bridge_bad_json"}
+    if j.get("ok") is not True:
+        return False, {"ok": False, "error": "bridge_rejected", "detail": str(j.get("error") or j.get("message") or "")[:200]}
+    return True, {"ok": True, "fileId": j.get("fileId"), "fileName": j.get("fileName") or file_name, "url": j.get("url")}
+
+
+def _dashboard_record_history(meta: Dict[str, Any], entry: Dict[str, Any]) -> None:
+    hist = list(meta.get("history") or [])
+    hist.insert(0, entry)
+    meta["history"] = hist[:30]
+
+
+def _upload_extract_file(request: Request, body: bytes) -> Tuple[bytes, str, Dict[str, str]]:
+    ctype = request.headers.get("content-type") or ""
+    fields: Dict[str, str] = {}
+    files: Dict[str, Tuple[str, bytes]] = {}
+    fname = ""
+    if "multipart/form-data" in ctype.lower():
+        fields, files = _parse_multipart_form(body, ctype)
+        data = b""
+        for k in ("file", "excel", "upload", "xlsx"):
+            if k in files:
+                fname, data = files[k]
+                break
+        if not data and files:
+            fname, data = next(iter(files.values()))
+    else:
+        data = body
+    return data, fname, fields
+
+
+@app.post("/api/dashboard-excel/upload-daily")
+async def api_dashboard_excel_upload_daily(request: Request):
+    """당일 계약 엑셀을 기존 전체 계약 엑셀에 병합하고 Work AI 드라이브로 자동 저장 시도 (v3.9.49)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    try:
+        body = await request.body()
+    except Exception:
+        body = b""
+    data, fname, fields = _upload_extract_file(request, body)
+    qp = request.query_params
+    if not data:
+        return JSONResponse({"ok": False, "error": "empty_body"}, status_code=400, headers=_dashboard_headers())
+    if len(data) > DASHBOARD_EXCEL_MAX_BYTES:
+        return JSONResponse({"ok": False, "error": "too_large"}, status_code=413, headers=_dashboard_headers())
+    if not (data.startswith(b"PK\x03\x04") or data.startswith(b"\xd0\xcf\x11\xe0")):
+        return JSONResponse({"ok": False, "error": "not_xlsx"}, status_code=400, headers=_dashboard_headers())
+    uploaded_name = (fields.get("fileName") or qp.get("fileName") or fname or "당일계약.xlsx").strip()
+    _dashboard_excel_load_from_disk()
+    full = DASHBOARD_EXCEL_CACHE.get("data")
+    if not full:
+        _dashboard_excel_auto_sync_if_empty()
+        full = DASHBOARD_EXCEL_CACHE.get("data")
+    if not full:
+        return JSONResponse({"ok": False, "error": "no_base_file",
+                             "message": "먼저 전체 계약 엑셀이 등록되어 있어야 당일 파일을 병합할 수 있습니다."},
+                            status_code=409, headers=_dashboard_headers())
+    try:
+        merged_bytes, stats = _dashboard_merge_daily(full, data)
+    except ValueError as e:
+        return JSONResponse({"ok": False, "error": "invalid_excel", "detail": str(e)[:200]},
+                            status_code=400, headers=_dashboard_headers())
+    except Exception as e:
+        return JSONResponse({"ok": False, "error": "merge_failed", "detail": str(e)[:200]},
+                            status_code=500, headers=_dashboard_headers())
+    now = _dashboard_excel_kst_now()
+    prev_meta = dict(DASHBOARD_EXCEL_CACHE.get("meta") or {})
+    base_name = str(prev_meta.get("fileName") or "생.손보계약사항_관리자.xlsx").strip() or "생.손보계약사항_관리자.xlsx"
+    drive_ok, drive_res = _work_ai_drive_upload(merged_bytes, base_name)
+    entry = {
+        "at": now, "kind": "daily", "fileName": uploaded_name,
+        "received": stats["received"], "added": stats["added"], "updated": stats["updated"],
+        "totalRows": stats["totalRows"], "driveSaved": bool(drive_ok),
+        "driveError": None if drive_ok else drive_res.get("error"),
+    }
+    new_meta = dict(prev_meta)
+    new_meta.update({
+        "fileName": base_name, "syncedAt": now, "modifiedTime": now,
+        "size": len(merged_bytes), "lastDailyUploadAt": now,
+    })
+    _dashboard_record_history(new_meta, entry)
+    try:
+        _save_dashboard_excel(merged_bytes, new_meta)
+    except Exception as e:
+        return JSONResponse({"ok": False, "error": "save_failed", "detail": str(e)[:200]},
+                            status_code=500, headers=_dashboard_headers())
+    payload = {
+        "ok": True, "hasFile": True, "merged": True,
+        "received": stats["received"], "added": stats["added"], "updated": stats["updated"],
+        "duplicates": stats["duplicates"], "totalRows": stats["totalRows"],
+        "sheetName": stats["sheetName"], "fileName": base_name, "uploadedName": uploaded_name,
+        "syncedAt": now, "size": len(merged_bytes),
+        "driveSaved": bool(drive_ok), "driveError": None if drive_ok else drive_res.get("error"),
+        "driveDetail": None if drive_ok else drive_res.get("detail"),
+    }
+    return JSONResponse(payload, headers=_dashboard_headers())
+
+
+@app.post("/api/dashboard-excel/upload-full")
+async def api_dashboard_excel_upload_full(request: Request):
+    """전체 계약 엑셀 교체 + Work AI 드라이브 자동 저장 시도 (v3.9.49)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    try:
+        body = await request.body()
+    except Exception:
+        body = b""
+    data, fname, fields = _upload_extract_file(request, body)
+    qp = request.query_params
+    if not data:
+        return JSONResponse({"ok": False, "error": "empty_body"}, status_code=400, headers=_dashboard_headers())
+    if len(data) > DASHBOARD_EXCEL_MAX_BYTES:
+        return JSONResponse({"ok": False, "error": "too_large"}, status_code=413, headers=_dashboard_headers())
+    if not (data.startswith(b"PK\x03\x04") or data.startswith(b"\xd0\xcf\x11\xe0")):
+        return JSONResponse({"ok": False, "error": "not_xlsx"}, status_code=400, headers=_dashboard_headers())
+    fileName = (fields.get("fileName") or qp.get("fileName") or fname or "생.손보계약사항_관리자.xlsx").strip()
+    now = _dashboard_excel_kst_now()
+    try:
+        rows_info = _dashboard_parse_excel_for_merge(data)
+        total_rows = len(rows_info["rows"])
+    except Exception:
+        total_rows = None
+    drive_ok, drive_res = _work_ai_drive_upload(data, fileName)
+    entry = {"at": now, "kind": "full", "fileName": fileName, "received": total_rows or 0,
+             "added": 0, "updated": 0, "totalRows": total_rows or 0,
+             "driveSaved": bool(drive_ok), "driveError": None if drive_ok else drive_res.get("error")}
+    _dashboard_excel_load_from_disk()
+    meta = {
+        "fileName": fileName, "fileId": (fields.get("fileId") or qp.get("fileId") or None),
+        "modifiedTime": (fields.get("modifiedTime") or qp.get("modifiedTime") or now),
+        "syncedAt": now, "size": len(data),
+        "history": list((DASHBOARD_EXCEL_CACHE.get("meta") or {}).get("history") or []),
+    }
+    _dashboard_record_history(meta, entry)
+    try:
+        _save_dashboard_excel(data, meta)
+    except Exception as e:
+        return JSONResponse({"ok": False, "error": "save_failed", "detail": str(e)[:200]},
+                            status_code=500, headers=_dashboard_headers())
+    payload = {"ok": True, "hasFile": True, "replaced": True, "totalRows": total_rows,
+               "fileName": fileName, "syncedAt": now, "size": len(data),
+               "driveSaved": bool(drive_ok), "driveError": None if drive_ok else drive_res.get("error"),
+               "driveDetail": None if drive_ok else drive_res.get("detail")}
+    return JSONResponse(payload, headers=_dashboard_headers())
+
+
+# ── v3.9.49: /dashboard '수수료·시책 계산기' 게시판 API (챗봇과 100% 같은 계산 함수 호출) ──
+_CALC_CATALOG_CACHE: Dict[str, Any] = {"built": False, "data": None}
+
+
+def _calc_life_comp_clean(name: str) -> str:
+    cc = name.replace("생명", "").replace("라이프", "").replace("연금", "").strip().lower()
+    if cc in ("아이엠",):
+        cc = "im"
+    if cc in ("미래에셋",):
+        cc = "미래"
+    return cc
+
+
+def _calc_build_catalog() -> Dict[str, Any]:
+    life_items = list(LIFE_CATALOG.items())
+    life_companies: List[Dict[str, Any]] = []
+    for name, info in ALL_COMPANIES.items():
+        if info.get("category") != "생명보험":
+            continue
+        cc = _calc_life_comp_clean(name)
+        prods: List[Dict[str, Any]] = []
+        for (sheet, prod), grp in life_items:
+            if not _sheet_matches_company(sheet, cc, grp.get("company", "")):
+                continue
+            matrix: Dict[str, Dict[str, Any]] = {}
+            for it in grp.get("items", []):
+                g = str(it.get("gubun") or "기본")
+                t = str(it.get("term") or "-")
+                matrix.setdefault(g, {})[t] = it.get("s_factor")
+            prods.append({
+                "name": prod,
+                "clean": clean_product_display_name(prod),
+                "gubuns": list(matrix.keys()),
+                "terms": list(dict.fromkeys(t for g in matrix.values() for t in g.keys())),
+                "matrix": matrix,
+            })
+        prods.sort(key=lambda x: x["name"])
+        life_companies.append({"name": name, "products": prods})
+
+    months = NONLIFE_WEEKLY_DATA.get("months") or {}
+    latest_ym = max(months.keys()) if months else ""
+    month_obj = months.get(latest_ym) or {}
+    wk_objs = month_obj.get("weeks") or {}
+    cur = nonlife_target_week()
+    week_ids = [w for w in WEEK_LABELS if w in wk_objs]
+    if cur and cur not in week_ids:
+        week_ids.append(cur)
+    weeks: Dict[str, Any] = {}
+    for w in week_ids:
+        wo = wk_objs.get(w) or {}
+        comps: Dict[str, Any] = {}
+        for cname, cv in (wo.get("companies") or {}).items():
+            types = []
+            for key, label in (("주력", "주력보종"), ("일반", "일반 인보험")):
+                inc = cv.get(key)
+                if isinstance(inc, dict) and inc:
+                    types.append({"id": key, "label": label, "name": inc.get("name") or ""})
+            comps[cname] = {"period": cv.get("period") or wo.get("period") or "", "types": types}
+        weeks[w] = {"id": w, "period": wo.get("period") or "", "companies": comps}
+    nonlife = {
+        "currentMonth": NONLIFE_WEEKLY_DATA.get("current_month") or latest_ym,
+        "monthLabel": nonlife_month_label(),
+        "currentWeek": cur,
+        "weekIds": week_ids,
+        "weeks": weeks,
+        "companies": list(NONLIFE_RULES.get("companies") or []),
+    }
+    return {"life": {"companies": life_companies}, "nonlife": nonlife}
+
+
+@app.get("/api/calc/catalog")
+def api_calc_catalog(request: Request):
+    """수수료·시책 계산기 선택 트리 — 생보 상품/구분/납기(조견표) + 손보 회사/주차/구분 (v3.9.49)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    if not _CALC_CATALOG_CACHE.get("built"):
+        _CALC_CATALOG_CACHE["data"] = _calc_build_catalog()
+        _CALC_CATALOG_CACHE["built"] = True
+    data = dict(_CALC_CATALOG_CACHE["data"])
+    data["ok"] = True
+    data["version"] = app.version
+    return JSONResponse(data, headers=_dashboard_headers())
+
+
+def _calc_inc_split(res: Dict[str, Any]) -> Dict[str, Any]:
+    """산출 근거(basis)에서 '익월' 안의 SKY(%) 요율을 읽어 익월 원수사/SKY 시책을 나눈다 (v3.9.49)."""
+    basis = str(res.get("basis_desc") or "")
+    prem = int(res.get("premium") or 0)
+    nm = int(res.get("next_month_inc") or 0)
+    sky_pct = 0.0
+    m = re.search(r"익월[^()]*\(([^)]*)\)", basis)
+    if m:
+        for tok in m.group(1).split("+"):
+            if re.search(r"(?:SKY|스카이)", tok, re.I):
+                nums = re.findall(r"\d+(?:\.\d+)?", tok)
+                if nums:
+                    sky_pct = float(nums[-1])
+                    break
+    if sky_pct <= 0:
+        m2 = re.search(r"익월[^+]{0,60}?(?:SKY|스카이)[^0-9+]{0,24}?(\d+(?:\.\d+)?)\s*%", basis, re.I)
+        if m2:
+            sky_pct = float(m2.group(1))
+    nm_sky = min(int(round(prem * sky_pct / 100.0)), nm) if sky_pct > 0 else 0
+    return {"nextMonthCompany": nm - nm_sky, "nextMonthSky": nm_sky, "nextMonthSkyPct": round(sky_pct, 1)}
+
+
+def _calc_run_engine(kind: str, req: Dict[str, Any], premium: int) -> Dict[str, Any]:
+    """calculate_life / calculate_nonlife 를 그대로 호출한다 (별도 복제 금지 · v3.9.49)."""
+    if kind == "life":
+        comp = str(req.get("company") or "").strip()
+        prod = str(req.get("product") or "").strip()
+        gubun = str(req.get("gubun") or "").strip()
+        term = str(req.get("term") or "").strip()
+        cc = _calc_life_comp_clean(comp)
+        grp = None
+        for (sheet, pname), g in LIFE_CATALOG.items():
+            if pname == prod and _sheet_matches_company(sheet, cc, g.get("company", "")):
+                grp = g
+                break
+        if grp is None:
+            raise ValueError("bad_product")
+        items = grp.get("items", [])
+        all_gubuns = list(dict.fromkeys(str(it.get("gubun") or "기본") for it in items))
+        all_terms = list(dict.fromkeys(str(it.get("term") or "-") for it in items))
+        if gubun and gubun not in all_gubuns:
+            raise ValueError("bad_gubun")
+        if term and term != "-" and term not in all_terms:
+            raise ValueError("bad_term")
+        match = [it for it in items if (not gubun or str(it.get("gubun") or "기본") == gubun) and (not term or str(it.get("term") or "-") == term)]
+        if not term:
+            match = [it for it in items if (not gubun or it.get("gubun") == gubun)]
+        if not match:
+            raise ValueError("invalid_combination")
+        it = match[0]
+        return calculate_life(
+            comp, prod, premium, s_factor=float(it.get("s_factor") or 1000.0), term=term,
+            incentive_type="전략", continuous_mode=str(req.get("continuous_mode") or "none"),
+            contract_type=str(req.get("contract_type") or "개인"), gubun=gubun)
+    else:
+        comp = str(req.get("company") or "").strip()
+        if comp not in (NONLIFE_RULES.get("companies") or []):
+            raise ValueError("bad_company")
+        itype = str(req.get("incentive_type") or "주력")
+        if itype not in ("주력", "일반"):
+            raise ValueError("bad_incentive_type")
+        week = req.get("week") or None
+        if week and week not in WEEK_LABELS:
+            raise ValueError("bad_week")
+        label = "주력보종" if itype == "주력" else "일반 인보험"
+        return calculate_nonlife(comp, label, premium, itype, str(req.get("continuous_mode") or "none"),
+                                 requested_week=week)
+
+
+def _calc_result_payload(kind: str, res: Dict[str, Any]) -> Dict[str, Any]:
+    prem = int(res.get("premium") or 0)
+    sy = int(res.get("sy_inc") or 0)
+    split_13 = int(res.get("split_inc") or 0) - sy
+    inc_split = _calc_inc_split(res)
+    return {
+        "category": res.get("category"), "company": res.get("company"), "productName": res.get("product_name"),
+        "gubun": res.get("gubun") or "", "term": res.get("term") or "", "premium": prem,
+        "sFactor": res.get("s_factor"), "conversionRate": res.get("conversion_rate"), "sGrade": res.get("s_grade"),
+        "fee": {
+            "nextMonth": int(res.get("next_month_comm") or 0), "nextMonthRate": res.get("next_month_comm_rate", 0),
+            "installment": int(res.get("installment_comm") or 0), "installmentRate": res.get("installment_comm_rate", 0),
+            "total": int(res.get("total_comm") or 0),
+        },
+        "incentive": {
+            "nextMonth": int(res.get("next_month_inc") or 0), "nextMonthRate": res.get("next_month_inc_rate", 0),
+            "nextMonthCompany": inc_split["nextMonthCompany"], "nextMonthSky": inc_split["nextMonthSky"],
+            "nextMonthSkyPct": inc_split["nextMonthSkyPct"],
+            "split13": split_13,
+            "split13Rate": round(split_13 / prem * 100.0, 1) if prem else 0,
+            "sy15": sy, "sy15Rate": res.get("sy_inc_rate", 0),
+            "splitTotal": int(res.get("split_inc") or 0), "splitTotalRate": res.get("split_inc_rate", 0),
+            "total": int(res.get("total_inc") or 0), "totalRate": res.get("total_inc_rate", 0),
+        },
+        "totals": {
+            "nextMonth": int(res.get("total_next_month") or 0),
+            "split": int(res.get("total_split") or 0),
+            "grandTotal": int(res.get("grand_total") or 0),
+        },
+        "basis": res.get("basis_desc") or "", "contDesc": res.get("cont_desc") or "",
+        "contBonusRate": res.get("cont_bonus_rate", 0),
+        "monthPending": bool(res.get("month_pending")), "notListed": bool(res.get("not_listed")),
+        "week": res.get("week") or "", "period": res.get("period") or "",
+        "isFallback": bool(res.get("is_fallback")), "targetWeek": res.get("target_week") or "",
+        "flyer": res.get("flyer") or "",
+    }
+
+
+@app.post("/api/calc/run")
+async def api_calc_run(request: Request):
+    """수수료·시책 계산기 — 챗봇과 같은 계산 함수로 즉시 산출 (v3.9.49)."""
+    if not _is_admin_authed(request):
+        return JSONResponse({"ok": False, "error": "unauthorized"}, status_code=401, headers=_dashboard_headers())
+    try:
+        body = await request.body()
+        req = json.loads(body.decode("utf-8") or "{}")
+    except Exception:
+        return JSONResponse({"ok": False, "error": "bad_json"}, status_code=400, headers=_dashboard_headers())
+    if not isinstance(req, dict):
+        return JSONResponse({"ok": False, "error": "bad_json"}, status_code=400, headers=_dashboard_headers())
+    kind = str(req.get("kind") or "life").strip().lower()
+    if kind not in ("life", "nonlife"):
+        return JSONResponse({"ok": False, "error": "bad_kind"}, status_code=400, headers=_dashboard_headers())
+    try:
+        premium = int(round(float(req.get("premium") or 0)))
+    except Exception:
+        premium = 0
+    if premium < 10000 or premium > 10000000:
+        return JSONResponse({"ok": False, "error": "bad_premium"}, status_code=400, headers=_dashboard_headers())
+    if kind == "life":
+        comp = str(req.get("company") or "").strip()
+        if comp not in ALL_COMPANIES or ALL_COMPANIES[comp].get("category") != "생명보험":
+            return JSONResponse({"ok": False, "error": "bad_company"}, status_code=400, headers=_dashboard_headers())
+    else:
+        if str(req.get("company") or "").strip() not in (NONLIFE_RULES.get("companies") or []):
+            return JSONResponse({"ok": False, "error": "bad_company"}, status_code=400, headers=_dashboard_headers())
+    try:
+        res = _calc_run_engine(kind, req, premium)
+    except ValueError as e:
+        return JSONResponse({"ok": False, "error": str(e)}, status_code=400, headers=_dashboard_headers())
+    except Exception as e:
+        return JSONResponse({"ok": False, "error": "calc_failed", "detail": str(e)[:200]},
+                            status_code=500, headers=_dashboard_headers())
+    quick = []
+    for p2 in (100000, 200000, 300000):
+        try:
+            r2 = _calc_run_engine(kind, req, p2)
+            quick.append({"premium": p2, "grandTotal": int(r2.get("grand_total") or 0),
+                          "totalComm": int(r2.get("total_comm") or 0), "totalInc": int(r2.get("total_inc") or 0),
+                          "totalNextMonth": int(r2.get("total_next_month") or 0),
+                          "totalSplit": int(r2.get("total_split") or 0)})
+        except Exception:
+            pass
+    payload = {"ok": True, "kind": kind, "version": app.version, "input": dict(req, premium=premium),
+               "result": _calc_result_payload(kind, res), "quickCompare": quick}
+    return JSONResponse(payload, headers=_dashboard_headers())
 
 
 @app.get("/admin/participants")
