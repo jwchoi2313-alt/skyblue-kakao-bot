@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.60.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.61.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.60'
+SERVER_VERSION = '3.9.61'
 
 
 def _norm(s):
@@ -491,7 +491,7 @@ DEC_MAIN_SPECS = [
 ]
 NONLIFE_CONVERSION = 0.92      # 손보 SKY환산율 (main.NONLIFE_RULES conversion_rate 과 동일)
 
-# ── v3.9.60: 막바지 고정 3종 (1·2순위가 둘 다 없는 팀장 전용 — 순서 고정) ──
+# ── v3.9.60: 막바지 고정 3종 (v3.9.61: 전 팀 공통 3순위 — 순서 고정) ──
 #   정우 님 지시(2026-12-30): "1순위,2순위가 없는 사람들은 1번 DB생명 더블업 30만원, 2번 라이나 어무디플랜(새로담는건강) 10만원,
 #   3번 DB생명 당신곁에 치매간병 10만원 넣어줘."
 #   ①·③은 DEC_MAIN_SPECS 의 같은 항목을 그대로 재사용(검증된 계산식·S환산 동일), ②만 신규 추가.
@@ -538,7 +538,7 @@ def _build_dec_main():
 
 
 def _build_dec_last_day3():
-    """v3.9.60: 1·2순위 없는 팀장 전용 막바지 고정 3종(순서 고정 · decMain 과 같은 스키마)."""
+    """v3.9.61: 전 팀 공통 3순위 막바지 고정 3종(순서 고정 · decMain 과 같은 스키마)."""
     out = []
     for sp in DEC_LAST_DAY_3_SPECS:
         sf = _find_s_factor(*sp['s']) if sp['ls'] == '생보' else None
@@ -597,7 +597,7 @@ def build_dashboard_ref(version=None):
         'skyHealth': sky_health,
         'skyCase': sky_case,
         'decMain': _build_dec_main(),   # v3.9.42: 앞 3개 = 3순위 고정 추천 3종, 나머지 = 본부전략회사 목록(S환산율 포함)
-        'decLastDay3': _build_dec_last_day3(),  # v3.9.60: 1·2순위 없는 팀장 전용 막바지 고정 3종(순서 고정)
+        'decLastDay3': _build_dec_last_day3(),  # v3.9.60: 막바지 고정 3종(v3.9.61: 전 팀 공통 3순위 · 순서 고정)
         # 대시보드 배지 표시용 메타(엔진은 쓰지 않음)
         'meta': {
             'version': version,
