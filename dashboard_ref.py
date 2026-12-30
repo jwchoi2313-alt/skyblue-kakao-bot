@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.59.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.60.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.59'
+SERVER_VERSION = '3.9.60'
 
 
 def _norm(s):
@@ -491,6 +491,24 @@ DEC_MAIN_SPECS = [
 ]
 NONLIFE_CONVERSION = 0.92      # 손보 SKY환산율 (main.NONLIFE_RULES conversion_rate 과 동일)
 
+# ── v3.9.60: 막바지 고정 3종 (1·2순위가 둘 다 없는 팀장 전용 — 순서 고정) ──
+#   정우 님 지시(2026-12-30): "1순위,2순위가 없는 사람들은 1번 DB생명 더블업 30만원, 2번 라이나 어무디플랜(새로담는건강) 10만원,
+#   3번 DB생명 당신곁에 치매간병 10만원 넣어줘."
+#   ①·③은 DEC_MAIN_SPECS 의 같은 항목을 그대로 재사용(검증된 계산식·S환산 동일), ②만 신규 추가.
+DEC_LAST_DAY_3_SPECS = [
+    # ① DB생명 백년친구 더블업 암치료보장보험 10년납 · 월 30만 원 (종신)
+    {'co': 'DB생명', 'ls': '생보', 'grp': '종신', 'label': '더블업 암보장 10년납', 'prem': 300000, 'term': 10,
+     'refProd': '백년친구 더블업 암치료보장보험 1종', 'syCat': '종신', 's': ('DB', '더블업 암치료보장', '1/2종', '10년납')},
+    # ② 라이나생명 어무디플랜(새로담는건강) 20년납 · 월 10만 원 (건강 · 새로담는 (간편)건강보험(클래식) · 해약환급금미지급형Ⅱ · S환산 1102.5‰)
+    {'co': '라이나생명', 'ls': '생보', 'grp': '건강', 'label': '어무디플랜(새로담는건강) 20년납', 'prem': 100000, 'term': 20,
+     'refProd': '새로담는 (간편)건강보험(클래식)', 'syCat': '건강보험',
+     's': ('라이나', '새로담는 (간편)건강보험(클래식)', '해약환급금미지급형Ⅱ', '-')},
+    # ③ DB생명 백년친구 당신곁에 치매간병 20년납 · 월 10만 원 (건강)
+    {'co': 'DB생명', 'ls': '생보', 'grp': '건강', 'label': '당신곁에 치매간병 20년납', 'prem': 100000, 'term': 20,
+     'refProd': '백년친구 당신곁에 치매간병 (주계약기준)', 'syCat': '건강보험',
+     's': ('DB', '당신곁에 치매간병', '해약환급금 미지급형', '20년납')},
+]
+
 
 def _find_s_factor(code, kw, gubun_kw, term_kw):
     """생보 S환산 조견표(LIFE_PRODUCTS)에서 상품·구분·납기에 맞는 s_factor(‰) 조회."""
@@ -512,6 +530,17 @@ def _build_dec_main():
     """4순위 추천 예시 매핑 + 실제 S환산율(sf) — 대시보드 JS 가 REF 룰·SY 룰로 금액을 산출한다."""
     out = []
     for sp in DEC_MAIN_SPECS:
+        sf = _find_s_factor(*sp['s']) if sp['ls'] == '생보' else None
+        out.append({'co': sp['co'], 'ls': sp['ls'], 'grp': sp['grp'], 'label': sp['label'],
+                    'prem': sp['prem'], 'term': sp['term'], 'refProd': sp['refProd'],
+                    'syCat': sp['syCat'], 'sf': sf})
+    return out
+
+
+def _build_dec_last_day3():
+    """v3.9.60: 1·2순위 없는 팀장 전용 막바지 고정 3종(순서 고정 · decMain 과 같은 스키마)."""
+    out = []
+    for sp in DEC_LAST_DAY_3_SPECS:
         sf = _find_s_factor(*sp['s']) if sp['ls'] == '생보' else None
         out.append({'co': sp['co'], 'ls': sp['ls'], 'grp': sp['grp'], 'label': sp['label'],
                     'prem': sp['prem'], 'term': sp['term'], 'refProd': sp['refProd'],
@@ -568,6 +597,7 @@ def build_dashboard_ref(version=None):
         'skyHealth': sky_health,
         'skyCase': sky_case,
         'decMain': _build_dec_main(),   # v3.9.42: 앞 3개 = 3순위 고정 추천 3종, 나머지 = 본부전략회사 목록(S환산율 포함)
+        'decLastDay3': _build_dec_last_day3(),  # v3.9.60: 1·2순위 없는 팀장 전용 막바지 고정 3종(순서 고정)
         # 대시보드 배지 표시용 메타(엔진은 쓰지 않음)
         'meta': {
             'version': version,
