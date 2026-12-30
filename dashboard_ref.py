@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.65'
+SERVER_VERSION = '3.9.66'
 
 
 def _norm(s):
