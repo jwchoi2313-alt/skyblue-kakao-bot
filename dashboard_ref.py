@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.62'
+SERVER_VERSION = '3.9.63'
 
 
 def _norm(s):
@@ -571,7 +571,16 @@ def _build_sisang_basis(version, nonlife_info):
     return ' / '.join(parts)
 
 
-def build_dashboard_ref(version=None):
+def build_dashboard_ref(*args, **kwargs):
+    """주차별 요율은 SY 엔진이 계약일로 따로 계산한다 — 건별 요율표는 종전 기준 주차(흥국 3~4주차·신한 1주차)로 고정."""
+    bot.DEC_WEEK_DAY_PIN.update({'흥국': 14, '신한': 1})
+    try:
+        return _build_dashboard_ref(*args, **kwargs)
+    finally:
+        bot.DEC_WEEK_DAY_PIN.clear()
+
+
+def _build_dashboard_ref(version=None):
     """__REF_DATA__ 12월 기준 JSON dict 반환(서버 내 캐시)."""
     version = version or getattr(bot.app, 'version', None) or SERVER_VERSION
     key = ('ref', version)

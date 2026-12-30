@@ -6,6 +6,7 @@ import urllib.error
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.25: 26.12.21 드라이브 ☆시책/손해보험/4주차 KB손보 12월 4주차 전단지(12.21~27) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(21~27일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 4주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/21~27 인보험 가동·주력보종 규칙 추가, 내장 __REF_DATA__ v3.9.25 재생성(nonlifeRate 4주차 기준 · 나머지 8개 사 0원). 버전 3.9.25. v3.9.24: 26.12.21 /dashboard '이번 달 소득관리 포인트' ④ 미거래 원수사 추천 예시 — 12월 본부 주력상품(종신 30만 원 / 건강·보장성 10만 원 1건 기준)을 각 회사 실제 REF 상품 룰(정확한 S환산율·익월 수수료%[선지급/분급]·원수사 익월시상·SKY 익월시상)과 15차월 SY 시책(2차년도 시책 엔진)에 직접 연결 · 종신주력·건강주력 교차 우선순위 상위 3개 · REF.decMain 신설(dashboard_ref.py) · 선지급/분급 전환 시 익월 재계산
+- v3.9.63: 12월 생보 시책지·손보 1~5주차 시책지 전수 대조 후 오류 수정(상세 DECEMBER_TRANSITION_NOTES.md).
 - v3.9.62: 26.12.30 라이나생명 핵심담보 400% 조건 표시 — 시책지상 새로담는은 '건당 핵심담보 합산보험료 10만↑'일 때만 지급되므로 챗봇 산출근거에 조건 문구 추가(금액 계산은 그대로), /dashboard 3순위 어무디플랜은 15차월 170만 원을 유지하고 '핵심담보 합산 10만↑ 시 +40만' 병기(화면·인쇄·카톡), 브레인케어(건당보험료 10만↑)는 12월 2차년도 규칙에 400% 추가. 버전 3.9.62
 - v3.9.61: 26.12.30 /dashboard 소득관리 포인트 3순위 막바지 고정 3종(REF decLastDay3) 전 35명 공통 적용 — 정우 님 지시('강숙경, 강태숙 3순위에 KB라이프와 미래에셋이 있는데 라이나랑 DB생명으로 바꾸라니까')에 따라 lastDay3 = (DEC_LAST_DAY3.length >= 3) 로 1·2순위 유무와 무관하게 전원 3순위 = ① DB생명 더블업 암보장 10년납 30만(종신) ② 라이나생명 어무디플랜(새로담는건강) 20년납 10만(건강) ③ DB생명 당신곁에 치매간병 20년납 10만(건강) · 라벨 '남은 기간 막바지 추천' · '고정 3종 · 계약 1건 기준'(1·2순위 없음 문구 제거) · 카톡 TOP3 pickTop3 는 DOM 3순위 ex 줄을 sy-off 여부와 무관하게 읽어 빈자리를 이 3종으로 채움. showEx = showAll || (!P1.length && !P2.length)(1·2순위 없는 팀은 체크 없이 바로 노출 유지, 1·2순위 있는 28명은 체크·인쇄 여백 시 노출 유지). + 카톡보내기 상단 우측 칸 '익월·2차년 총확보' = 앞으로 1년 동안 받을 총 금액(익월 예상 m.e20 + 향후 1년 2차년도 시상예정 sy12m[pm ∈ ymAdd(meta.ym,1)~ymAdd(meta.ym,12)] + 당월 계약 분급수수료 mp.maint), 보조줄 '익월 … · 1년시상 … · 분급 …' (왼쪽 칸 '이번달 적립 (분급+시책)' 그대로). 계산 엔진·__SY_RULES__·유지율·본인계약·게시판·stats 무변경. 버전 3.9.61.\n- v3.9.60: 26.12.30 /dashboard 소득관리 포인트 — 1·2순위가 둘 다 없는 팀장 전용 막바지 고정 3종(REF decLastDay3 · 순서 고정): ① DB생명 더블업 암보장 10년납 30만(종신) ② 라이나생명 어무디플랜(새로담는건강) 20년납 10만(새로담는 (간편)건강보험(클래식) · S환산 1102.5‰) ③ DB생명 당신곁에 치매간병 20년납 10만(건강). !P1.length && !P2.length 이면 syCoachAll 체크와 무관하게 3순위에 고정 3종 바로 표시(라벨 '남은 기간 막바지 추천' · '1·2순위 없음 · 고정 3종'), 1·2순위가 하나라도 있으면 기존 decMainBalanced3() 유지. + 당월 신계약 현황 표(contractsHtml)를 묶음 대표(최초) 계약일자 오름차순으로 정렬(같은 날짜 기존 순서 유지 · 합계·금액·그룹핑 로직 무변경). 계산 엔진·__SY_RULES__·유지율·본인계약·게시판 무변경. 버전 3.9.60.\n- v3.9.59: 26.12.29 드라이브 ☆시책/손해보험/5주차 현대해상·흥국화재·메리츠화재 12월 5주차 전단지(12.28~31) 반영 — 현대해상: 인보험 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·2차년도 170%(월납P 10만↑), 13회차 유지 인보험 가동 100%(28~31일, 10만↑10만·20만↑20만·30만↑30만·50만↑50만) → 주력·일반 동일 630%(익월360+13회차270), 10만원 미만 100%. 4주차 주력보종 200%는 종료. 하이클래스(10~12월 연속 최대 100%/누계 100만↑ 70만)는 연속 조건 별도. 흥국화재: 기본 인보험 100%(익월), 13회차 유지 인보험 시상 100%(28~31일) → 주력·일반 동일 200%(익월100+13회차100), 10만원 미만 100%. 4분기 윈터 Festival(10~12월 연속 최대 300%)은 연속 조건 별도 · 3주차 전략담보 추가 100%는 5주차 시상안에 없음(종료). 메리츠화재: 12월 정규 인보험 100%·재물&단체 100%·펫퍼민트 300%(익월), SKY 자체시상 260%·2차년도 170%(12.1~31, 월납P 10만↑), 13회차 인보험 100%(28~31일, 10만↑10만~50만↑50만) → 주력·일반 동일 630%(익월360+13회차270), 10만원 미만 100%. 4주차 주요상품(통합·간편·어린이·운전자) 100%는 5주차 시상안에 없음(종료). 메리츠클럽 플러스(MC PLUS+, 10~12월 연속 최대 300%)는 연속 조건 별도. 12월 5주차는 7개 사(KB손보·한화손보·DB손보·롯데손보·현대해상·흥국화재·메리츠화재) 반영, 나머지 2개 사(농협손보·하나손보)는 5주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ 현대해상·흥국화재·메리츠화재 12/28~31 인보험 가동(시상) 100% 규칙 3개 추가, 내장 __REF_DATA__ v3.9.59 재생성(nonlifeRate 5주차 기준 · 7개 사 100, 농협손보·하나손보 0원). 버전 3.9.59.\n- v3.9.58: 26.12.29 한화생명 밸류플러스보장보험 2.0 판매중지(12.28) 반영 — /dashboard REF decMain(DEC_MAIN_SPECS)에서 '한화생명 밸류플러스 2.0 5년납'(월 50만) 제거(11종 → 10종). 3순위 추천(종신 1 + 건강 2)은 decMainBalanced3()로 그대로 [DB생명 더블업 암보장 10년납 30만 → KB라이프 딱좋은 0540 20년납 10만 → 미래에셋 M-케어 건강보험 20년납 10만]. 한화생명 종신 실적 회사 카드의 '종신 추가 추천'은 같은 회사 종신 후보가 없어져 decMain 종신 1순위(DB생명 더블업 암보장 10년납)로 자동 대체. 기존 체결 계약 계산(엔진·__SY_RULES__·조견표·시책·유지율·본인계약·게시판) 무변경. 버전 3.9.58.
 - v3.9.57: 26.12.29 /dashboard 소득관리 포인트 3순위 추천·카톡카드 TOP 3 균형 배치 — 정우 님 지시('기민정 팀장의 경우 종신만 3개가 추천되는데 종신은 가장 큰거 더블업 30만원 하나만 넣어줘. 더할게없다고 종신만 추천할순 없고 난이도가 쉬운 건강도 도전해야지. 골고루 해줘.')에 따라 3순위 exList를 decMainBalanced3()로 교체 — ① 종신(grp==='종신') exCalc 최고 1종 DB생명 더블업 암보장 10년납 30만(익월 2,208,744+15차월 2,450,000=4,658,744) ②③ 건강(grp!=='종신', prem 100000) 중 1번 회사(DB생명)와 겹치지 않는 exCalc 상위 2종 KB라이프 딱좋은 0540 20년납 10만(2,440,300)·미래에셋 M-케어 건강보험 20년납 10만(2,023,900) → 종신 1 + 건강 2 라벨 '종신 1 · 건강 2 추천' (종신 추가 추천 3종·본부 전략상품 추천 3종·고정 3종의 종신 2~3개 편중 제거, 1·2순위 회사라도 3순위 카드에서 빼지 않는 기존 원칙 유지). 카톡카드 TOP 3 pickTop3: ex 빈자리 보충 시 이미 picks에 종신 ex가 있으면 건강(grp!=='종신') 우선 선택 — data-grp 속성을 3순위 카드 줄·회사 카드 '종신 추가 추천/다음 추천' 줄에 부여하고 collectCoach·candidateOf로 전달. 1순위 회사 카드 안의 종신 추가 추천(한화생명 밸류플러스 등)·다음 추천은 그대로 유지. 손보 3주차↑ 정책·상품명 접두어 정리·건강 10만 원 기준·계산 엔진·SYEngine·__SY_RULES__·유지율·본인계약·게시판 무변경. 버전 3.9.57.\n- v3.9.56: 26.12.29 /dashboard 소득관리 포인트 건강보험 추천 기준 금액 10만 원 통일 — 정우 님 지시('건강보험을 추천하면 10만원 기준으로 해줘. 20~30만원씩은 힘들고 10만원 구간이 좋아')에 따라 REF decMain의 KB라이프 딱좋은 0540 20년납 prem 200000(20만) → 100000(10만). 건강 grp 추천 6종 중 20만 원 항목은 이 1건뿐(나머지 흥국생명 오튼튼·미래에셋 M-케어·DB생명 치매간병·한화손보 치매간병·KB손보 건강리모델링은 이미 10만, 종신 3종 DB생명 더블업 30만·한화생명 밸류플러스 2.0 50만·푸본현대·신한·라이나 30만은 그대로). 3순위 고정 추천 ③·건강 구간 완료 팀의 '다음 추천'·exCalc 익월/15차월이 10만 기준으로 자동 재계산(딱좋은 건강 구간 10만↑ 180만·익월 원수사 300%+수수료). 계산 엔진·SYEngine.compute·__SY_RULES__·유지율·본인계약·게시판 무변경. 버전 3.9.56.\n- v3.9.55: 26.12.29 드라이브 ☆시책/손해보험/5주차 DB손보·롯데손보 12월 5주차 전단지(12.28~31) 반영 — DB손보: 인보험 100%·반려견/반려묘 200%(12.1~31, 익월), SKY 월간평가 260%·2차년도 170%(익월, 월납P 10만↑), 13회차 유지 — 주간가동시상 100%(12.28~31, 5만↑5만·10만↑10만·20만↑20만·30만↑30만·50만↑50만) + 플래티넘FC 특별시상 100%[26.3Q 그린 플래티넘 포함](12.1~31, 10만↑10만~150만↑150만) → 주력·일반 동일 730%(익월360+13회차370), 10만원 미만 100%. 4주차의 주력상품시상 100%(12.21~27)는 5주차 전단지에 없음(종료). 롯데손보: 익월기본 100%·SKY 월간평가 260%·2차년도 170%(12.1~31, 월납P 10만↑), 월브릿지시상[10~12월 연속가동] 최대 400%(각 월 15만↑ 180만·30만↑ 360만·45만↑ 540만·90만↑ 1,080만) → 주력·일반 동일 530%(익월360+13회차170), 10만원 미만 100%. 5주차 주간가동시상 없음 · 4주차의 12월 3~4주 연속가동 현금시상 400%는 12.27 종료. 12월 5주차는 KB손보·한화손보·DB손보·롯데손보 4개 사 반영, 나머지 5개 사(메리츠·현대해상·흥국화재·농협손보·하나손보)는 5주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ DB손보 12/28~31 주간가동 규칙 추가, 내장 __REF_DATA__ v3.9.55 재생성(nonlifeRate 5주차 기준 · KB·한화·DB·롯데 100, 나머지 5개 사 0원). 버전 3.9.55.\n- v3.9.54: 26.12.29 /dashboard 소득관리 포인트 개편 — ① 생보 종신·건강 보종군 분리: 종신(단기납·정기·경영인 포함)만 판 회사에는 건강 전용 규칙(예: 한화생명 통합보험 13회 구간·연속가동·이글스 멤버십)을 제외하고 종신 규칙 또는 종신 추가 추천(같은 회사 decMain 종신 주력상품, 없으면 종신 1순위 — exCalc 익월+15차월 실측)을, 건강을 판 회사는 건강 부족분 먼저 보이고 구간을 넘겼거나 남은 건강 구간이 없으면 종신 30만·본부 전략상품 중 exCalc 최고 수당을 다음 추천으로, 둘 다 있으면 [종신]/[건강] 라벨·종신 먼저 정렬, 전월만 있는 2순위도 전월 보종군으로 동일 방어. 3순위 추천은 종신 실적 팀이면 종신 전략상품 상위(DB생명 더블업 → 라이나생명 THE채우는종신 → 한화생명 밸류플러스), 건강 구간 완료 팀이면 전체 전략상품 상위(KB라이프 딱좋은 0540 → DB생명 → 라이나생명), 그 외는 기존 고정 3종. ② 손보 3주차↑(today 주차 ≥3) 추천 정책: SKY 월간평가 5개 사(DB손보·KB손보·메리츠화재·현대해상·롯데손보)는 월간 인보험 10만 미달 시 월간 SKY 10만 부족분 우선 + 이번 주 10만 미달분 유지, 그 외 손보사는 이번 주 10만 미달분만 유지 — 달성 완료(done) 줄만 남기고 추가 '더 하면' 추천줄·카톡 TOP3 후보·2순위 손보는 제외(생보 추천이 올라오게). ③ 상품명 표시 정리 헬퍼 window.cleanProductDisplayName(co, name) — 선두의 무배당·(무)와 회사 브랜드 접두어(동양생명 우리WON하는, DB생명 백년친구, 한화손보 한화, 메리츠화재 메리츠, 교보생명 교보, 신한라이프 신한, KB라이프·KB손보 KB, 라이나생명 라이나, 현대해상, 미래에셋) 제거 — 적용: #syCoach·A4 1·2쪽(전월 실적·당월 신계약·3순위 보조줄)·카톡 모바일 카드(이번 달 신계약 요약·TOP3 보조줄). 원본 데이터·매칭 키·계산 엔진(Engine·SYEngine.compute items)·__SY_RULES__·유지율·본인계약·게시판 무변경. + A4 인쇄 fitSplitPage 축소 루프가 경계값에서 z 동일 계산으로 무한 반복(브라우저 정지)하던 버그 방지(최소 0.002 감소·30회 가드). 버전 3.9.54.\n- v3.9.53: 26.12.29 드라이브 ☆시책/손해보험/5주차 한화손보 12월 5주차 시상안(12/28~31) 반영 — 익월 150%(기본 100%+전략상품 추가 50%, 전략상품: 무해지 여성보험·한아름종합·자녀보험·0540종합·고당지플러스 / 기본형·무해지 한화 3N5·더경증간편·311), 13회차 유지 (2차년도) 인보험 주차시상 100%(12/28~31, 10만↑10만·20만↑20만·30만↑30만·50만↑50만) → 주력(전략상품) 250%(익월150+13회차100)·일반 200%(익월100+13회차100), 10만원 미만 150%. 4주차의 주력상품 합산 시상 100%는 5주차 시상안에 없음(종료). 한화 멤버십(10~12월 연속, 20만↑60만~100만↑300만) 100%는 연속 조건 별도(단건 제외). 12월 5주차는 KB손보·한화손보 2개 사 반영, 나머지 7개 사(메리츠·DB손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 5주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ 한화손보 12/28~31 인보험 주차시상 규칙 추가, 내장 __REF_DATA__ v3.9.53 재생성(nonlifeRate 5주차 기준 · KB·한화 100, 나머지 7개 사 0원). 버전 3.9.53.\n- v3.9.52: 26.12.28 드라이브 ☆시책/손해보험/5주차 KB손보 12월 5주차 전단지(12.28~31) 반영 — 인보험 기본 100%+인보험 추가 20%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%(28~31일, 10만↑10만·20만↑20만·30만↑30만·50만↑50만) → 10만↑ 650%(익월380+13회차270), 10만원 미만 120%. 5주차는 주력보종 시상 없음(주력·일반 동일 650%). KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 5주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 5주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/28~31 인보험 가동 규칙 추가, 내장 __REF_DATA__ v3.9.52 재생성(nonlifeRate 5주차 기준 · 나머지 8개 사 0원). 버전 3.9.52.\n- v3.9.51: 26.12.28 /dashboard — ① 호칭 규칙(총괄이사=김진미·박지연, 지점장=안의경·이혜정·박현주, 그 외 팀장)을 공통 헬퍼 `window.getTeamTitle(name)`로 통일해 소득면담리포트 헤더·팀장 선택·자료발행·인쇄 1~4쪽·전체발행·전체 요약·카톡 모바일 카드·본부계약관리(FP별·일일 보고 캔버스)에 일괄 적용 ② 우측 상단 게시판 스위처를 화면 고정(position:fixed top-right)·다크 네이비 배경·큰 글씨(15px·패딩 확대)로 강조, 활성 탭 스카이블루, 인쇄 시 숨김 유지, 상단 겹침 방지 여백 ③ 본부계약관리 — 본인가족계약 261228.xlsx 257건(본인 89·가족 168)을 `standalone_chatbot/family_overrides_seed.json`(git tracked) 시드 + `GET/POST /api/family-overrides`(ADMIN_KEY/세션 보호, 런타임 /tmp 저장)로 초기 반영, 이름 추론보다 명시 체크 우선 ④ 3단계 업로드→체크→일일 보고 플로우(① 일일 계약 엑셀 업로드 ② 신규 계약 일반/본인/가족 3단 세그먼트 체크 모달 자동 표시 ③ 체크 저장 → 일일 보고 A4 캔버스 즉시 생성) + FP별·계약 변동·본인·가족 체크 탭 언제든 수정 ⑤ Work AI 드라이브 자동복구 방어 — fileName에 본인가족·가족계약·본인·가족이 들어간 파일은 전체 계약 엑셀을 절대 덮어쓰지 않고 무시+경고(`family_file_ignored`), 브릿지 호출에 `exclude=family` 추가, 전체 업로드 API도 본인가족 파일명 차단 ⑥ 카톡 모바일 카드 — TOP3 섹션 헤더 우측 'N개 다 하면 +…만 원' 합산 배지(카드 금액과 같은 0.1만 단위로 합산, 2개 이하면 'N개', 0개면 생략) · 푸터 '상세 내역과 궁금하신 내용은 본부장에게 문의해 주세요 · {날짜} 기준 예상치' · KPI 2칸 계산 로직 유지. 버전 3.9.51.\n- v3.9.50: 26.12.28 /dashboard 카톡보내기 모바일 카드(1080×1790) 상단 KPI 카드 우측 빈칸에 '이번 달 신계약 요약' 추가 — 좌 '이번달 확보소득 (익월 예상)' 옆에 세로 연회색 구분선과 함께 보험사+대표 상품명으로 비슷한 계약끼리 묶어 'N건 · XX.X만' 표시(계약일자 제외) · 본인계약은 작은 '본인' 배지 · 최대 4줄(넘치면 월납 큰 순 상위 3개 + '그 외 M건 (XX만)') · 0건이면 '이번 달 신계약 없음' · KPI 2칸·TOP3·한 줄 코멘트·미리보기 모달·v3.9.49 게시판 3종·계산 엔진·__SY_RULES__·인쇄 레이아웃 무변경. 추가(비서 의견): TOP 3 각 카드 우측에 (익월+15차월) 합산 총 추가금액을 크게(48px) + 아래 작은 줄 '익월 XX만 · 15차월 YY만'(15차월 0원이면 익월 금액 그대로) · 배지 알약은 보험사명 옆으로 이동 · 설명줄은 필요한 행동만 · 하단 한 줄 코멘트 배너 검정 → 스카이블루 그라데이션(#0369A1→#0284C7) + 흰 글씨 + #FEF08A 타이틀 배지. 버전 3.9.50.\n- v3.9.49: 26.12.28 /dashboard 우측 게시판 스위처(소득면담리포트 | 본부계약관리 | 수수료·시책 계산기) + 본인가족계약 관리판 ver2 통합(공유 엑셀 자동 반영) + 당일 계약 엑셀 업로드 시 기존 전체 계약 엑셀에 증권번호 기준 중복 제거 병합 → 소득면담리포트·본부계약관리 동시 갱신 + Work AI 드라이브 폴더 자동 저장(브릿지 doPost) · `POST /api/dashboard-excel/upload-daily`·`POST /api/dashboard-excel/upload-full` 신설(ADMIN_KEY/세션 인증) · `GET /api/calc/catalog`·`POST /api/calc/run` 신설 — 챗봇과 같은 `calculate_life`/`calculate_nonlife`/`get_life_incentive` 함수를 그대로 호출해 생보·손보 선택 → 회사 → 상품 → 구분 → 납기 → 월납 보험료 입력 즉시 수수료·시책 산출(익월/분급 수수료, 익월·13회차·15회차 시책, 총 수령 예상, basis, cont_desc, 환산액). 계산 엔진·시책 데이터·기존 소득면담리포트 계산 로직 무변경. 버전 3.9.49.
@@ -51,7 +52,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.62")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.63")
 
 app.add_middleware(
     CORSMiddleware,
@@ -2486,10 +2487,35 @@ def shinhan_dec_split_tier(premium: int) -> Tuple[int, str]:
     if premium <= 0:
         return 0, "구간 미달"
     amount, label = 0, "7만 미만"
-    for need, pay, lbl in SH_DEC_SPLIT_TIERS:
+    for need, pay, lbl in shinhan_dec_week()[2]:
         if premium >= need:
             amount, label = pay, lbl
     return amount, label
+
+
+SH_DEC_WEEKS = [
+    (6, "1주차(12/1~6)", SH_DEC_SPLIT_TIERS),
+    (13, "2주차(12/7~13)", [(70000, 560000, "7만↑"), (150000, 1200000, "15만↑"), (250000, 2000000, "25만↑"),
+                           (400000, 4000000, "40만↑"), (600000, 6000000, "60만↑")]),
+    (20, "3주차(12/14~20)", [(70000, 560000, "7만↑"), (150000, 1200000, "15만↑"), (250000, 2000000, "25만↑"),
+                            (400000, 4000000, "40만↑"), (600000, 6000000, "60만↑")]),
+    (31, "4주차(12/21~31)", [(70000, 420000, "7만↑"), (150000, 900000, "15만↑"), (250000, 1500000, "25만↑"),
+                            (400000, 3200000, "40만↑"), (600000, 4800000, "60만↑")]),
+]
+
+
+# 대시보드 REF(건별 요율 1벌)는 날짜가 없으므로 dashboard_ref가 기준일을 고정한다. 챗봇은 비워 둔다(오늘 날짜).
+DEC_WEEK_DAY_PIN: Dict[str, int] = {}
+
+
+def shinhan_dec_week(now: Optional[datetime.datetime] = None) -> Tuple[int, str, list]:
+    """오늘(KST)이 속한 신한 12월 주차 — (일자, 라벨, 구간표). 2~4주차는 대시보드 __SY_RULES__와 같은 표."""
+    now = now or _hw_dec_now()
+    day = DEC_WEEK_DAY_PIN.get('신한') or (now.day if (now.year == 2026 and now.month == 12) else 31)
+    for last, label, table in SH_DEC_WEEKS:
+        if day <= last:
+            return day, label, table
+    return day, SH_DEC_WEEKS[-1][1], SH_DEC_WEEKS[-1][2]
 
 
 def _shinhan_dec_tier(table: list, premium: int) -> int:
@@ -2509,6 +2535,20 @@ def _shinhan_dec_tier(table: list, premium: int) -> int:
 # 시책지 13회차 '전략6종 특별시상' 대상: 오튼튼 / 3.10.5.5 / 3.10.5 / 3.8.5.5 / 3.6.5.1 / 치매담은Plus
 HK_DEC_STRAT_KEYS = ('오튼튼', '3.10.5', '3.8.5.5', '3.6.5.1', '치매담은plus')
 HK_DEC_WEEK_LABEL = '3~4주차가동'
+HK_DEC_WEEK12_TIERS = [(100000, 500000), (200000, 1000000), (300000, 1500000),
+                       (500000, 3000000), (700000, 4200000), (1000000, 7000000)]
+
+
+def hk_dec_week(now: Optional[datetime.datetime] = None) -> Tuple[list, str]:
+    """흥국 12월 가동시상 — 1~13일 / 14~27일 / 28일 이후 없음(시책지 기간 밖)."""
+    now = now or _hw_dec_now()
+    if DEC_WEEK_DAY_PIN.get('흥국'):
+        now = datetime.datetime(2026, 12, DEC_WEEK_DAY_PIN['흥국'])
+    if now.year == 2026 and now.month == 12 and now.day <= 13:
+        return HK_DEC_WEEK12_TIERS, '1~2주차가동'
+    if now.year == 2026 and now.month == 12 and now.day <= 27:
+        return HK_DEC_WEEK_TIERS, HK_DEC_WEEK_LABEL
+    return [], '주차가동(12/27 종료)'
 # 12.14~27 전단지: 10만↑30만 / 20만↑60만 / 30만↑90만 / 50만↑200만 / 70만↑280만 / 100만↑500만 (최대 500%)
 HK_DEC_WEEK_TIERS = [(100000, 300000), (200000, 600000), (300000, 900000),
                      (500000, 2000000), (700000, 2800000), (1000000, 5000000)]
@@ -2619,7 +2659,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         base_next = 4.0 * std_mult
         sky_next, sky_health_desc = get_sky_health_bonus(comp_name, product_name, premium)
 
-        week_amount = int(round(_dec_tier_amount(HK_DEC_WEEK_TIERS, premium) * std_mult))
+        week_tiers, week_label = hk_dec_week()
+        week_amount = int(round(_dec_tier_amount(week_tiers, premium) * std_mult))
         strat_amount = int(round(_dec_tier_amount(HK_DEC_STRAT_TIERS, premium) * std_mult)) if is_strat else 0
 
         # 3~4주차: 11~12월 연속가동 표 없음(1~2주차 종료) → c1 0원, 연속시상은 핑크멤버스만
@@ -2649,7 +2690,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             applied_desc = ("[11~12월 연속가동은 1~2주차(12.13) 종료 — 3~4주차 미적용, "
                             "3~4주차 연속시상은 핑크멤버스뿐]")
 
-        split_parts = [f"{HK_DEC_WEEK_LABEL} {int(round(week_rate*100))}%"]
+        split_parts = [f"{week_label} {int(round(week_rate*100))}%"]
         if strat_rate > 0:
             split_parts.append(f"전략6종특별 {int(round(strat_rate*100))}%")
         split_rate = week_rate + strat_rate + applied_cont_rate
@@ -2784,7 +2825,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 return _hw(4.5, 0.5, "익월 450% + 13회차 50% (밸류플러스2.0 5년납 500%)")
             if '10년' in term:
                 if is_ganpyeon:
-                    return _hw(4.0, 0.0, "익월 400% (밸류플러스2.0 10년납 간편 — 각주 '13회 50% 제외')")
+                    return _hw(3.5, 0.5, "익월 350% + 13회차 50% (밸류플러스2.0 10년납 간편 — 각주 '13회 50% 제외')")
                 return _hw(3.5, 1.0, "익월 350% + 13회차 100% (밸류플러스2.0 10년납 450%)")
             if is_ganpyeon:
                 # 시책지 각주는 10년납 간편(13회 50% 제외)·5년납 간편(익월400+13회100)만 달리 적고
@@ -2985,13 +3026,13 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             week_split_rate = (week_bonus / premium) if (premium > 0 and week_bonus > 0) else 0.0
 
             # 연속 가동 팬클럽 시상 (2차년·13회차): 대상 건강보험
-            #   11~12월 연속 — 11월 5만↑→12월 10만↑ 50만 / 11월 10만↑→12월 20만↑ 100만 /
+            #   11~12월 연속(12월 금액 기준) — 11월 5만↑→12월 10만↑ 50만 / 11월 10만↑→12월 20만↑ 100만 · 합산 20·40·60만↑
             #                    11월 20만↑→12월 30만↑ 150만
             #   (10~11월 연속 표는 같은 보상에 11월 기준이 5·10·20만으로 더 높아, 11~12월이 항상 이상)
             fan_amount = 0
-            if premium >= 200000: fan_amount = 1500000
-            elif premium >= 100000: fan_amount = 1000000
-            elif premium >= 50000: fan_amount = 500000
+            if premium >= 300000: fan_amount = 1500000
+            elif premium >= 200000: fan_amount = 1000000
+            elif premium >= 100000: fan_amount = 500000
             fan_amount = int(fan_amount * _std)
             fan_rate = (fan_amount / premium) if premium > 0 else 0.0
             applied_fan = fan_rate if (continuous_mode and continuous_mode != "none") else 0.0
@@ -3001,7 +3042,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if high_bonus > 0:
                 basis_parts.append(f"건강구간 {high_bonus//10000}만(13회)")
             if week_bonus > 0:
-                basis_parts.append(f"주차별가동 {week_bonus//10000}만(1회·최대40만, 13회)")
+                basis_parts.append(f"주차별가동 {week_bonus//10000}만(1회·최대60만, 13회)")
             if applied_fan > 0:
                 basis_parts.append(f"연속팬클럽 {fan_amount//10000}만(11~12월연속, 13회)")
             if sky_desc:
@@ -3093,14 +3134,17 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         if term_years <= 10 and not is_renew and _half_target:
             next_m = 1.25
 
-        tier_amount, tier_label = shinhan_dec_split_tier(premium)
+        sh_day, sh_week, _sh_table = shinhan_dec_week()
+        # 10년납 이하 비갱신(통합건강ONE·라이트원 고당지)은 업적 50% 인정 → 구간 판정도 절반
+        sh_perf = premium // 2 if (term_years <= 10 and not is_renew and _half_target) else premium
+        tier_amount, tier_label = shinhan_dec_split_tier(sh_perf)
         base_rate = (tier_amount / premium) if premium > 0 else 0.0
         opt_amount = 0
         opt_parts = []
         c_mode = (continuous_mode or "").lower()
         if c_mode and c_mode != "none" and premium > 0:
-            c_amount = _shinhan_dec_tier(SH_DEC_CONT_TIERS, premium)
-            f_amount = _shinhan_dec_tier(SH_DEC_FOCUS_TIERS, premium)
+            c_amount = _shinhan_dec_tier(SH_DEC_CONT_TIERS, sh_perf) if sh_day <= 13 else 0
+            f_amount = _shinhan_dec_tier(SH_DEC_FOCUS_TIERS, sh_perf) if sh_day <= 6 else 0
             if c_amount:
                 opt_amount += c_amount
                 opt_parts.append(f"연속가동 {c_amount // 10000}만")
@@ -3108,7 +3152,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 opt_amount += f_amount
                 opt_parts.append(f"집중연속가동 {f_amount // 10000}만")
         opt_rate = (opt_amount / premium) if premium > 0 else 0.0
-        basis = (f"익월 {int(next_m*100)}% · 13회차 1주차 건강시상 {tier_amount // 10000}만 원({tier_label}, 12/1~6)")
+        basis = (f"익월 {int(next_m*100)}% · 13회차 {sh_week} 건강시상 {tier_amount // 10000}만 원({tier_label})")
         if opt_parts:
             basis += f" + 연속포함 합산[{', '.join(opt_parts)}]"
         return {
@@ -3117,8 +3161,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             "total": next_m + base_rate + opt_rate,
             "basis": basis,
             "cont_bonus": opt_rate,
-            "cont_desc": "연속가동(12/1~13)·집중연속가동(12/1~6) 합산 / "
-                         "연말프로모션 12/14~31 최대 335만·여행포인트 최대 150만P는 별도",
+            "cont_desc": "연속가동(~12/13)·집중연속가동(~12/6)은 기간 내에만 합산 / "
+                         "연말프로모션(12/1~13 7만↑ 달성자, 12/14~31) 최대 335만·여행포인트 최대 150만P는 별도",
         }
 
     # 6. 라이나생명 (12월 프로모션 — 새로담는건강·브레인케어·치아/치매·종신, v3.9.5)
@@ -3305,7 +3349,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 4.0, "split": 0.0, "total": 4.0, "basis": "익월 400% (넥스트레벨업 연금 보증형 — 12월 시책지 익월 400%)", "cont_bonus": 0.0, "cont_desc": ""}
 
         # 딱좋은 건강보험 상품군 (5.10.5, 3.10.5, 3.N.5, 딱좋은 0540, 골든라이프 간병 등)
-        elif any(k in prod_low for k in ['딱좋은', '3.n.5', '5.10.5', '3.10.5', '0540', '골든라이프', '치매', '간병', '건강']):
+        elif '행복한약속' not in prod_low and any(k in prod_low for k in ['딱좋은', '3.n.5', '5.10.5', '3.10.5', '0540', '골든라이프', '건강']):
             next_m = 3.0
             
             # 13회차 구간 시상금 (보험료 합산)
@@ -3353,6 +3397,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                 basis = f"익월 300%({int(premium*next_m):,}원) + 13회차 구간 {gugan_amt//10000}만({gugan_p}%) + 갱신형 {renew_amt//10000}만({renew_p}%) + 전략담보 {strat_amt//10000}만({strat_p}%) = 총 {int(tot_rate*100)}% (갱신형 기준)"
             else:
                 basis = f"익월 300%({int(premium*next_m):,}원) + 13회차 구간 {gugan_amt//10000}만({gugan_p}%) + 전략담보 {strat_amt//10000}만({strat_p}%) = 총 {int(tot_rate*100)}% (비갱신형: 갱신형 시상 제외)"
+            basis += " [※전략담보는 특약보험료 비율 30%↑ 또는 3만원↑일 때만]"
                 
             return {
                 "next_month": next_m,
@@ -3568,7 +3613,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 3.0, "split": 6.0, "total": 9.0, "basis": "익월 300% + 13회차 600% (정기보험 스마트픽 900% · 전납기)", "cont_bonus": 0.0, "cont_desc": ""}
         if '마이픽' in prod:
             if '10년' in term or '15년' in term:
-                return {"next_month": 3.0, "split": 3.0, "total": 6.0, "basis": "익월 300% + 13회차 300% (건강보험 마이픽 10·15년납 — 지급율 상이, 공문 확인)", "cont_bonus": 0.0, "cont_desc": ""}
+                return {"next_month": 0.0, "split": 0.0, "total": 0.0, "basis": "건강보험 마이픽 10·15년납은 시책지에 요율 미표기(지급률 상이, 공문 확인) — 확인 전 시상 0원", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 3.1, "split": 6.0, "total": 9.1, "basis": "익월 310% + 13회차 600% (건강보험 마이픽 20·30년납 910%)", "cont_bonus": 0.0, "cont_desc": ""}
         if '원픽' in prod and '연금' not in prod:
             is_corp = (contract_type == "법인")
@@ -3766,6 +3811,8 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return {"next_month": 3.5, "split": 4.0, "total": 7.5, "basis": "익월 350% + 13회차 400% (핑크케어NH건강 10년납이상 750%)", "cont_bonus": 0.0, "cont_desc": ""}
         # 치료비안심해2NH건강 (갱신 450% · 비갱신 1,130% = 익월380+13회750)
         if '치료비안심' in prod:
+            if '10년미만' in (term or ''):
+                return no_life_incentive(comp_name, product_name)
             if is_renew:
                 return {"next_month": 3.0, "split": 1.5, "total": 4.5, "basis": "익월 300% + 13회차 150% (치료비안심해2 갱신형 450%)", "cont_bonus": 0.0, "cont_desc": ""}
             return {"next_month": 3.8, "split": 7.5, "total": 11.3, "basis": "익월 380% + 13회차 750% (치료비안심해2 비갱신형 1,130%)", "cont_bonus": 0.0, "cont_desc": ""}
@@ -3869,12 +3916,25 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
                     "basis": "12월 하나 시책지에 THE연결된 종신 15·20년납 시상 없음 (단기납 5·7·10년만 표기) — 원수사 확인",
                     "cont_bonus": 0.0, "cont_desc": ""}
         if '라이트' in prod or '누리는' in prod:
-            return {"next_month": 5.0, "split": 21.0, "total": 26.0,
-                    "basis": "건강 전상품 익월 500% + 13회차 최대 2,100%"
-                             "(판매활성화 1,200% + 릴레이 500% + 연속가동 400%) = 최대 2,600% "
-                             "· 릴레이는 특약 조건(암업셀링·혈전용해·정기특약 2천만) 충족 시, "
-                             "연속가동은 11월 5만↑ 가동 시",
-                    "cont_bonus": 0.0, "cont_desc": ""}
+            _m = re.search(r'(\d+)\s*년', term or '')
+            half = ('표준' in (gubun or '')) or (_m and int(_m.group(1)) <= 10 and '갱신' not in (gubun or '') + prod)
+            perf = premium // 2 if half else premium
+            sales = _dec_tier_amount([(100000, 1200000), (200000, 2400000), (300000, 3600000),
+                                      (500000, 6000000), (700000, 8400000)], perf)
+            cont = _dec_tier_amount([(100000, 400000), (200000, 800000), (300000, 1200000),
+                                     (500000, 2000000), (700000, 2800000)], perf)
+            sp = (sales / premium) if premium > 0 else 0.0
+            cr = (cont / premium) if premium > 0 else 0.0
+            use_cont = (continuous_mode or "none").lower() != "none"
+            sp_all = sp + (cr if use_cont else 0.0)
+            basis = f"익월 500% + 13회차 판매활성화 {sales // 10000}만({int(round(sp * 100))}%)"
+            if use_cont:
+                basis += f" + 연속가동 {cont // 10000}만(11월 5만↑ 가동 시)"
+            if half:
+                basis += " · 표준형·10년납 이하 업적 50% 인정"
+            return {"next_month": 5.0, "split": sp_all, "total": 5.0 + sp_all, "basis": basis,
+                    "cont_bonus": cr,
+                    "cont_desc": f"11월 5만↑ 가동 시 연속가동 +{cont // 10000}만 · 릴레이 챌린지는 11·12월 각 10만↑ + 합산 25만↑ + 특약 조건 충족 시 별도"}
         return {"next_month": 0.0, "split": 0.0, "total": 0.0,
                 "basis": "12월 하나생명 시책지 미수록 상품 (시상 미적용 — 원수사 확인)",
                 "cont_bonus": 0.0, "cont_desc": "", "not_listed": True}
@@ -4102,6 +4162,42 @@ def calculate_company_for_compare(comp: str, premium: int, utterance: str, conti
         return calculate_life(comp, p_name, premium, s_factor=s_factor, term=term, gubun=gubun or "", continuous_mode=continuous_mode)
 
 
+# 2026-12 손보 시책지의 정액 구간시상 — 요율 1개로는 표현이 안 되는 것만
+LOTTE_DEC_STRAT = {"1주차": [(500000, 3000000), (300000, 1500000), (200000, 800000), (100000, 300000)],
+                   "2주차": [(500000, 2500000), (300000, 1200000), (200000, 600000), (100000, 200000)],
+                   "3주차": [(500000, 2000000), (300000, 900000), (200000, 400000), (100000, 100000)]}
+LOTTE_DEC_DRIVER = {"1주차": [(200000, 800000), (100000, 350000), (50000, 150000)],
+                    "2주차": [(200000, 600000), (100000, 250000), (50000, 100000)],
+                    "3주차": [(200000, 400000), (100000, 150000), (50000, 50000)]}
+
+
+def nonlife_dec_fixed_awards(comp, week, product_name, premium, incentive_type, inc_dict, split_rate, basis):
+    """(13회차 시상 배수, 산출근거)를 정액 구간표 기준으로 보정한다."""
+    if premium <= 0:
+        return split_rate, basis
+    if comp == "롯데손보" and week in LOTTE_DEC_STRAT:
+        is_drv = "운전자" in product_name
+        table = LOTTE_DEC_DRIVER[week] if is_drv else (LOTTE_DEC_STRAT[week] if incentive_type == "주력" else [])
+        amt = next((a for th, a in table if premium >= th), 0)
+        sky2 = inc_dict.get("install_sky_2nd", 0.0) if premium >= 100000 else 0.0
+        label = "운전자 주차시상" if is_drv else "전략상품 기본"
+        parts = ([f"{label} {amt // 10000}만원"] if amt else []) + (["2차년도 170%"] if sky2 else [])
+        note = " · 얼리버드(11월 3주~12월 2주 합산 40만↑)는 합산 조건이라 제외" if week in ("1주차", "2주차") else ""
+        nm = inc_dict.get("next_month_base", 1.0) + inc_dict.get("next_month_sky", 0.0)
+        return amt / premium + sky2, f"익월 {round(nm * 100)}% + 13회차 " + (" + ".join(parts) or "해당 없음") + note
+    if comp == "하나손보" and week == "1주차" and premium >= 50000:
+        split_rate += 150000 / premium - inc_dict.get("install_main_bonus", 0.0)
+        basis += " · [조기가동은 5만↑ 정액 15만원]"
+    if comp == "DB손보" and 50000 <= premium < 100000:
+        run = 100000 if week == "1주차" else 50000
+        main_amt = 50000 if (incentive_type == "주력" and week != "5주차") else 0
+        split_rate += (run + main_amt) / premium
+        basis += f" · 5만↑ 구간: 주간가동 {run // 10000}만원" + (f" + 주력상품 {main_amt // 10000}만원" if main_amt else "")
+    if comp == "DB손보" and inc_dict.get("install_sky_add"):
+        basis += " · ※플래티넘FC 특별 100%는 플래티넘FC 대상자만(비대상이면 제외)"
+    return split_rate, basis
+
+
 def calculate_nonlife(
     company: str,
     product_name: str,
@@ -4209,6 +4305,10 @@ def calculate_nonlife(
         cont_bonus_rate = inc_dict.get('cont_bonus_rate', 0.0)
         cont_desc = inc_dict.get('cont_desc', '')
     
+    if not month_pending and NONLIFE_WEEKLY_DATA.get("current_month") == "2026-12":
+        split_inc_rate, basis_desc = nonlife_dec_fixed_awards(
+            comp_matched, comp_week, product_name, premium, incentive_type, inc_dict, split_inc_rate, basis_desc)
+
     include_cont = (continuous_mode != "none" and continuous_mode != "")
     if include_cont and cont_bonus_rate > 0:
         split_inc_rate += cont_bonus_rate
@@ -6156,18 +6256,19 @@ def _hint_life_tier(cr: Dict[str, Any], group, cur_item):
         mult = 0.5 if (('표준' in gubun) or ('표준' in prod)) else 1.0
         is_strat = any(k in prod for k in HK_DEC_STRAT_KEYS)
         next_need = None
-        for need, _pay in HK_DEC_WEEK_TIERS:
+        week_tiers, _wl = hk_dec_week()
+        for need, _pay in week_tiers:
             if need > prem:
                 next_need = need
                 break
         if next_need is None:
             return None
         def _tot13(p):
-            w = _dec_tier_amount(HK_DEC_WEEK_TIERS, p)
+            w = _dec_tier_amount(week_tiers, p)
             s = _dec_tier_amount(HK_DEC_STRAT_TIERS, p) if is_strat else 0
             return int(round((w + s) * mult))
         cur_need = 0
-        for need, _pay in HK_DEC_WEEK_TIERS:
+        for need, _pay in week_tiers:
             if prem >= need:
                 cur_need = need
         cur_txt = f"{cur_need // 10000}만↑ {_hint_won(_tot13(prem))}" if cur_need else "구간 미달"
