@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.61.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.62.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.61'
+SERVER_VERSION = '3.9.62'
 
 
 def _norm(s):
@@ -502,7 +502,9 @@ DEC_LAST_DAY_3_SPECS = [
     # ② 라이나생명 어무디플랜(새로담는건강) 20년납 · 월 10만 원 (건강 · 새로담는 (간편)건강보험(클래식) · 해약환급금미지급형Ⅱ · S환산 1102.5‰)
     {'co': '라이나생명', 'ls': '생보', 'grp': '건강', 'label': '어무디플랜(새로담는건강) 20년납', 'prem': 100000, 'term': 20,
      'refProd': '새로담는 (간편)건강보험(클래식)', 'syCat': '건강보험',
-     's': ('라이나', '새로담는 (간편)건강보험(클래식)', '해약환급금미지급형Ⅱ', '-')},
+     's': ('라이나', '새로담는 (간편)건강보험(클래식)', '해약환급금미지급형Ⅱ', '-'),
+     # v3.9.62: 시책지 '핵심담보(건당) Max 400%' — 핵심담보 합산보험료 10만↑일 때만 지급이라 금액에 합산하지 않고 조건으로 병기
+     'cond': {'n': '핵심담보 합산 10만↑ 시', 'y15': 400000}},
     # ③ DB생명 백년친구 당신곁에 치매간병 20년납 · 월 10만 원 (건강)
     {'co': 'DB생명', 'ls': '생보', 'grp': '건강', 'label': '당신곁에 치매간병 20년납', 'prem': 100000, 'term': 20,
      'refProd': '백년친구 당신곁에 치매간병 (주계약기준)', 'syCat': '건강보험',
@@ -545,6 +547,8 @@ def _build_dec_last_day3():
         out.append({'co': sp['co'], 'ls': sp['ls'], 'grp': sp['grp'], 'label': sp['label'],
                     'prem': sp['prem'], 'term': sp['term'], 'refProd': sp['refProd'],
                     'syCat': sp['syCat'], 'sf': sf})
+        if sp.get('cond'):
+            out[-1]['cond'] = dict(sp['cond'])
     return out
 
 
