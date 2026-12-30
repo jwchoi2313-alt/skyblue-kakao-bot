@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.62.
+"""소득면담 대시보드(__REF_DATA__) 12월 기준 생성기 — v3.9.65.
 
 챗봇(main.py)의 12월 생보 시책 로직(get_life_incentive)을 생보 조견표
 master_life_products.json 878행에 직접 평가하고, 12월 SKY 영업지원안
@@ -49,7 +49,7 @@ STYLE_WORDS = {
 }
 
 _CACHE = {}
-SERVER_VERSION = '3.9.64'
+SERVER_VERSION = '3.9.65'
 
 
 def _norm(s):
@@ -385,6 +385,34 @@ def _build_rules(base):
                                                 (r['basis'] or '')[:180], None, None, inc, excl]
             rules.append(row)
             napgi.append(r['nap'])
+
+    # ── v3.9.65 신한라이프 12월 건강보험(원(ONE) 계열) 키워드·예외 보정 ──
+    #   실제 계약 엑셀 상품명 '신한(간편가입)통합건강보험원(ONE)…' 이 조견표 명칭
+    #   ('통합건강보장보험원(ONE)'·'통합건강보험 원(ONE) 갱신형')과 달라 '확인 필요'로 빠지고,
+    #   '라이트원/슈퍼원/케어받는암' 공통 키워드 규칙이 '라이트원 고당지알파' 10년납(50% 인정 125%)까지
+    #   250% 로 잡던 문제를 시책지 각주(원(ONE)·라이트원 고당지알파 10년납 이하 비갱신 50% 인정) 기준으로 바로잡는다.
+    for rr in rules:
+        if rr[1] != '신한':
+            continue
+        kws = [x for x in rr[3:11] if x]
+        nk = [_norm(x) for x in kws]
+        first = nk[0] if nk else ''
+        if '(3.10.5고당지알파)' in kws and '고당지알파' not in nk and any(x is None for x in rr[3:11]):
+            rr[3:11] = ([x for x in kws] + ['고당지알파'] + [None] * 8)[:8]   # 괄호 없는 키워드(실제 상품명은 '…3.10.5고당지알파…')
+        has_generic = any(x in ('슈퍼원', '라이트원', '케어받는암') for x in nk)
+        if has_generic:
+            rr[22] = ['고당']   # 라이트원 고당지알파는 공통 키워드 규칙에서 빼고 고당지알파 규칙(125%/250%)이 받는다
+        is_gabshin = first in ('통합건강보험원(one)갱신형', '통합건강보험원갱신형')
+        is_one = ('통합건강보장보험원' in nk) or is_gabshin
+        if not is_one:
+            continue
+        # ① 원(ONE) 실제 계약 상품명 키워드 추가 (원(ONE) 규칙에만 — 슈퍼원·라이트원 공통 키워드 규칙에는 넣지 않는다)
+        if '통합건강보험원' not in nk and any(x is None for x in rr[3:11]):
+            rr[3:11] = ([x for x in kws] + ['통합건강보험원'] + [None] * 8)[:8]
+        if is_gabshin and has_generic:
+            rr[21] = ['갱신']   # 원(ONE) 갱신형 규칙은 갱신형 상품만 (비갱신 10년납 125% 규칙이 뒤에 따로 있다)
+        if abs((rr[12] or 0) - 125.0) < 0.01 and '통합건강보장보험원' in nk:
+            rr[22] = ['갱신']   # 10년납 125% 규칙(비갱신 50% 인정)은 갱신형 제외
     return rules, napgi
 
 

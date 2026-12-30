@@ -6,6 +6,7 @@ import urllib.error
 스카이블루에셋 카카오톡 챗봇 스킬 서버 (단일 파일 독립 실행형)
 - 생보사 17개 사 638개 상품 S환산 조견표 완벽 탑재
 - 생보사/손보사 12월 공식 수수료 및 시책 엔진 (v3.9.25: 26.12.21 드라이브 ☆시책/손해보험/4주차 KB손보 12월 4주차 전단지(12.21~27) 반영 — 인보험 기본 100%·펫보험 300%(1~31일, 익월), SKY 월간평가 260%·자체운영 2차년도 170%(익월, 월납P 10만↑), 13회차 유지 인보험 가동 100%·주력보종(간편+종합+자녀+운전자) 100%(21~27일) → 주력 730%(익월360+13회차370)·일반 630%(익월360+13회차270), 10만원 미만은 기본 100%만, KB 멤버스(10~12월 연속, 20만↑60만~150만↑450만) 100%는 연속 조건 별도(단건 제외). 12월 4주차는 KB손보 1개 사 반영, 나머지 8개 사(메리츠·DB손보·한화손보·현대해상·롯데손보·흥국화재·농협손보·하나손보)는 4주차 시책지 대기중 · 시상 0원. /dashboard __SY_RULES__ KB손보 12/21~27 인보험 가동·주력보종 규칙 추가, 내장 __REF_DATA__ v3.9.25 재생성(nonlifeRate 4주차 기준 · 나머지 8개 사 0원). 버전 3.9.25. v3.9.24: 26.12.21 /dashboard '이번 달 소득관리 포인트' ④ 미거래 원수사 추천 예시 — 12월 본부 주력상품(종신 30만 원 / 건강·보장성 10만 원 1건 기준)을 각 회사 실제 REF 상품 룰(정확한 S환산율·익월 수수료%[선지급/분급]·원수사 익월시상·SKY 익월시상)과 15차월 SY 시책(2차년도 시책 엔진)에 직접 연결 · 종신주력·건강주력 교차 우선순위 상위 3개 · REF.decMain 신설(dashboard_ref.py) · 선지급/분급 전환 시 익월 재계산
+- v3.9.65: 26.12.30 신한라이프 건강보험 12월 프로모션 원본(신한라이프 건강 12월.jpg) 반영 — 위너(대상: 원(ONE)(갱신형 포함)·슈퍼원·라이트원·라이트원 고당지알파·케어받는암보험, 10년납 이하 비갱신 원(ONE)·라이트원 고당지알파는 보험료 50% 인정/특약별) · 익월 250% · 13회차 유지 업적 1~4주차(1주차 70/150/250/480/720만, 2·3주차 56/120/200/400/600만 + 추가 14/30/50/80/120만(2주차=1주차 7만↑·3주차=1·2주차 중 7만↑), 4주차 42/90/150/320/480만) · 11~12월 연속가동 42/66/96만 · 집중연속가동 24/40/60만 · 12월 연말 프로모션 42/88/128/235/335만(12/1~13 7만↑) · 신한 멤버십(10~12월 3개월 연속 또는 11~12월 2개월 달성 1회, 30/60/90/120/150만 모두투어 여행POINT). /dashboard __SY_RULES__ 신한 건강 12월 규칙 11~12월 연속·집중연속을 2026-12로 이동(12월 확보 15차월 반영), 멤버십 조건 11·12월 2개월(3개월 연속 포함)로 수정, 원본 대상 외 one더우먼·one더케어 키워드 제거, REF 신한 원(ONE) 실제 상품명(통합건강보험원) 키워드·고당·갱신 예외 보정. 버전 3.9.65.
 - v3.9.64: DB손보 플래티넘FC 대상 조건·하나손보 더블시상(전월·당월) 조건 지점 확인 반영.
 - v3.9.63: 12월 생보 시책지·손보 1~5주차 시책지 전수 대조 후 오류 수정(상세 DECEMBER_TRANSITION_NOTES.md).
 - v3.9.62: 26.12.30 라이나생명 핵심담보 400% 조건 표시 — 시책지상 새로담는은 '건당 핵심담보 합산보험료 10만↑'일 때만 지급되므로 챗봇 산출근거에 조건 문구 추가(금액 계산은 그대로), /dashboard 3순위 어무디플랜은 15차월 170만 원을 유지하고 '핵심담보 합산 10만↑ 시 +40만' 병기(화면·인쇄·카톡), 브레인케어(건당보험료 10만↑)는 12월 2차년도 규칙에 400% 추가. 버전 3.9.62
@@ -53,7 +54,7 @@ except ImportError:  # 구형 단위테스트의 fastapi mock 호환
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.64")
+app = FastAPI(title="스카이블루에셋 정산 챗봇", version="3.9.65")
 
 app.add_middleware(
     CORSMiddleware,
@@ -963,7 +964,7 @@ ALL_COMPANIES = {
         "aliases": ["신한라이프", "신한생명", "신한"],
         "default_prod": "신한통합건강 원",
         "default_term": "20년납",
-        "flyer": "신한라이프_12월.png",
+        "flyer": "신한라이프_건강_12월.jpg",
         "recommendations": ["신한통합건강 원 20만", "신한통합건강 원 20만 연속포함", "모아더드림종신 20만"]
     },
     "KB라이프": {
@@ -2469,22 +2470,30 @@ def hw_dec_tier_amount(table: list, premium: int) -> int:
     return table[idx] if idx is not None else 0
 
 
-# ── 2026년 12월 신한라이프 1주차 건강시상 (flyers/신한라이프_12월.png) ──
-#   구간시상(12/1~6) · 연속가동(12/1~13, 7만↑ 요건) · 집중연속가동(12/1~6, 5만↑ 요건)
-#   연말 프로모션(12/14~31 구간별) · 여행포인트(10~12월 3개월 연속 가동자, P 지급)
+# ── 2026년 12월 신한라이프 건강보험 프로모션 (flyers/신한라이프_건강_12월.jpg, v3.9.65) ──
+#   대상: 원(ONE)(갱신형 포함) · 슈퍼원 · 라이트원 · 라이트원 고당지알파 · 케어받는암보험
+#   ※ 통합건강보험 원(ONE)·라이트원 고당지알파의 10년납 이하(비갱신)은 보험료의 50% 인정(특약별 적용)
+#   익월 250% · 13회차 유지 업적 프로모션(1~4주차, 2·3주차는 추가시상 조건부)
+#   · 11~12월 집중연속가동(최대 200%) · 11~12월 연속가동(최대 300%) · 12월 연말 프로모션(최대 500%)
+#   · 신한 멤버십 제도 혜택(최대 300%, 모두투어 여행POINT)
 SH_DEC_SPLIT_TIERS = [(70000, 700000, "7만↑"), (150000, 1500000, "15만↑"),
                       (250000, 2500000, "25만↑"), (400000, 4800000, "40만↑"),
                       (600000, 7200000, "60만↑")]
-SH_DEC_CONT_TIERS = [(70000, 420000), (150000, 660000), (250000, 960000)]
-SH_DEC_FOCUS_TIERS = [(70000, 240000), (150000, 400000), (250000, 600000)]
+SH_DEC_WEEK2_BASE = [(70000, 560000, "7만↑"), (150000, 1200000, "15만↑"), (250000, 2000000, "25만↑"),
+                     (400000, 4000000, "40만↑"), (600000, 6000000, "60만↑")]
+SH_DEC_WEEK2_ADD = [(70000, 140000), (150000, 300000), (250000, 500000), (400000, 800000), (600000, 1200000)]
+SH_DEC_WEEK4_BASE = [(70000, 420000, "7만↑"), (150000, 900000, "15만↑"), (250000, 1500000, "25만↑"),
+                     (400000, 3200000, "40만↑"), (600000, 4800000, "60만↑")]
+SH_DEC_CONT_TIERS = [(70000, 420000), (150000, 660000), (250000, 960000)]     # 11/16~30 7·15·25만↑ + 12/1~13 7만↑
+SH_DEC_FOCUS_TIERS = [(70000, 240000), (150000, 400000), (250000, 600000)]    # 11/23~30 7·15·25만↑ + 12/1~6 5만↑
 SH_DEC_YEAREND_TIERS = [(70000, 420000), (150000, 880000), (250000, 1280000),
-                        (400000, 2350000), (600000, 3350000)]
+                        (400000, 2350000), (600000, 3350000)]                  # 12/1~13 7만↑ + 12/14~31
 SH_DEC_TRAVEL_POINT_TIERS = [(100000, 300000), (200000, 600000), (300000, 900000),
-                             (400000, 1200000), (500000, 1500000)]
+                             (400000, 1200000), (500000, 1500000)]            # 신한 멤버십(모두투어 여행POINT)
 
 
 def shinhan_dec_split_tier(premium: int) -> Tuple[int, str]:
-    """신한 12월 1주차 구간시상(12/1~6) — (금액, 구간 라벨)."""
+    """신한 12월 주차별 13회차 구간시상 — (금액, 구간 라벨). 2·3주차는 기본 56/120/200/400/600만(추가 별도)."""
     if premium <= 0:
         return 0, "구간 미달"
     amount, label = 0, "7만 미만"
@@ -2494,14 +2503,12 @@ def shinhan_dec_split_tier(premium: int) -> Tuple[int, str]:
     return amount, label
 
 
+# 주차별 13회차 유지 업적 프로모션 표 — (마지막 날, 라벨, 기본표, 추가표, 추가조건)
 SH_DEC_WEEKS = [
-    (6, "1주차(12/1~6)", SH_DEC_SPLIT_TIERS),
-    (13, "2주차(12/7~13)", [(70000, 560000, "7만↑"), (150000, 1200000, "15만↑"), (250000, 2000000, "25만↑"),
-                           (400000, 4000000, "40만↑"), (600000, 6000000, "60만↑")]),
-    (20, "3주차(12/14~20)", [(70000, 560000, "7만↑"), (150000, 1200000, "15만↑"), (250000, 2000000, "25만↑"),
-                            (400000, 4000000, "40만↑"), (600000, 6000000, "60만↑")]),
-    (31, "4주차(12/21~31)", [(70000, 420000, "7만↑"), (150000, 900000, "15만↑"), (250000, 1500000, "25만↑"),
-                            (400000, 3200000, "40만↑"), (600000, 4800000, "60만↑")]),
+    (6, "1주차(12/1~6)", SH_DEC_SPLIT_TIERS, None, ""),
+    (13, "2주차(12/7~13)", SH_DEC_WEEK2_BASE, SH_DEC_WEEK2_ADD, "1주차 7만↑ 달성 시"),
+    (20, "3주차(12/14~20)", SH_DEC_WEEK2_BASE, SH_DEC_WEEK2_ADD, "1주차 또는 2주차 7만↑ 달성 시"),
+    (31, "4주차(12/21~31)", SH_DEC_WEEK4_BASE, None, ""),
 ]
 
 
@@ -2509,14 +2516,14 @@ SH_DEC_WEEKS = [
 DEC_WEEK_DAY_PIN: Dict[str, int] = {}
 
 
-def shinhan_dec_week(now: Optional[datetime.datetime] = None) -> Tuple[int, str, list]:
-    """오늘(KST)이 속한 신한 12월 주차 — (일자, 라벨, 구간표). 2~4주차는 대시보드 __SY_RULES__와 같은 표."""
+def shinhan_dec_week(now: Optional[datetime.datetime] = None) -> Tuple[int, str, list, Optional[list], str]:
+    """오늘(KST)이 속한 신한 12월 주차 — (일자, 라벨, 기본표, 추가표, 추가조건). 대시보드 __SY_RULES__와 같은 표."""
     now = now or _hw_dec_now()
     day = DEC_WEEK_DAY_PIN.get('신한') or (now.day if (now.year == 2026 and now.month == 12) else 31)
-    for last, label, table in SH_DEC_WEEKS:
+    for last, label, table, add_table, add_cond in SH_DEC_WEEKS:
         if day <= last:
-            return day, label, table
-    return day, SH_DEC_WEEKS[-1][1], SH_DEC_WEEKS[-1][2]
+            return day, label, table, add_table, add_cond
+    return (day,) + SH_DEC_WEEKS[-1][1:]
 
 
 def _shinhan_dec_tier(table: list, premium: int) -> int:
@@ -3063,7 +3070,7 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             return no_life_incentive(comp_name, product_name)
 
     # 5. 신한라이프 (12월 시책지 2종 — v3.9.3)
-    #   ① flyers/신한라이프_12월.png : 12월 1주차 건강시상
+    #   ① flyers/신한라이프_건강_12월.jpg : 12월 건강보험 프로모션(1~4주차·연속·집중연속·연말·멤버십, v3.9.65)
     #      (구간시상 12/1~6 · 연속가동 12/1~13 · 집중연속가동 12/1~6 · 연말 프로모션 12/14~31 · 여행포인트)
     #   ② flyers/신한라이프_종신_12월.jpg : GA소식지 상품별 익월 요율
     #      (건강 익월 250% · 종신 400~500% · 정기 200% · 연금 200% · 변액연금 50~100%/일시납 1.7%)
@@ -3135,11 +3142,16 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
         if term_years <= 10 and not is_renew and _half_target:
             next_m = 1.25
 
-        sh_day, sh_week, _sh_table = shinhan_dec_week()
+        sh_day, sh_week, _sh_table, sh_add_table, sh_add_cond = shinhan_dec_week()
         # 10년납 이하 비갱신(통합건강ONE·라이트원 고당지)은 업적 50% 인정 → 구간 판정도 절반
-        sh_perf = premium // 2 if (term_years <= 10 and not is_renew and _half_target) else premium
+        _half_applied = (term_years <= 10 and not is_renew and _half_target)
+        sh_perf = premium // 2 if _half_applied else premium
         tier_amount, tier_label = shinhan_dec_split_tier(sh_perf)
         base_rate = (tier_amount / premium) if premium > 0 else 0.0
+        # 2·3주차 추가시상(1주차 또는 1·2주차 7만↑ 달성 시) · 12월 연말 프로모션(12/1~13 7만↑ → 12/14~31 계약)
+        add_amount = _shinhan_dec_tier(sh_add_table, sh_perf) if sh_add_table else 0
+        year_amount = _shinhan_dec_tier(SH_DEC_YEAREND_TIERS, sh_perf) if sh_day >= 14 else 0
+        member_point = _shinhan_dec_tier(SH_DEC_TRAVEL_POINT_TIERS, sh_perf)   # 신한 멤버십(모두투어 여행POINT)
         opt_amount = 0
         opt_parts = []
         c_mode = (continuous_mode or "").lower()
@@ -3152,18 +3164,39 @@ def get_life_incentive(comp_name: str, product_name: str, term: str = "", premiu
             if f_amount:
                 opt_amount += f_amount
                 opt_parts.append(f"집중연속가동 {f_amount // 10000}만")
+            if add_amount:
+                opt_amount += add_amount
+                opt_parts.append(f"{sh_week[:3]} 추가 {add_amount // 10000}만")
+            if year_amount:
+                opt_amount += year_amount
+                opt_parts.append(f"연말프로모션 {year_amount // 10000}만")
         opt_rate = (opt_amount / premium) if premium > 0 else 0.0
         basis = (f"익월 {int(next_m*100)}% · 13회차 {sh_week} 건강시상 {tier_amount // 10000}만 원({tier_label})")
+        if _half_applied:
+            basis += " · 10년납 이하 비갱신 50% 인정"
         if opt_parts:
             basis += f" + 연속포함 합산[{', '.join(opt_parts)}]"
+        else:
+            if add_amount:
+                basis += f" [추가 {add_amount // 10000}만 원 — {sh_add_cond}]"
+            if year_amount:
+                basis += f" · 연말프로모션 {year_amount // 10000}만 원(12/1~13 7만↑ 시)"
+        if member_point:
+            basis += (f" · 신한 멤버십(10~12월 3개월 연속 또는 11~12월 2개월 달성 시)"
+                      f" 여행POINT {member_point // 10000}만P")
         return {
             "next_month": next_m,
             "split": base_rate + opt_rate,
             "total": next_m + base_rate + opt_rate,
             "basis": basis,
             "cont_bonus": opt_rate,
-            "cont_desc": "연속가동(~12/13)·집중연속가동(~12/6)은 기간 내에만 합산 / "
-                         "연말프로모션(12/1~13 7만↑ 달성자, 12/14~31) 최대 335만·여행포인트 최대 150만P는 별도",
+            "cont_desc": ("연속가동(11/16~30 7·15·25만↑ & 12/1~13 7만↑) 42/66/96만 · "
+                          "집중연속가동(11/23~30 7·15·25만↑ & 12/1~6 5만↑) 24/40/60만 · "
+                          "12월 연말프로모션(12/1~13 7만↑ & 12/14~31) 42/88/128/235/335만(최대 500%) · "
+                          "2주차 추가 14/30/50/80/120만(1주차 7만↑ 시) · 3주차 추가 동일(1·2주차 중 7만↑ 시) → 최대 1,200% · "
+                          "신한 멤버십(10~12월 3개월 연속 또는 11~12월 2개월 달성자 1회 지급, 연속 10/20/30/40/50만↑) "
+                          "30/60/90/120/150만 모두투어 여행POINT(최대 300%, 현금 아님) · "
+                          "[연속포함]을 누르면 연속·집중연속·주차 추가·연말 프로모션만 합산(멤버십 포인트는 별도)"),
         }
 
     # 6. 라이나생명 (12월 프로모션 — 새로담는건강·브레인케어·치아/치매·종신, v3.9.5)
@@ -4370,9 +4403,9 @@ def calculate_nonlife(
 # 2. 시책지 원본 매핑 및 검색 (KB라이프, 신한라이프 등 완벽 수정)
 # ==========================================
 FLYER_MAP = {
-    "신한라이프": "신한라이프_12월.png",
-    "신한생명": "신한라이프_12월.png",
-    "신한": "신한라이프_12월.png",
+    "신한라이프": "신한라이프_건강_12월.jpg",
+    "신한생명": "신한라이프_건강_12월.jpg",
+    "신한": "신한라이프_건강_12월.jpg",
     "KB라이프": "KB라이프_12월.jpg",
     "KB생명": "KB라이프_12월.jpg",
     "케이비라이프": "KB라이프_12월.jpg",
@@ -4550,7 +4583,7 @@ def find_flyer(comp_name: str, week: Optional[str] = None) -> Tuple[str, str]:
     if "kb생명" in c_norm or "kb라이프" in c_norm or "케이비생명" in c_norm or "케이비라이프" in c_norm:
         return "KB라이프", "KB라이프_12월.jpg"
     if "신한생명" in c_norm or "신한라이프" in c_norm or c_norm == "신한":
-        return "신한라이프", "신한라이프_12월.png"
+        return "신한라이프", "신한라이프_건강_12월.jpg"
     if "kb손" in c_norm:
         return "KB손해보험", "KB손보_12월_5주차.jpg"
     if "kdb" in c_norm:
@@ -7153,9 +7186,9 @@ def view_flyer_html(company_name: str, week: Optional[str] = None):
     if "신한" in matched_k and "_11월" in filename:
         pages = ["신한라이프_11월_p1.png", "신한라이프_11월_p2.png", "신한라이프_11월_p3.png"]
         img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://skyblue-kakao-bot.onrender.com/flyer-img/{urllib.parse.quote(p)}" alt="신한라이프 시책지 {i+1}페이지"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 3 페이지 ]</p></div>' for i, p in enumerate(pages)])
-    elif "신한" in matched_k and "신한라이프_12월" in filename:
-        # 12월 신한라이프는 시책지 2종 — ① 1주차 건강시상 ② 상품별 익월 시상(GA소식지) (v3.9.3)
-        pages = [("신한라이프_12월.png", "12월 1주차 건강시상 (13회차 구간·연속·연말 프로모션)"),
+    elif "신한" in matched_k and ("신한라이프_12월" in filename or "신한라이프_건강_12월" in filename):
+        # 12월 신한라이프는 시책지 2종 — ① 건강보험 프로모션 ② 상품별 익월 시상(GA소식지) (v3.9.65 건강 본편 교체)
+        pages = [("신한라이프_건강_12월.jpg", "12월 건강보험 프로모션 (1~4주차·연속·집중연속·연말·멤버십)"),
                  ("신한라이프_종신_12월.jpg", "12월 상품별 시상 (건강 익월 250% · 종신·정기·연금·변액)")]
         img_tags = "".join([f'<div style="margin-bottom:16px;"><img src="https://skyblue-kakao-bot.onrender.com/flyer-img/{urllib.parse.quote(p)}" alt="신한라이프 {label}"><p style="text-align:center;font-size:12px;color:#94a3b8;margin:6px 0 20px;">[ {i+1} / 2 · {label} ]</p></div>' for i, (p, label) in enumerate(pages)])
     else:
